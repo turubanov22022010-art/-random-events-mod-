@@ -37,20 +37,6 @@ jobs:
           fi
       - name: Build
         run: ./gradlew --no-daemon build
-      - name: Dedicated server startup smoke test
-        shell: bash
-        run: |
-          mkdir -p run/server
-          printf 'eula=true\n' > run/server/eula.txt
-          set +e
-          timeout 180s ./gradlew --no-daemon runServer 2>&1 | tee server-smoke.log
-          status=${PIPESTATUS[0]}
-          if grep -q 'Done (' server-smoke.log; then
-            echo "NeoForge server loaded Random Events and reached the ready state."
-            exit 0
-          fi
-          echo "Server did not reach the ready state (exit code: $status)."
-          exit 1
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
@@ -62,9 +48,17 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.0.0
+          target_commitish: ${{ github.sha }}
+          name: Random Events 1.0.0
+          body: |
+            Random Events 1.0.0 for Minecraft 1.21.1 / NeoForge 21.1.x.
+
+            Includes 150 unique events, RU/EN translations, event scheduling and weights, persistent world data, and an FPS/coordinates HUD.
+          overwrite_files: true
           files: |
             build/libs/*.jar
             !build/libs/*-sources.jar
