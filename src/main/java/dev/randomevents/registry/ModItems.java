@@ -33,6 +33,16 @@ public final class ModItems{
  public static final DeferredItem<BlockItem> GLITCH_NODE=ITEMS.register("glitch_node",()->new BlockItem(ModBlocks.GLITCH_NODE.get(),new Item.Properties()));
  public static final DeferredItem<BlockItem> DREAM_ANCHOR=ITEMS.register("dream_anchor",()->new BlockItem(ModBlocks.DREAM_ANCHOR.get(),new Item.Properties()));
  public static final DeferredItem<BlockItem> MEMORY_FRAGMENT=ITEMS.register("memory_fragment",()->new BlockItem(ModBlocks.MEMORY_FRAGMENT.get(),new Item.Properties()));
+ public static final DeferredItem<Item> STORM_HEART=ITEMS.register("storm_heart",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> STORM_TOTEM=ITEMS.register("storm_totem",()->new BlockItem(ModBlocks.STORM_TOTEM.get(),new Item.Properties()));
+ public static final DeferredItem<Item> ICE_HOURGLASS=ITEMS.register("ice_hourglass",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> FROZEN_CLOCK=ITEMS.register("frozen_clock",()->new BlockItem(ModBlocks.FROZEN_CLOCK.get(),new Item.Properties()));
+ public static final DeferredItem<Item> SPORE_ANTIDOTE=ITEMS.register("spore_antidote",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> SPORE_POD=ITEMS.register("spore_pod",()->new BlockItem(ModBlocks.SPORE_POD.get(),new Item.Properties()));
+ public static final DeferredItem<Item> ECHO_BLADE=ITEMS.register("echo_blade",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> ARENA_RUNE=ITEMS.register("arena_rune",()->new BlockItem(ModBlocks.ARENA_RUNE.get(),new Item.Properties()));
+ public static final DeferredItem<Item> STAR_CORE=ITEMS.register("star_core",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> STAR_FRAGMENT=ITEMS.register("star_fragment",()->new BlockItem(ModBlocks.STAR_FRAGMENT.get(),new Item.Properties()));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}
 }

@@ -16,6 +16,11 @@ public final class ModBlocks{
  public static final DeferredBlock<Block> GLITCH_NODE=BLOCKS.register("glitch_node",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(3.0F).lightLevel(state->8).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> DREAM_ANCHOR=BLOCKS.register("dream_anchor",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> MEMORY_FRAGMENT=BLOCKS.register("memory_fragment",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2.8F).lightLevel(state->7).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> STORM_TOTEM=BLOCKS.register("storm_totem",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> FROZEN_CLOCK=BLOCKS.register("frozen_clock",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> SPORE_POD=BLOCKS.register("spore_pod",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> ARENA_RUNE=BLOCKS.register("arena_rune",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> STAR_FRAGMENT=BLOCKS.register("star_fragment",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
  private ModBlocks(){}
  public static void register(IEventBus b){BLOCKS.register(b);}
 }

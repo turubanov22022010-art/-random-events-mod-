@@ -474,6 +474,28 @@ def draw_memory_assets() -> None:
     (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/memory_fragment.png",format="PNG",optimize=False)
 
 
+def draw_batch_three_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    palette = {"storm_caller":((38,65,115,255),(90,175,245,255),(210,240,255,255)),"frozen_wraith":((55,95,125,255),(130,205,235,255),(225,250,255,255)),"spore_heart":((35,80,45,255),(95,165,65,255),(210,245,120,255)),"echo_champion":((95,35,45,255),(185,75,85,255),(255,185,145,255)),"star_sentinel":((85,65,25,255),(190,150,55,255),(255,235,135,255))}
+    block_ids={"storm_caller":"storm_totem","frozen_wraith":"frozen_clock","spore_heart":"spore_pod","echo_champion":"arena_rune","star_sentinel":"star_fragment"}
+    item_ids={"storm_caller":"storm_heart","frozen_wraith":"ice_hourglass","spore_heart":"spore_antidote","echo_champion":"echo_blade","star_sentinel":"star_core"}
+    for mob_id,(base,accent,glow) in palette.items():
+        mob=Image.new("RGBA",(64,64),(0,0,0,0)); d=ImageDraw.Draw(mob)
+        d.rectangle((15,5,48,20),fill=base,outline=(10,10,18,255),width=2); d.rectangle((19,9,44,17),fill=accent)
+        d.rectangle((22,11,27,15),fill=glow); d.rectangle((37,11,42,15),fill=glow)
+        d.rectangle((12,21,51,46),fill=base,outline=(10,10,18,255),width=2); d.rectangle((18,26,45,41),fill=accent,outline=glow,width=2)
+        d.rectangle((24,30,39,37),fill=glow); d.rectangle((5,23,13,43),fill=base,outline=(10,10,18,255)); d.rectangle((50,23,58,43),fill=base,outline=(10,10,18,255))
+        d.rectangle((17,46,29,60),fill=base,outline=(10,10,18,255)); d.rectangle((35,46,47,60),fill=base,outline=(10,10,18,255))
+        for x,y in ((15,22),(46,22),(19,44),(44,44),(12,8),(49,8)): d.rectangle((x,y,x+2,y+2),fill=glow)
+        (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/f"entity/{mob_id}.png",format="PNG",optimize=False)
+        item=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+        d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=base,outline=glow); d.ellipse((9,9,22,22),fill=accent,outline=glow,width=2); d.ellipse((13,13,18,18),fill=glow)
+        (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/f"item/{item_ids[mob_id]}.png",format="PNG",optimize=False)
+        block=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+        d.rectangle((3,3,28,28),fill=base,outline=glow,width=2); d.rectangle((7,7,24,24),fill=accent,outline=glow,width=2); d.ellipse((11,11,20,20),fill=glow)
+        (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/f"block/{block_ids[mob_id]}.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -492,6 +514,7 @@ def main() -> None:
     draw_glitch_assets()
     draw_dream_assets()
     draw_memory_assets()
+    draw_batch_three_assets()
     print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host, Dream Warden and Memory Thief assets.")
 
 

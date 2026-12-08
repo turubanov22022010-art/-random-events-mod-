@@ -58,5 +58,35 @@
     "geo": "geo/entity/memory_thief.geo.json",
     "animation": "animations/entity/memory_thief.animation.json",
     "texture": "textures/entity/memory_thief.png"
+  },
+  "storm_caller": {
+    "reward": "storm_heart",
+    "geo": "geo/entity/storm_caller.geo.json",
+    "animation": "animations/entity/storm_caller.animation.json",
+    "texture": "textures/entity/storm_caller.png"
+  },
+  "frozen_time_bubble": {
+    "reward": "ice_hourglass",
+    "geo": "geo/entity/frozen_wraith.geo.json",
+    "animation": "animations/entity/frozen_wraith.animation.json",
+    "texture": "textures/entity/frozen_wraith.png"
+  },
+  "spore_blight": {
+    "reward": "spore_antidote",
+    "geo": "geo/entity/spore_heart.geo.json",
+    "animation": "animations/entity/spore_heart.animation.json",
+    "texture": "textures/entity/spore_heart.png"
+  },
+  "echo_arena": {
+    "reward": "echo_blade",
+    "geo": "geo/entity/echo_champion.geo.json",
+    "animation": "animations/entity/echo_champion.animation.json",
+    "texture": "textures/entity/echo_champion.png"
+  },
+  "starfall": {
+    "reward": "star_core",
+    "geo": "geo/entity/star_sentinel.geo.json",
+    "animation": "animations/entity/star_sentinel.animation.json",
+    "texture": "textures/entity/star_sentinel.png"
   }
 }
