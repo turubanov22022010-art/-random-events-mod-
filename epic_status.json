@@ -148,5 +148,35 @@
     "geo": "geo/entity/neon_sentinel.geo.json",
     "animation": "animations/entity/neon_sentinel.animation.json",
     "texture": "textures/entity/neon_sentinel.png"
+  },
+  "cursed_compass": {
+    "reward": "chrono_shard",
+    "geo": "geo/entity/cursed_compass_wraith.geo.json",
+    "animation": "animations/entity/cursed_compass_wraith.animation.json",
+    "texture": "textures/entity/cursed_compass_wraith.png"
+  },
+  "puppet_master": {
+    "reward": "paper_crown",
+    "geo": "geo/entity/puppet_master.geo.json",
+    "animation": "animations/entity/puppet_master.animation.json",
+    "texture": "textures/entity/puppet_master.png"
+  },
+  "item_devourer": {
+    "reward": "mimic_fang",
+    "geo": "geo/entity/item_devourer.geo.json",
+    "animation": "animations/entity/item_devourer.animation.json",
+    "texture": "textures/entity/item_devourer.png"
+  },
+  "elemental_shrines": {
+    "reward": "star_core",
+    "geo": "geo/entity/elemental_avatar.geo.json",
+    "animation": "animations/entity/elemental_avatar.animation.json",
+    "texture": "textures/entity/elemental_avatar.png"
+  },
+  "sandworm": {
+    "reward": "tidal_core",
+    "geo": "geo/entity/sandworm.geo.json",
+    "animation": "animations/entity/sandworm.animation.json",
+    "texture": "textures/entity/sandworm.png"
   }
 }
