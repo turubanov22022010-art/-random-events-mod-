@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.wishing_well;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -19,6 +21,12 @@ public final class WishingWellEvent extends EpicEvent {
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.WISH_WRAITH.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.wish_wraith"));
+            guardian.setCustomNameVisible(true);
+        }
         state.data().putInt("offerings", 0);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                 "event.random_events.wishing_well.instruction"), false);

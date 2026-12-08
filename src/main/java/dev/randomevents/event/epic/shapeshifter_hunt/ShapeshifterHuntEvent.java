@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.shapeshifter_hunt;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.events.EventSupport;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -34,11 +36,11 @@ public final class ShapeshifterHuntEvent extends EpicEvent {
             double x = player.getX() + Math.cos(angle) * 7.0D;
             double z = player.getZ() + Math.sin(angle) * 7.0D;
             Mob hunter = switch (forms) {
-                case 0 -> EventSupport.spawnMob(player, state, EntityType.SPIDER, x, z);
-                case 1 -> EventSupport.spawnMob(player, state, EntityType.STRAY, x, z);
-                case 2 -> EventSupport.spawnMob(player, state, EntityType.PILLAGER, x, z);
-                case 3 -> EventSupport.spawnMob(player, state, EntityType.WITCH, x, z);
-                default -> EventSupport.spawnMob(player, state, EntityType.ENDERMAN, x, z);
+                case 0 -> EventSupport.spawnMob(player, state, ModEntities.SHAPESHIFTER.get(), x, z);
+                case 1 -> EventSupport.spawnMob(player, state, ModEntities.SHAPESHIFTER.get(), x, z);
+                case 2 -> EventSupport.spawnMob(player, state, ModEntities.SHAPESHIFTER.get(), x, z);
+                case 3 -> EventSupport.spawnMob(player, state, ModEntities.SHAPESHIFTER.get(), x, z);
+                default -> EventSupport.spawnMob(player, state, ModEntities.SHAPESHIFTER.get(), x, z);
             };
             if (hunter != null) {
                 hunter.setCustomName(net.minecraft.network.chat.Component.translatable(

@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.forbidden_library;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.events.EventSupport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -19,6 +21,12 @@ public final class ForbiddenLibraryEvent extends EpicEvent {
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.FORBIDDEN_LIBRARIAN.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.forbidden_librarian"));
+            guardian.setCustomNameVisible(true);
+        }
         int initialBooks = player.getInventory().countItem(Items.WRITTEN_BOOK);
         state.data().putInt("initial_books", initialBooks);
         state.data().putInt("pages", 0);

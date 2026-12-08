@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.mech_pilot;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -19,6 +21,12 @@ public final class MechPilotEvent extends EpicEvent {
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.MECH_PILOT.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.mech_pilot"));
+            guardian.setCustomNameVisible(true);
+        }
         state.data().putBoolean("grounded", player.onGround());
         state.data().putBoolean("airborne", false);
         state.data().putDouble("jump_start_y", player.getY());

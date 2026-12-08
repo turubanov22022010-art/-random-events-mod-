@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.sky_pirates;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.events.EventSupport;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +22,12 @@ public final class SkyPiratesEvent extends EpicEvent {
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.SKY_PIRATE_CAPTAIN.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.sky_pirate_captain"));
+            guardian.setCustomNameVisible(true);
+        }
         state.data().putDouble("height", player.getY());
         state.data().putInt("air", 0);
         state.data().putInt("raids", 0);
