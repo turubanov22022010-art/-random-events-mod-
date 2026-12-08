@@ -870,5 +870,6 @@
   "event.random_events.item_devourer.boss": "The Item Devourer",
   "event.random_events.item_devourer.enraged": "The Item Devourer — Glutted",
   "event.random_events.elemental_shrines.hint": "Find and attune to the three elemental shrines in sequence.",
-  "event.random_events.sandworm.progress": "Sandworm vitality: %s/%s"
+  "event.random_events.sandworm.progress": "Sandworm vitality: %s/%s",
+  "event.random_events.elemental_shrines.avatar": "Elemental Avatar"
 }
