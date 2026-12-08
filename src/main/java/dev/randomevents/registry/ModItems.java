@@ -68,6 +68,11 @@ public final class ModItems{
  public static final DeferredItem<Item> ANT_QUEEN_CROWN=ITEMS.register("ant_queen_crown",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<Item> DICE_GOD_TOKEN=ITEMS.register("dice_god_token",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<Item> ORCHESTRA_BATON=ITEMS.register("orchestra_baton",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> FROST_RELIC=ITEMS.register("frost_relic",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> SOUL_LANTERN=ITEMS.register("soul_lantern",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> PORTAL_COMPASS=ITEMS.register("portal_compass",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> HONEY_WARLORD_BADGE=ITEMS.register("honey_warlord_badge",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> SILENCE_CORE=ITEMS.register("silence_core",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}
 }

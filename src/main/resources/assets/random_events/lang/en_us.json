@@ -1188,5 +1188,15 @@
   "item.random_events.lighthouse_lens": "Lighthouse Lens",
   "item.random_events.ant_queen_crown": "Ant Queen Crown",
   "item.random_events.dice_god_token": "Dice God's Token",
-  "item.random_events.orchestra_baton": "Phantom Baton"
+  "item.random_events.orchestra_baton": "Phantom Baton",
+  "entity.random_events.ice_titan": "Ice Titan",
+  "entity.random_events.soul_lantern_keeper": "Soul Lantern Keeper",
+  "entity.random_events.portal_stalker": "Portal Stalker",
+  "entity.random_events.honey_warlord": "Honey Warlord",
+  "entity.random_events.silence_herald": "Silence Herald",
+  "item.random_events.frost_relic": "Frost Relic",
+  "item.random_events.soul_lantern": "Soul Lantern",
+  "item.random_events.portal_compass": "Portal Compass",
+  "item.random_events.honey_warlord_badge": "Honey Warlord Badge",
+  "item.random_events.silence_core": "Silence Core"
 }

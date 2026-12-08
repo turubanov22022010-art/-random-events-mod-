@@ -6,6 +6,7 @@ import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -23,7 +24,7 @@ public final class SoulLanternsEvent extends EpicEvent {
     private static final int LANTERNS = 5;
 
     public SoulLanternsEvent() {
-        super("soul_lanterns", 9000, new ItemStack(Items.SOUL_LANTERN, 16));
+        super("soul_lanterns", 9000, () -> new ItemStack(ModItems.SOUL_LANTERN.get(), 1));
     }
 
     @Override
@@ -82,7 +83,7 @@ public final class SoulLanternsEvent extends EpicEvent {
     }
 
     private void spawnConductor(ServerPlayer player, EventState state) {
-        Mob mob = EventSupport.spawnMob(player, state, ModEntities.GHOST_CONDUCTOR.get(),
+        Mob mob = EventSupport.spawnMob(player, state, ModEntities.SOUL_LANTERN_KEEPER.get(),
                 player.getX() + 8.0D, player.getZ() + 6.0D);
         if (mob instanceof EpicGuardianEntity conductor) {
             conductor.setCustomName(Component.translatable("event.random_events.soul_lanterns.boss"));

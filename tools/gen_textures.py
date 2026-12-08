@@ -621,6 +621,59 @@ def draw_batch_seven_assets() -> None:
         item.save(textures / f"item/{item_id}.png", format="PNG", optimize=False)
 
 
+def draw_batch_eight_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    palette = {
+        "ice_titan": ((35, 65, 95, 255), (90, 160, 205, 255), (220, 250, 255, 255)),
+        "soul_lantern_keeper": ((35, 30, 55, 255), (100, 75, 145, 255), (255, 190, 85, 255)),
+        "portal_stalker": ((25, 45, 75, 255), (70, 120, 190, 255), (170, 235, 255, 255)),
+        "honey_warlord": ((85, 55, 20, 255), (180, 125, 35, 255), (255, 220, 95, 255)),
+        "silence_herald": ((25, 25, 35, 255), (75, 80, 100, 255), (190, 210, 225, 255)),
+    }
+    item_palette = {
+        "frost_relic": ((30, 70, 100, 255), (100, 185, 225, 255), (230, 255, 255, 255)),
+        "soul_lantern": ((40, 30, 60, 255), (130, 85, 165, 255), (255, 195, 90, 255)),
+        "portal_compass": ((25, 45, 75, 255), (85, 140, 200, 255), (180, 245, 255, 255)),
+        "honey_warlord_badge": ((90, 55, 15, 255), (190, 130, 35, 255), (255, 225, 110, 255)),
+        "silence_core": ((20, 20, 30, 255), (75, 85, 105, 255), (205, 225, 240, 255)),
+    }
+    for mob_id, (base, accent, glow) in palette.items():
+        mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+        d.rectangle((15, 5, 48, 20), fill=base, outline=(8, 8, 12, 255), width=2); d.rectangle((19, 9, 44, 17), fill=accent)
+        d.rectangle((12, 21, 51, 46), fill=base, outline=(8, 8, 12, 255), width=2); d.rectangle((18, 26, 45, 41), fill=accent, outline=glow, width=2)
+        d.rectangle((5, 23, 13, 43), fill=base, outline=(8, 8, 12, 255)); d.rectangle((50, 23, 58, 43), fill=base, outline=(8, 8, 12, 255))
+        d.rectangle((17, 46, 29, 60), fill=base, outline=(8, 8, 12, 255)); d.rectangle((35, 46, 47, 60), fill=base, outline=(8, 8, 12, 255))
+        d.rectangle((22, 11, 27, 15), fill=glow); d.rectangle((37, 11, 42, 15), fill=glow)
+        if mob_id == "ice_titan":
+            for x in (17, 25, 33, 41, 49): d.polygon([(x, 7), (x + 3, 0), (x + 6, 7)], fill=glow, outline=accent)
+        elif mob_id == "soul_lantern_keeper":
+            for x in (4, 52):
+                d.rectangle((x, 15, x + 7, 23), fill=accent, outline=glow, width=2); d.rectangle((x + 2, 17, x + 5, 21), fill=glow)
+        elif mob_id == "portal_stalker":
+            d.ellipse((18, 1, 46, 29), outline=glow, width=3); d.ellipse((23, 5, 41, 24), outline=accent, width=2)
+        elif mob_id == "honey_warlord":
+            d.polygon([(12, 24), (0, 13), (2, 35), (13, 38)], fill=glow, outline=accent); d.polygon([(51, 24), (63, 13), (61, 35), (50, 38)], fill=glow, outline=accent)
+        elif mob_id == "silence_herald":
+            d.polygon([(13, 20), (32, 30), (51, 20), (48, 50), (32, 60), (16, 50)], fill=accent, outline=glow)
+        (textures / "entity").mkdir(parents=True, exist_ok=True)
+        mob.save(textures / f"entity/{mob_id}.png", format="PNG", optimize=False)
+    for item_id, (base, accent, glow) in item_palette.items():
+        item = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(item)
+        if item_id == "frost_relic":
+            d.polygon([(16, 1), (28, 13), (21, 30), (11, 30), (4, 13)], fill=accent, outline=glow); d.line((16, 3, 16, 28), fill=glow, width=2)
+        elif item_id == "soul_lantern":
+            d.rectangle((10, 5, 22, 27), fill=accent, outline=glow, width=2); d.rectangle((13, 1, 19, 5), fill=base, outline=glow); d.rectangle((13, 11, 19, 21), fill=glow)
+        elif item_id == "portal_compass":
+            d.ellipse((2, 2, 30, 30), fill=base, outline=glow, width=2); d.polygon([(16, 4), (20, 17), (16, 27), (12, 17)], fill=accent, outline=glow); d.ellipse((13, 13, 19, 19), fill=glow)
+        elif item_id == "honey_warlord_badge":
+            for x, y in ((8, 7), (16, 4), (24, 7), (8, 17), (16, 14), (24, 17)):
+                d.polygon([(x, y), (x + 4, y - 2), (x + 8, y), (x + 8, y + 7), (x + 4, y + 9), (x, y + 7)], fill=accent, outline=glow)
+        else:
+            d.ellipse((3, 3, 29, 29), fill=base, outline=glow, width=2); d.ellipse((9, 9, 23, 23), fill=accent); d.line((16, 1, 16, 31), fill=glow, width=1)
+        (textures / "item").mkdir(parents=True, exist_ok=True)
+        item.save(textures / f"item/{item_id}.png", format="PNG", optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -644,6 +697,7 @@ def main() -> None:
     draw_batch_five_assets()
     draw_batch_six_assets()
     draw_batch_seven_assets()
+    draw_batch_eight_assets()
     print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host, Dream Warden and Memory Thief assets.")
 
 

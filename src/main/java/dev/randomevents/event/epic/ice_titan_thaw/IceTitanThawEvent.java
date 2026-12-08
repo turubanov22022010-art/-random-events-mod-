@@ -8,6 +8,7 @@ import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -26,13 +27,13 @@ public final class IceTitanThawEvent extends EpicEvent {
     private static final int CORES = 3;
 
     public IceTitanThawEvent() {
-        super("ice_titan_thaw", 9000, new ItemStack(Items.BLUE_ICE, 32));
+        super("ice_titan_thaw", 9000, () -> new ItemStack(ModItems.FROST_RELIC.get(), 1));
     }
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
         EventSupport.captureEffect(player, state, MobEffects.MOVEMENT_SLOWDOWN, "ice_slowness");
-        Mob mob = EventSupport.spawnMob(player, state, ModEntities.FROZEN_WRAITH.get(),
+        Mob mob = EventSupport.spawnMob(player, state, ModEntities.ICE_TITAN.get(),
                 player.getX() + 9.0D, player.getZ() + 7.0D);
         if (mob instanceof EpicGuardianEntity titan) {
             titan.setCustomName(Component.translatable("event.random_events.ice_titan_thaw.boss"));

@@ -208,5 +208,35 @@
     "geo": "geo/entity/phantom_orchestra.geo.json",
     "animation": "animations/entity/phantom_orchestra.animation.json",
     "texture": "textures/entity/phantom_orchestra.png"
+  },
+  "ice_titan_thaw": {
+    "reward": "frost_relic",
+    "geo": "geo/entity/ice_titan.geo.json",
+    "animation": "animations/entity/ice_titan.animation.json",
+    "texture": "textures/entity/ice_titan.png"
+  },
+  "soul_lanterns": {
+    "reward": "soul_lantern",
+    "geo": "geo/entity/soul_lantern_keeper.geo.json",
+    "animation": "animations/entity/soul_lantern_keeper.animation.json",
+    "texture": "textures/entity/soul_lantern_keeper.png"
+  },
+  "portal_chase": {
+    "reward": "portal_compass",
+    "geo": "geo/entity/portal_stalker.geo.json",
+    "animation": "animations/entity/portal_stalker.animation.json",
+    "texture": "textures/entity/portal_stalker.png"
+  },
+  "honey_war": {
+    "reward": "honey_warlord_badge",
+    "geo": "geo/entity/honey_warlord.geo.json",
+    "animation": "animations/entity/honey_warlord.animation.json",
+    "texture": "textures/entity/honey_warlord.png"
+  },
+  "silent_apocalypse": {
+    "reward": "silence_core",
+    "geo": "geo/entity/silence_herald.geo.json",
+    "animation": "animations/entity/silence_herald.animation.json",
+    "texture": "textures/entity/silence_herald.png"
   }
 }

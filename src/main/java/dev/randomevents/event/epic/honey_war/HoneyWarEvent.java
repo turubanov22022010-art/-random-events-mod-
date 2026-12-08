@@ -4,6 +4,8 @@ import dev.randomevents.core.BlockRollback;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
+import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -23,7 +25,7 @@ public final class HoneyWarEvent extends EpicEvent {
     private static final int BOTTLES_PER_WAVE = 2;
 
     public HoneyWarEvent() {
-        super("honey_war", 9000, new ItemStack(Items.HONEY_BLOCK, 16));
+        super("honey_war", 9000, () -> new ItemStack(ModItems.HONEY_WARLORD_BADGE.get(), 1));
     }
 
     @Override
@@ -64,7 +66,7 @@ public final class HoneyWarEvent extends EpicEvent {
             }
         }
         if (wave == 2) {
-            Mob keeper = EventSupport.spawnMobAny(player, state, EntityType.VINDICATOR,
+            Mob keeper = EventSupport.spawnMobAny(player, state, ModEntities.HONEY_WARLORD.get(),
                     player.getX() + 10.0D, player.getZ() - 8.0D);
             if (keeper != null) {
                 keeper.setCustomName(Component.translatable("event.random_events.honey_war.keeper"));

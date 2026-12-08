@@ -5,6 +5,7 @@ import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -21,7 +22,7 @@ public final class PortalChaseEvent extends EpicEvent {
     private static final int CHECKPOINTS = 5;
 
     public PortalChaseEvent() {
-        super("portal_chase", 9000, new ItemStack(Items.ENDER_EYE, 12));
+        super("portal_chase", 9000, () -> new ItemStack(ModItems.PORTAL_COMPASS.get(), 1));
     }
 
     @Override
@@ -77,7 +78,7 @@ public final class PortalChaseEvent extends EpicEvent {
     }
 
     private void spawnRiftStalker(ServerPlayer player, EventState state) {
-        Mob mob = EventSupport.spawnMob(player, state, ModEntities.RIFT_SENTINEL.get(),
+        Mob mob = EventSupport.spawnMob(player, state, ModEntities.PORTAL_STALKER.get(),
                 player.getX() + 8.0D, player.getZ() + 6.0D);
         if (mob instanceof EpicGuardianEntity stalker) {
             stalker.setCustomName(Component.translatable("event.random_events.portal_chase.boss"));

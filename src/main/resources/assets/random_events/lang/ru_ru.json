@@ -1188,5 +1188,15 @@
   "item.random_events.lighthouse_lens": "Линза маяка",
   "item.random_events.ant_queen_crown": "Корона муравьиной королевы",
   "item.random_events.dice_god_token": "Жетон божества костей",
-  "item.random_events.orchestra_baton": "Дирижёрская палочка"
+  "item.random_events.orchestra_baton": "Дирижёрская палочка",
+  "entity.random_events.ice_titan": "Ледяной титан",
+  "entity.random_events.soul_lantern_keeper": "Хранитель душевных фонарей",
+  "entity.random_events.portal_stalker": "Преследователь порталов",
+  "entity.random_events.honey_warlord": "Медовый воевода",
+  "entity.random_events.silence_herald": "Вестник тишины",
+  "item.random_events.frost_relic": "Ледяная реликвия",
+  "item.random_events.soul_lantern": "Фонарь душ",
+  "item.random_events.portal_compass": "Портальный компас",
+  "item.random_events.honey_warlord_badge": "Знак медового воеводы",
+  "item.random_events.silence_core": "Ядро тишины"
 }
