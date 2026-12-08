@@ -99,7 +99,7 @@ tasks.register('verifyEventCatalog') {
             }
 
             def missing = uniqueEventIds.findAll { eventId ->
-                !translations.containsKey("event.random_events.${eventId}")
+                !translations.containsKey('event.random_events.' + eventId)
             }
             if (!missing.isEmpty()) {
                 throw new GradleException("Missing ${locale} event translations: ${missing.sort().join(', ')}")
