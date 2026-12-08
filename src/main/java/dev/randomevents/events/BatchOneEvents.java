@@ -177,6 +177,14 @@ public final class BatchOneEvents {
                     llama.setCustomName(Component.translatable("event.random_events.caravan_escort.llama"));
                 }
             }
+            if (trader != null) {
+                for (int i = 0; i < 2; i++) {
+                    Pillager raider = EventSupport.spawnMob(player, state, EntityType.PILLAGER,
+                            player.getX() + forward.x * (18.0D + i * 12.0D) + forward.z * 5.0D,
+                            player.getZ() + forward.z * (18.0D + i * 12.0D) - forward.x * 5.0D);
+                    if (raider != null) raider.setTarget(trader);
+                }
+            }
         }
 
         @Override
@@ -192,6 +200,14 @@ public final class BatchOneEvents {
             } else if (entity.distanceToSqr(state.data().getDouble("targetX"), entity.getY(),
                     state.data().getDouble("targetZ")) < 100.0D) {
                 state.data().putBoolean("success", true);
+            }
+            if (entity instanceof WanderingTrader trader && trader.isAlive()) {
+                for (int i = 1; i <= 2; i++) {
+                    Entity companion = EventSupport.tracked(player, state, "npc", i);
+                    if (companion instanceof Llama llama && llama.isAlive() && state.elapsedTicks() % 30 == 0) {
+                        llama.getNavigation().moveTo(trader, 1.0D);
+                    }
+                }
             }
         }
 
@@ -489,7 +505,7 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player.isAlive()
+            announce(player.isAlive() && state.elapsedTicks() >= durationTicks()
                     ? "event.random_events.temporal_debt.complete"
                     : "event.random_events.temporal_debt.failed");
         }

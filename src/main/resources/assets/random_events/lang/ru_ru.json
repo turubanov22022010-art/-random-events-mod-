@@ -70,5 +70,10 @@
   "event.random_events.the_collector.objective": "Победите Коллекционера и верните его сокровище.",
   "event.random_events.the_collector.complete": "Коллекционер повержен.",
   "event.random_events.last_safe_zone": "Последняя безопасная зона",
-  "event.random_events.last_safe_zone.survived": "Вы пережили сжатие безопасной зоны!"
+  "event.random_events.last_safe_zone.survived": "Вы пережили сжатие безопасной зоны!",
+  "event.random_events.fortress_hunt.failed": "Не все цели уничтожены. Испытание провалено.",
+  "event.random_events.shadow_double.failed": "Тень не удалось победить вовремя.",
+  "event.random_events.the_collector.failed": "Коллекционер скрылся. Награда потеряна.",
+  "event.random_events.last_safe_zone.failed": "Вы не пережили сжатие безопасной зоны.",
+  "event.random_events.temporal_debt.failed": "Временной долг оказался слишком велик."
 }

@@ -70,5 +70,10 @@
   "event.random_events.the_collector.objective": "Defeat the Collector and reclaim its treasure.",
   "event.random_events.the_collector.complete": "The Collector has been defeated.",
   "event.random_events.last_safe_zone": "Last Safe Zone",
-  "event.random_events.last_safe_zone.survived": "You survived the shrinking safe zone!"
+  "event.random_events.last_safe_zone.survived": "You survived the shrinking safe zone!",
+  "event.random_events.fortress_hunt.failed": "Not all targets were eliminated. The challenge failed.",
+  "event.random_events.shadow_double.failed": "The Shadow was not defeated in time.",
+  "event.random_events.the_collector.failed": "The Collector escaped. The reward is lost.",
+  "event.random_events.last_safe_zone.failed": "You did not survive the shrinking safe zone.",
+  "event.random_events.temporal_debt.failed": "The temporal debt proved too great."
 }
