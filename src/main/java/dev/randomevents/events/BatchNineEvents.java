@@ -143,6 +143,6 @@ public final class BatchNineEvents {
             if(s.elapsedTicks()%10==0)p.displayClientMessage(Component.translatable("event.random_events.compass_course.progress",found,4),true);
         }
         @Override public boolean shouldFinish(ServerPlayer p,EventState s){return s.data().getBoolean("visited0")&&s.data().getBoolean("visited1")&&s.data().getBoolean("visited2")&&s.data().getBoolean("visited3");}
-        @Override public void onEnd(ServerPlayer p,EventState s){finish(p,s,new ItemStack(Items.GOLDEN_COMPASS,1));}
+        @Override public void onEnd(ServerPlayer p,EventState s){finish(p,s,new ItemStack(Items.COMPASS,1));}
     }
 }
