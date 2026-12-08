@@ -5,6 +5,10 @@ import dev.randomevents.config.EventConfig;
 import dev.randomevents.core.EventManager;
 import dev.randomevents.core.EventRegistry;
 import dev.randomevents.network.NetworkHandler;
+import dev.randomevents.registry.ModBlocks;
+import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModSounds;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
@@ -24,6 +28,12 @@ public final class RandomEvents {
         ModLoadingContext.get().getActiveContainer()
                 .registerConfig(ModConfig.Type.COMMON, EventConfig.SPEC);
         modBus.addListener(NetworkHandler::register);
+
+        ModEntities.register(modBus);
+        ModBlocks.register(modBus);
+        ModItems.register(modBus);
+        ModSounds.register(modBus);
+
         EventRegistry.registerAll();
         NeoForge.EVENT_BUS.register(EventManager.class);
         NeoForge.EVENT_BUS.addListener(EventCommands::register);
