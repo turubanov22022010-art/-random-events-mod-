@@ -275,7 +275,12 @@ public final class BatchOneEvents {
             announce(player, state.data().getBoolean("success")
                     ? "event.random_events.silent_expedition.success"
                     : "event.random_events.silent_expedition.failed");
+        }
 
+        @Override
+        public void onCleanup(ServerPlayer player, EventState state) {
+            super.onCleanup(player, state);
+            EventSupport.restoreEffect(player, state, MobEffects.DARKNESS, "silent_darkness");
         }
     }
 
