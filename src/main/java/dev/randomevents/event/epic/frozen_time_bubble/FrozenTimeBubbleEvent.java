@@ -1,0 +1,9 @@
+package dev.randomevents.event.epic.frozen_time_bubble;
+import dev.randomevents.core.EventState;import dev.randomevents.event.epic.EpicEvent;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.effect.MobEffectInstance;import net.minecraft.world.effect.MobEffects;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.Items;
+public final class FrozenTimeBubbleEvent extends EpicEvent{
+ public FrozenTimeBubbleEvent(){super("frozen_time_bubble",7200,new ItemStack(Items.BLUE_ICE,24));}
+ @Override protected void onEpicStart(ServerPlayer p,EventState s){s.data().putDouble("x",p.getX());s.data().putDouble("y",p.getY());s.data().putDouble("z",p.getZ());s.data().putInt("still",0);}
+ @Override protected void onEpicTick(ServerPlayer p,EventState s){double dx=p.getX()-s.data().getDouble("x"),dy=p.getY()-s.data().getDouble("y"),dz=p.getZ()-s.data().getDouble("z");if(dx*dx+dy*dy+dz*dz<0.09)s.data().putInt("still",s.data().getInt("still")+1);else s.data().putInt("still",0);s.data().putDouble("x",p.getX());s.data().putDouble("y",p.getY());s.data().putDouble("z",p.getZ());if(s.elapsedTicks()%100==0)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,1));if(s.elapsedTicks()%20==0)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("event.random_events.frozen_time_bubble.progress",s.data().getInt("still")/20,45),true);}
+ @Override protected boolean objectiveCompleted(ServerPlayer p,EventState s){return s.data().getInt("still")>=900;}
+ @Override protected void onEpicCleanup(ServerPlayer p,EventState s){p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);}
+}
