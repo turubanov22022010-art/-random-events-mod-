@@ -564,5 +564,10 @@
   "event.random_events.vindicator_surge.success": "Поборники побеждены!",
   "event.random_events.vindicator_surge.failed": "Поборники остались.",
   "hud.random_events.fps": "Кадры/с: %s",
-  "hud.random_events.coordinates": "XYZ: %s %s %s"
+  "hud.random_events.coordinates": "XYZ: %s %s %s",
+  "event.random_events.epic.stage.1": "Первая стадия",
+  "event.random_events.epic.stage.2": "Вторая стадия",
+  "event.random_events.epic.stage.3": "Финальная стадия",
+  "event.random_events.epic.success": "Испытание пройдено. Награда получена.",
+  "event.random_events.epic.failure": "Испытание провалено. Последствия настигли вас."
 }
