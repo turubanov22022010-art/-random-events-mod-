@@ -44,7 +44,8 @@ public final class BlockRollback {
             return false;
         }
 
-        if (!EventConfig.WORLD_DAMAGE_REVERSIBLE.get()) {
+        if (!EventConfig.WORLD_DAMAGE_REVERSIBLE.get() || !level.hasChunkAt(position)
+                || level.isOutsideBuildHeight(position)) {
             return false;
         }
 
@@ -247,7 +248,11 @@ public final class BlockRollback {
                         snapshot.getCompound(STATE_KEY)
                 );
 
-                if (level.setBlock(position, originalState, Block.UPDATE_ALL)) {
+                boolean alreadyRestored = level.getBlockState(position).equals(originalState);
+                boolean changed = alreadyRestored
+                        || level.setBlock(position, originalState, Block.UPDATE_ALL);
+
+                if (changed) {
                     snapshots.remove(i);
                     restored++;
                 }
