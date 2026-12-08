@@ -660,5 +660,15 @@
   "event.random_events.shapeshifter_hunt": "Shapeshifter Hunt",
   "event.random_events.shapeshifter_hunt.progress": "Forms revealed: %s/5",
   "event.random_events.sky_pirates": "Sky Pirates",
-  "event.random_events.sky_pirates.progress": "Time in the skies: %s/45 sec."
+  "event.random_events.sky_pirates.progress": "Time in the skies: %s/45 sec.",
+  "event.random_events.crystal_resonance": "Crystal Resonance",
+  "event.random_events.crystal_resonance.progress": "Resonances tuned: %s/3",
+  "event.random_events.nightmare_realm": "Nightmare Realm",
+  "event.random_events.nightmare_realm.progress": "Nightmares survived: %s/90 sec.",
+  "event.random_events.ent_march": "Ent March",
+  "event.random_events.ent_march.progress": "Distance marched: %s/1800 blocks",
+  "event.random_events.world_eater": "World Eater",
+  "event.random_events.world_eater.progress": "Distance travelled: %s/2400 blocks",
+  "event.random_events.architect_trial": "Architect Trial",
+  "event.random_events.architect_trial.progress": "Building materials: %s/48"
 }
