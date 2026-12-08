@@ -3,6 +3,7 @@ package dev.randomevents.core;
 import dev.randomevents.RandomEvents;
 import dev.randomevents.config.EventConfig;
 import dev.randomevents.network.TimerSyncPayload;
+import dev.randomevents.network.EventIntroPayload;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.world.level.Level;
 import java.util.Set;
@@ -163,6 +164,7 @@ public final class EventManager {
             if (!event.canRun(player)) return false;
             event.onStart(player, state);
             saved.setActive(id, state.save());
+            if (EventConfig.HUD_INTRO_ENABLED.get()) PacketDistributor.sendToPlayer(player, new EventIntroPayload(id));
             saved.addHistory(id);
             player.displayClientMessage(Component.translatable("message.random_events.started",
                     Component.translatable(event.translationKey())), false);

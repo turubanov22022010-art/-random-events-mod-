@@ -4,6 +4,7 @@ import dev.randomevents.RandomEvents;
 import dev.randomevents.config.EventConfig;
 import dev.randomevents.network.ClientTimerState;
 import dev.randomevents.network.TimerSyncPayload;
+import dev.randomevents.network.ClientEventIntroState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
@@ -23,6 +24,7 @@ public final class RandomEventsHud {
         if (minecraft.player == null || minecraft.options.hideGui) return;
 
         if (ClientTimerState.visible()) drawTimerBar(event.getGuiGraphics(), minecraft);
+        if (EventConfig.HUD_INTRO_ENABLED.get() && ClientEventIntroState.visible()) drawEventIntro(event.getGuiGraphics(), minecraft);
 
         int x = 8;
         int y = 8;
@@ -54,5 +56,18 @@ public final class RandomEventsHud {
         if(filled>0)graphics.fill(x,y,x+filled,y+height,color);
         int textWidth=minecraft.font.width(label);
         graphics.drawString(minecraft.font,label,(minecraft.getWindow().getGuiScaledWidth()-textWidth)/2,y+height+3,0xFFFFFF,true);
+    }
+
+    private static void drawEventIntro(net.minecraft.client.gui.GuiGraphics graphics, Minecraft minecraft) {
+        String id = ClientEventIntroState.eventId();
+        if (id.isEmpty()) return;
+        int alpha = Math.max(0, Math.min(255, Math.round(255.0F * ClientEventIntroState.alpha())));
+        int color = (alpha << 24) | 0x00FFFFFF;
+        Component title = Component.translatable("event.random_events." + id);
+        Component hint = Component.translatable("event.random_events." + id + ".hint");
+        int center = minecraft.getWindow().getGuiScaledWidth() / 2;
+        int y = ClientTimerState.visible() ? 25 : 8;
+        graphics.drawString(minecraft.font, title, center - minecraft.font.width(title) / 2, y, color, true);
+        graphics.drawString(minecraft.font, hint, center - minecraft.font.width(hint) / 2, y + 12, color, true);
     }
 }
