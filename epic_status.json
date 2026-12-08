@@ -16,5 +16,11 @@
     "geo": "geo/entity/gravity_warden.geo.json",
     "animation": "animations/entity/gravity_warden.animation.json",
     "texture": "textures/entity/gravity_warden.png"
+  },
+  "living_dungeon": {
+    "reward": "dungeon_key",
+    "geo": "geo/entity/dungeon_sentinel.geo.json",
+    "animation": "animations/entity/dungeon_sentinel.animation.json",
+    "texture": "textures/entity/dungeon_sentinel.png"
   }
 }

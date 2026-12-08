@@ -12,7 +12,8 @@ public final class ModEntities{
  public static final DeferredHolder<EntityType<?>,EntityType<ClockworkTitan>> CLOCKWORK_TITAN=ENTITY_TYPES.register("clockwork_titan",()->EntityType.Builder.of(ClockworkTitan::new,MobCategory.MONSTER).sized(2.2F,3.8F).clientTrackingRange(10).updateInterval(2).build("clockwork_titan"));
  public static final DeferredHolder<EntityType<?>,EntityType<EpicGuardianEntity>> MIRROR_SELF=ENTITY_TYPES.register("mirror_self",()->EntityType.Builder.of(EpicGuardianEntity::new,MobCategory.MONSTER).sized(.7F,2.0F).clientTrackingRange(10).updateInterval(2).build("mirror_self"));
  public static final DeferredHolder<EntityType<?>,EntityType<EpicGuardianEntity>> GRAVITY_WARDEN=ENTITY_TYPES.register("gravity_warden",()->EntityType.Builder.of(EpicGuardianEntity::new,MobCategory.MONSTER).sized(.9F,2.2F).clientTrackingRange(12).updateInterval(2).build("gravity_warden"));
+ public static final DeferredHolder<EntityType<?>,EntityType<EpicGuardianEntity>> DUNGEON_SENTINEL=ENTITY_TYPES.register("dungeon_sentinel",()->EntityType.Builder.of(EpicGuardianEntity::new,MobCategory.MONSTER).sized(1.05F,2.5F).clientTrackingRange(12).updateInterval(2).build("dungeon_sentinel"));
  private ModEntities(){}
  public static void register(IEventBus b){ENTITY_TYPES.register(b);b.addListener(ModEntities::attributes);}
- private static void attributes(EntityAttributeCreationEvent e){e.put(CLOCKWORK_TITAN.get(),ClockworkTitan.createAttributes().build());e.put(MIRROR_SELF.get(),EpicGuardianEntity.createAttributes().build());e.put(GRAVITY_WARDEN.get(),EpicGuardianEntity.createAttributes().build());}
+ private static void attributes(EntityAttributeCreationEvent e){e.put(CLOCKWORK_TITAN.get(),ClockworkTitan.createAttributes().build());e.put(MIRROR_SELF.get(),EpicGuardianEntity.createAttributes().build());e.put(GRAVITY_WARDEN.get(),EpicGuardianEntity.createAttributes().build());e.put(DUNGEON_SENTINEL.get(),EpicGuardianEntity.createAttributes().build());}
 }

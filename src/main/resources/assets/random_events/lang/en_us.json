@@ -577,7 +577,7 @@
   "event.random_events.gravity_wells": "Gravity Wells",
   "event.random_events.gravity_wells.progress": "Surges stabilized: %s/%s",
   "event.random_events.living_dungeon": "Living Dungeon",
-  "event.random_events.living_dungeon.guardian": "Dungeon Guardian · wave %s",
+  "event.random_events.living_dungeon.guardian": "Dungeon Sentinel · wave %s",
   "event.random_events.living_dungeon.wave": "Dungeon wave %s/%s",
   "event.random_events.time_loop": "Time Loop",
   "event.random_events.time_loop.progress": "Loops: %s/3 · activity: %s",
@@ -689,5 +689,11 @@
   "event.random_events.gravity_wells.surge": "Gravity surge %s",
   "event.random_events.gravity_wells.stage.1": "Collapse the three gravity anchors",
   "event.random_events.gravity_wells.stage.2": "The Warden is exposed — survive its pull fields",
-  "event.random_events.gravity_wells.stage.3": "Singularity overload — defeat the Warden"
+  "event.random_events.gravity_wells.stage.3": "Singularity overload — defeat the Warden",
+  "item.random_events.dungeon_key": "Dungeon Key",
+  "block.random_events.dungeon_seal": "Dungeon Seal",
+  "event.random_events.living_dungeon.seals": "Dungeon seals broken: %s/%s",
+  "event.random_events.living_dungeon.stage.1": "Break the three ancient dungeon seals",
+  "event.random_events.living_dungeon.stage.2": "Survive the awakened sentinel's assault",
+  "event.random_events.living_dungeon.stage.3": "Final chamber — defeat the last sentinel"
 }

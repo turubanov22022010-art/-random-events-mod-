@@ -689,5 +689,11 @@
   "event.random_events.gravity_wells.surge": "Гравитационный импульс %s",
   "event.random_events.gravity_wells.stage.1": "Разрушьте три гравитационных якоря",
   "event.random_events.gravity_wells.stage.2": "Страж открыт — переживите его поля притяжения",
-  "event.random_events.gravity_wells.stage.3": "Перегрузка сингулярности — победите Стража"
+  "event.random_events.gravity_wells.stage.3": "Перегрузка сингулярности — победите Стража",
+  "item.random_events.dungeon_key": "Ключ подземелья",
+  "block.random_events.dungeon_seal": "Печать подземелья",
+  "event.random_events.living_dungeon.seals": "Разрушено печатей подземелья: %s/%s",
+  "event.random_events.living_dungeon.stage.1": "Разрушьте три древние печати подземелья",
+  "event.random_events.living_dungeon.stage.2": "Переживите натиск пробудившегося стража",
+  "event.random_events.living_dungeon.stage.3": "Последний зал — победите финального стража"
 }

@@ -287,6 +287,34 @@ def draw_gravity_assets() -> None:
     (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/gravity_anchor.png",format="PNG",optimize=False)
 
 
+def draw_dungeon_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+    d.rectangle((15,5,48,20), fill=(83,65,48,255), outline=(24,18,14,255), width=2)
+    d.rectangle((19,9,44,17), fill=(133,101,70,255))
+    d.rectangle((22,11,27,15), fill=(255,190,75,255)); d.rectangle((37,11,42,15), fill=(255,190,75,255))
+    d.rectangle((12,21,51,46), fill=(65,50,42,255), outline=(20,15,12,255), width=2)
+    d.rectangle((18,26,45,41), fill=(117,79,53,255), outline=(204,151,87,255), width=2)
+    d.rectangle((24,30,39,37), fill=(39,29,25,255))
+    d.rectangle((5,23,13,43), fill=(80,60,45,255), outline=(20,15,12,255))
+    d.rectangle((50,23,58,43), fill=(80,60,45,255), outline=(20,15,12,255))
+    d.rectangle((17,46,29,60), fill=(54,41,34,255), outline=(20,15,12,255))
+    d.rectangle((35,46,47,60), fill=(54,41,34,255), outline=(20,15,12,255))
+    for x,y in ((15,22),(46,22),(19,44),(44,44),(12,8),(49,8)): d.rectangle((x,y,x+2,y+2), fill=(200,145,76,255))
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/dungeon_sentinel.png",format="PNG",optimize=False)
+    item = Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.polygon([(7,5),(25,5),(27,25),(16,30),(5,25)],fill=(91,59,38,255),outline=(224,173,99,255))
+    d.rectangle((10,9,21,22),fill=(182,129,66,255),outline=(45,30,21,255),width=2)
+    d.rectangle((13,12,18,19),fill=(255,220,125,255))
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/dungeon_key.png",format="PNG",optimize=False)
+    block = Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+    d.rectangle((3,3,28,28),fill=(45,35,29,255),outline=(190,132,76,255),width=2)
+    d.rectangle((7,7,24,24),fill=(100,69,46,255),outline=(230,180,112,255),width=2)
+    d.rectangle((11,11,20,20),fill=(210,154,83,255))
+    d.line((8,8,23,23),fill=(255,220,150,255),width=2)
+    (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/dungeon_seal.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -298,7 +326,8 @@ def main() -> None:
     draw_clockwork_assets()
     draw_mirror_assets()
     draw_gravity_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self and Gravity Warden assets.")
+    draw_dungeon_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden and Dungeon Sentinel assets.")
 
 
 if __name__ == "__main__":
