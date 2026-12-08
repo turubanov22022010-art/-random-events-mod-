@@ -611,5 +611,14 @@
   "event.random_events.watching_gods.progress": "Paths travelled: %s/4",
   "event.random_events.toy_kingdom": "Toy Kingdom",
   "event.random_events.toy_kingdom.toy": "Awakened Toy",
-  "event.random_events.toy_kingdom.progress": "Toys stopped: %s/5"
+  "event.random_events.toy_kingdom.progress": "Toys stopped: %s/5",
+  "event.random_events.mimic_outbreak": "Mimic Outbreak",
+  "event.random_events.mimic_outbreak.mimic": "Mimic",
+  "event.random_events.tidal_wave": "Tidal Wave",
+  "event.random_events.tidal_wave.progress": "Time in water: %s/90 sec.",
+  "event.random_events.ghost_train": "Ghost Train",
+  "event.random_events.ghost_train.progress": "Distance travelled: %s/1200 blocks",
+  "event.random_events.bone_garden": "Bone Garden",
+  "event.random_events.neon_city": "Neon City",
+  "event.random_events.neon_city.progress": "Time beneath the night sky: %s/90 sec."
 }
