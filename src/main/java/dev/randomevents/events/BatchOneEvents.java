@@ -505,7 +505,7 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player.isAlive() && state.elapsedTicks() >= durationTicks()
+            announce(player, player.isAlive() && state.elapsedTicks() >= durationTicks()
                     ? "event.random_events.temporal_debt.complete"
                     : "event.random_events.temporal_debt.failed");
         }
@@ -590,7 +590,7 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player.isAlive() && state.elapsedTicks() >= durationTicks()
+            announce(player, player.isAlive() && state.elapsedTicks() >= durationTicks()
                     ? "event.random_events.last_safe_zone.survived"
                     : "event.random_events.last_safe_zone.failed");
         }
