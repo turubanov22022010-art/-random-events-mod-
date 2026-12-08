@@ -1,0 +1,18 @@
+{
+  "mod.random_events.name": "Random Events",
+  "mod.random_events.description": "Мод со случайными событиями.",
+  "hud.random_events.next": "До следующего события: %s",
+  "message.random_events.started": "Событие началось: %s",
+  "message.random_events.no_events": "Нет доступных событий.",
+  "command.random_events.started": "Система событий запущена.",
+  "command.random_events.stopped": "Система событий остановлена.",
+  "command.random_events.paused": "Пауза переключена.",
+  "command.random_events.interval_set": "Интервал установлен: %s",
+  "command.random_events.random_interval": "Случайный интервал включён.",
+  "command.random_events.trigger_failed": "Не удалось запустить событие.",
+  "command.random_events.unknown_event": "Событие не найдено.",
+  "command.random_events.enabled": "Событие включено.",
+  "command.random_events.disabled": "Событие отключено.",
+  "command.random_events.weight_set": "Вес события изменён.",
+  "command.random_events.status": "Работает: %s | Пауза: %s | Осталось: %s | Активное событие: %s"
+}
