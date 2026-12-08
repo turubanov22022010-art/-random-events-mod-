@@ -153,14 +153,14 @@ tasks.register('verifyEpicAssets') {
 
         def missing = []
         status.each { eventId, metadata ->
-            if (!(metadata instanceof Map) || !metadata.reward) {
+            if (!(metadata instanceof Map) || !metadata.reward || !metadata.geo || !metadata.animation || !metadata.texture) {
                 missing << "${eventId}: missing reward item id in epic_status.json"
             } else {
                 def rewardId = metadata.reward.toString()
                 [
-                    "src/main/resources/assets/random_events/geo/entity/${eventId}.geo.json",
-                    "src/main/resources/assets/random_events/animations/entity/${eventId}.animation.json",
-                    "src/main/resources/assets/random_events/textures/entity/${eventId}.png",
+                    "src/main/resources/assets/random_events/${metadata.geo}",
+                    "src/main/resources/assets/random_events/${metadata.animation}",
+                    "src/main/resources/assets/random_events/${metadata.texture}",
                     "src/main/resources/assets/random_events/models/item/${rewardId}.json",
                     "src/main/resources/assets/random_events/textures/item/${rewardId}.png"
                 ].each { path ->
