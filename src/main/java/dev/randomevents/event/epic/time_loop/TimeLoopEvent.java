@@ -20,7 +20,7 @@ public final class TimeLoopEvent extends EpicEvent {
     }
 
     @Override protected void onEpicTick(ServerPlayer player, EventState state) {
-        int cycle = (state.elapsedTicks() / 300) % 3;
+
         if (state.elapsedTicks() % 300 == 0 && state.elapsedTicks() > 0) {
             state.data().putInt("loops", state.data().getInt("loops") + 1);
             player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 50, 0, true, false));
@@ -37,7 +37,7 @@ public final class TimeLoopEvent extends EpicEvent {
                     "event.random_events.time_loop.progress", Math.min(3, state.data().getInt("loops")),
                     state.data().getInt("distanceTicks") / 20), true);
         }
-        player.serverLevel().setDayTime(player.serverLevel().getDayTime() + (cycle == 1 ? -2 : 2));
+
     }
 
     @Override protected boolean objectiveCompleted(ServerPlayer player, EventState state) {
