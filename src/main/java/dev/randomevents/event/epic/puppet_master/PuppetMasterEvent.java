@@ -14,7 +14,7 @@ import net.minecraft.world.item.Items;
 
 public final class PuppetMasterEvent extends EpicEvent {
     public PuppetMasterEvent() {
-        super("puppet_master", 9000, new ItemStack(Items.STRONGHOLD_PORTAL_FRAME, 1));
+        super("puppet_master", 9000, new ItemStack(Items.END_PORTAL_FRAME, 1));
     }
 
     @Override
