@@ -91,7 +91,7 @@ public final class MemoryThiefEvent extends EpicEvent {
         if (phase != state.data().getInt("phase")) {
             state.data().putInt("phase", phase);
             thief.setPhase(phase);
-            thief.playSound(SoundEvents.SOUL_ESCAPE, 1.4F, 0.6F + phase * 0.2F);
+            thief.playSound(SoundEvents.SOUL_ESCAPE.value(), 1.4F, 0.6F + phase * 0.2F);
             player.serverLevel().sendParticles(ParticleTypes.SOUL,
                     thief.getX(), thief.getY() + 1, thief.getZ(), 50 + phase * 15, 1.1, 1, 1.1, 0.05);
         }
