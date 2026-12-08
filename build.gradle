@@ -69,7 +69,7 @@ tasks.register('verifyEventCatalog') {
         ['ru_ru', 'en_us'].each { locale ->
             def langFile = file("src/main/resources/assets/random_events/lang/${locale}.json")
             def translations = json.parse(langFile)
-            def missing = eventIds.findAll { !translations.containsKey("event.random_events.${it}") }
+            def missing = eventIds.findAll { !translations.containsKey('event.random_events.' + it) }
             if (!missing.isEmpty()) {
                 throw new GradleException("Missing ${locale} event translations: ${missing.join(', ')}")
             }
