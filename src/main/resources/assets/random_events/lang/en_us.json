@@ -620,5 +620,16 @@
   "event.random_events.ghost_train.progress": "Distance travelled: %s/1200 blocks",
   "event.random_events.bone_garden": "Bone Garden",
   "event.random_events.neon_city": "Neon City",
-  "event.random_events.neon_city.progress": "Time beneath the night sky: %s/90 sec."
+  "event.random_events.neon_city.progress": "Time beneath the night sky: %s/90 sec.",
+  "event.random_events.cursed_compass": "Cursed Compass",
+  "event.random_events.cursed_compass.progress": "Waypoints reached: %s/4",
+  "event.random_events.puppet_master": "Puppet Master",
+  "event.random_events.puppet_master.puppet": "Puppet",
+  "event.random_events.puppet_master.progress": "Puppets freed: %s/3",
+  "event.random_events.item_devourer": "Item Devourer",
+  "event.random_events.item_devourer.progress": "Time empty-handed: %s/45 sec.",
+  "event.random_events.elemental_shrines": "Elemental Shrines",
+  "event.random_events.elemental_shrines.progress": "Shrines completed: %s/3",
+  "event.random_events.sandworm": "Sandworm",
+  "event.random_events.sandworm.name": "Sandworm"
 }
