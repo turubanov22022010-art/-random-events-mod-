@@ -52,10 +52,10 @@ public final class EventSupport {
         return new BlockPos(blockX, y, blockZ);
     }
 
-    public static <T extends Mob> T spawnMob(ServerPlayer player, EventState state,
-                                      EntityType<T> type, double x, double z) {
+    public static Mob spawnMob(ServerPlayer player, EventState state,
+                                      EntityType<? extends Mob> type, double x, double z) {
         ServerLevel level = player.serverLevel();
-        T mob = type.create(level);
+        Mob mob = type.create(level);
         if (mob == null) return null;
         BlockPos pos = safeSurface(level, x, z);
         mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
