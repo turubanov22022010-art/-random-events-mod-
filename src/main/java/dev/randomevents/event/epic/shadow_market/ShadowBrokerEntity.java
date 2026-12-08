@@ -61,14 +61,14 @@ public final class ShadowBrokerEntity extends Monster implements GeoEntity {
     public int getGoldPaid() { return goldPaid; }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("GoldPaid", goldPaid);
         tag.putBoolean("TradeOpen", tradeOpen);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         goldPaid = Math.max(0, Math.min(12, tag.getInt("GoldPaid")));
         tradeOpen = tag.getBoolean("TradeOpen");
