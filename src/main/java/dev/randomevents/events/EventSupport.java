@@ -2,6 +2,9 @@ package dev.randomevents.events;
 
 import dev.randomevents.core.EventState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +23,27 @@ import java.util.UUID;
 
 final class EventSupport {
     private EventSupport() {}
+
+    static void captureEffect(ServerPlayer player, EventState state, Holder<MobEffect> effect, String key) {
+        MobEffectInstance current = player.getEffect(effect);
+        state.data().putBoolean(key + "Present", current != null);
+        if (current == null) return;
+        state.data().putInt(key + "Duration", current.getDuration());
+        state.data().putInt(key + "Amplifier", current.getAmplifier());
+        state.data().putBoolean(key + "Ambient", current.isAmbient());
+        state.data().putBoolean(key + "Visible", current.isVisible());
+        state.data().putBoolean(key + "ShowIcon", current.showIcon());
+    }
+
+    static void restoreEffect(ServerPlayer player, EventState state, Holder<MobEffect> effect, String key) {
+        player.removeEffect(effect);
+        if (!state.data().getBoolean(key + "Present")) return;
+        int remaining = state.data().getInt(key + "Duration") - state.elapsedTicks();
+        if (remaining <= 0) return;
+        player.addEffect(new MobEffectInstance(effect, remaining, state.data().getInt(key + "Amplifier"),
+                state.data().getBoolean(key + "Ambient"), state.data().getBoolean(key + "Visible"),
+                state.data().getBoolean(key + "ShowIcon")));
+    }
 
     static BlockPos safeSurface(ServerLevel level, double x, double z) {
         int blockX = (int) Math.floor(x);

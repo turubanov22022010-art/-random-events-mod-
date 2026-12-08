@@ -241,6 +241,7 @@ public final class BatchOneEvents {
             Warden warden = EventSupport.spawnMob(player, state, EntityType.WARDEN,
                     player.getX() - direction.x * 22.0D, player.getZ() - direction.z * 22.0D);
             if (warden != null) warden.setCustomName(Component.translatable("event.random_events.silent_expedition.warden"));
+            EventSupport.captureEffect(player, state, MobEffects.DARKNESS, "silent_darkness");
             player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0, true, false));
         }
 
@@ -274,7 +275,7 @@ public final class BatchOneEvents {
             announce(player, state.data().getBoolean("success")
                     ? "event.random_events.silent_expedition.success"
                     : "event.random_events.silent_expedition.failed");
-            player.removeEffect(MobEffects.DARKNESS);
+
         }
     }
 
@@ -330,6 +331,7 @@ public final class BatchOneEvents {
             super.onStart(player, state);
             state.data().putInt("shardsBefore",
                     player.getInventory().countItem(Items.PRISMARINE_SHARD));
+            EventSupport.captureEffect(player, state, MobEffects.WATER_BREATHING, "sunken_breathing");
             player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, durationTicks(), 0, true, false));
             for (int i = 0; i < 3; i++) {
                 double angle = i * (Math.PI * 2.0D / 3.0D);
@@ -353,7 +355,12 @@ public final class BatchOneEvents {
             announce(player, shouldFinish(player, state)
                     ? "event.random_events.sunken_expedition.success"
                     : "event.random_events.sunken_expedition.failed");
-            player.removeEffect(MobEffects.WATER_BREATHING);
+        }
+
+        @Override
+        public void onCleanup(ServerPlayer player, EventState state) {
+            super.onCleanup(player, state);
+            EventSupport.restoreEffect(player, state, MobEffects.WATER_BREATHING, "sunken_breathing");
         }
     }
 
@@ -363,6 +370,7 @@ public final class BatchOneEvents {
         @Override
         public void onStart(ServerPlayer player, EventState state) {
             super.onStart(player, state);
+            EventSupport.captureEffect(player, state, MobEffects.MOVEMENT_SLOWDOWN, "rift_slowdown");
             for (int i = 0; i < 3; i++) {
                 double angle = i * (Math.PI * 2.0D / 3.0D);
                 double x = player.getX() + Math.cos(angle) * 13.0D;
@@ -424,6 +432,12 @@ public final class BatchOneEvents {
             announce(player, shouldFinish(player, state)
                     ? "event.random_events.reality_rift.success"
                     : "event.random_events.reality_rift.failed");
+        }
+
+        @Override
+        public void onCleanup(ServerPlayer player, EventState state) {
+            super.onCleanup(player, state);
+            EventSupport.restoreEffect(player, state, MobEffects.MOVEMENT_SLOWDOWN, "rift_slowdown");
         }
     }
 
@@ -560,6 +574,7 @@ public final class BatchOneEvents {
         @Override
         public void onStart(ServerPlayer player, EventState state) {
             super.onStart(player, state);
+            EventSupport.captureEffect(player, state, MobEffects.MOVEMENT_SLOWDOWN, "zone_slowdown");
             state.data().putDouble("centerX", player.getX());
             state.data().putDouble("centerZ", player.getZ());
             state.data().putDouble("startRadius", 22.0D);
@@ -593,6 +608,12 @@ public final class BatchOneEvents {
             announce(player, player.isAlive() && state.elapsedTicks() >= durationTicks()
                     ? "event.random_events.last_safe_zone.survived"
                     : "event.random_events.last_safe_zone.failed");
+        }
+
+        @Override
+        public void onCleanup(ServerPlayer player, EventState state) {
+            super.onCleanup(player, state);
+            EventSupport.restoreEffect(player, state, MobEffects.MOVEMENT_SLOWDOWN, "zone_slowdown");
         }
     }
 }
