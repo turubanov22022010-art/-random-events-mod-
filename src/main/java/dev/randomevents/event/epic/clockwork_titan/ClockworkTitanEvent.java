@@ -20,9 +20,8 @@ public final class ClockworkTitanEvent extends EpicEvent {
         if (titan != null) {
             titan.setCustomName(net.minecraft.network.chat.Component.translatable("event.random_events.clockwork_titan.boss"));
             titan.setCustomNameVisible(true);
-            titan.setMaxHealth(180.0F);
-            titan.setHealth(180.0F);
             titan.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(180.0D);
+            titan.setHealth(180.0F);
             titan.setTarget(player);
         }
         state.data().putInt("lastPhase", 0);
