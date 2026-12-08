@@ -238,5 +238,65 @@
     "geo": "geo/entity/silence_herald.geo.json",
     "animation": "animations/entity/silence_herald.animation.json",
     "texture": "textures/entity/silence_herald.png"
+  },
+  "forbidden_library": {
+    "reward": "forbidden_tome",
+    "geo": "geo/entity/forbidden_librarian.geo.json",
+    "animation": "animations/entity/forbidden_librarian.animation.json",
+    "texture": "textures/entity/forbidden_librarian.png"
+  },
+  "mech_pilot": {
+    "reward": "mech_core",
+    "geo": "geo/entity/mech_pilot.geo.json",
+    "animation": "animations/entity/mech_pilot.animation.json",
+    "texture": "textures/entity/mech_pilot.png"
+  },
+  "wishing_well": {
+    "reward": "wish_coin",
+    "geo": "geo/entity/wish_wraith.geo.json",
+    "animation": "animations/entity/wish_wraith.animation.json",
+    "texture": "textures/entity/wish_wraith.png"
+  },
+  "shapeshifter_hunt": {
+    "reward": "shapeshifter_essence",
+    "geo": "geo/entity/shapeshifter.geo.json",
+    "animation": "animations/entity/shapeshifter.animation.json",
+    "texture": "textures/entity/shapeshifter.png"
+  },
+  "sky_pirates": {
+    "reward": "sky_pirate_compass",
+    "geo": "geo/entity/sky_pirate_captain.geo.json",
+    "animation": "animations/entity/sky_pirate_captain.animation.json",
+    "texture": "textures/entity/sky_pirate_captain.png"
+  },
+  "crystal_resonance": {
+    "reward": "crystal_heart",
+    "geo": "geo/entity/crystal_guardian.geo.json",
+    "animation": "animations/entity/crystal_guardian.animation.json",
+    "texture": "textures/entity/crystal_guardian.png"
+  },
+  "nightmare_realm": {
+    "reward": "nightmare_essence",
+    "geo": "geo/entity/nightmare_stalker.geo.json",
+    "animation": "animations/entity/nightmare_stalker.animation.json",
+    "texture": "textures/entity/nightmare_stalker.png"
+  },
+  "ent_march": {
+    "reward": "ent_seed",
+    "geo": "geo/entity/ancient_ent.geo.json",
+    "animation": "animations/entity/ancient_ent.animation.json",
+    "texture": "textures/entity/ancient_ent.png"
+  },
+  "world_eater": {
+    "reward": "world_eater_core",
+    "geo": "geo/entity/world_eater.geo.json",
+    "animation": "animations/entity/world_eater.animation.json",
+    "texture": "textures/entity/world_eater.png"
+  },
+  "architect_trial": {
+    "reward": "architect_seal",
+    "geo": "geo/entity/architect.geo.json",
+    "animation": "animations/entity/architect.animation.json",
+    "texture": "textures/entity/architect.png"
   }
 }

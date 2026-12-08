@@ -73,6 +73,16 @@ public final class ModItems{
  public static final DeferredItem<Item> PORTAL_COMPASS=ITEMS.register("portal_compass",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<Item> HONEY_WARLORD_BADGE=ITEMS.register("honey_warlord_badge",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<Item> SILENCE_CORE=ITEMS.register("silence_core",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> FORBIDDEN_TOME=ITEMS.register("forbidden_tome",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> MECH_CORE=ITEMS.register("mech_core",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> WISH_COIN=ITEMS.register("wish_coin",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> SHAPESHIFTER_ESSENCE=ITEMS.register("shapeshifter_essence",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> SKY_PIRATE_COMPASS=ITEMS.register("sky_pirate_compass",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> CRYSTAL_HEART=ITEMS.register("crystal_heart",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> NIGHTMARE_ESSENCE=ITEMS.register("nightmare_essence",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> ENT_SEED=ITEMS.register("ent_seed",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> WORLD_EATER_CORE=ITEMS.register("world_eater_core",()->new Item(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> ARCHITECT_SEAL=ITEMS.register("architect_seal",()->new Item(new Item.Properties().stacksTo(16)));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}
 }
