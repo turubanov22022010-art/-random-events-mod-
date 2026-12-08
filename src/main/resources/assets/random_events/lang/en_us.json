@@ -580,5 +580,15 @@
   "event.random_events.living_dungeon.guardian": "Dungeon Guardian · wave %s",
   "event.random_events.living_dungeon.wave": "Dungeon wave %s/%s",
   "event.random_events.time_loop": "Time Loop",
-  "event.random_events.time_loop.progress": "Loops: %s/3 · activity: %s"
+  "event.random_events.time_loop.progress": "Loops: %s/3 · activity: %s",
+  "event.random_events.sky_whale": "Sky Whale",
+  "event.random_events.sky_whale.progress": "Time in the upper currents: %s/30 sec.",
+  "event.random_events.shadow_market": "Shadow Market",
+  "event.random_events.shadow_market.progress": "Gold paid to the trader: %s/12",
+  "event.random_events.glitch_plague": "Glitch Plague",
+  "event.random_events.glitch_plague.progress": "Phases survived: %s/3",
+  "event.random_events.dream_realm": "Dream Realm",
+  "event.random_events.dream_realm.progress": "Dreams traversed: %s/3",
+  "event.random_events.memory_thief": "Memory Thief",
+  "event.random_events.memory_thief.progress": "Resistance: %s/60 sec."
 }
