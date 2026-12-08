@@ -1,8 +1,69 @@
 package dev.randomevents.event.epic.cursed_compass;
-import dev.randomevents.core.EventState;import dev.randomevents.event.epic.EpicEvent;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.Items;
-public final class CursedCompassEvent extends EpicEvent{
- public CursedCompassEvent(){super("cursed_compass",7200,new ItemStack(Items.COMPASS,1));}
- @Override protected void onEpicStart(ServerPlayer p,EventState s){s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());s.data().putInt("checkpoints",0);}
- @Override protected void onEpicTick(ServerPlayer p,EventState s){double dx=p.getX()-s.data().getDouble("x"),dz=p.getZ()-s.data().getDouble("z");if(dx*dx+dz*dz>625){s.data().putInt("checkpoints",s.data().getInt("checkpoints")+1);s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());}if(s.elapsedTicks()%20==0)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("event.random_events.cursed_compass.progress",s.data().getInt("checkpoints"),4),true);if(s.elapsedTicks()%100==0)p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH,p.getX(),p.getY()+1,p.getZ(),16,1,1,1,0.02);}
- @Override protected boolean objectiveCompleted(ServerPlayer p,EventState s){return s.data().getInt("checkpoints")>=4;}
+
+import dev.randomevents.core.EventState;
+import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.events.EventSupport;
+import dev.randomevents.registry.ModEntities;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+public final class CursedCompassEvent extends EpicEvent {
+    private static final int CHECKPOINTS = 4;
+    private static final double STEP = 28.0D;
+
+    public CursedCompassEvent() {
+        super("cursed_compass", 7200, new ItemStack(Items.RECOVERY_COMPASS));
+    }
+
+    @Override
+    protected void onEpicStart(ServerPlayer player, EventState state) {
+        state.data().putDouble("origin_x", player.getX());
+        state.data().putDouble("origin_z", player.getZ());
+        state.data().putInt("checkpoint", 0);
+        state.data().putInt("direction", player.serverLevel().random.nextInt(4));
+        Mob wraith = EventSupport.spawnMob(player, state, ModEntities.CURSED_COMPASS_WRAITH.get(),
+                player.getX() + 12, player.getZ() + 12);
+        if (wraith != null) {
+            wraith.setCustomName(Component.translatable("event.random_events.cursed_compass.wraith"));
+            wraith.setCustomNameVisible(true);
+            wraith.setTarget(player);
+            wraith.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(70.0D);
+            wraith.setHealth(70.0F);
+        } else {
+            state.data().putBoolean("wraith_missing", true);
+        }
+        player.getInventory().add(new ItemStack(Items.COMPASS));
+        player.displayClientMessage(Component.translatable("event.random_events.cursed_compass.hint"), false);
+    }
+
+    @Override
+    protected void onEpicTick(ServerPlayer player, EventState state) {
+        int checkpoint = state.data().getInt("checkpoint");
+        if (checkpoint < CHECKPOINTS) {
+            double angle = (state.data().getInt("direction") + checkpoint) * Math.PI / 2.0D;
+            double targetX = state.data().getDouble("origin_x") + Math.cos(angle) * STEP * (checkpoint + 1);
+            double targetZ = state.data().getDouble("origin_z") + Math.sin(angle) * STEP * (checkpoint + 1);
+            double dx = player.getX() - targetX;
+            double dz = player.getZ() - targetZ;
+            player.serverLevel().sendParticles(ParticleTypes.WITCH, targetX, player.getY(), targetZ, 3, .7, .8, .7, .01);
+            if (dx * dx + dz * dz <= 36.0D) {
+                state.data().putInt("checkpoint", checkpoint + 1);
+                player.serverLevel().sendParticles(ParticleTypes.PORTAL, targetX, player.getY() + 1, targetZ, 45, 1, 1, 1, .08);
+                player.displayClientMessage(Component.translatable("event.random_events.cursed_compass.checkpoint", checkpoint + 1, CHECKPOINTS), false);
+            }
+        }
+        if (state.elapsedTicks() % 20 == 0) {
+            player.displayClientMessage(Component.translatable("event.random_events.cursed_compass.progress",
+                    state.data().getInt("checkpoint"), CHECKPOINTS), true);
+        }
+    }
+
+    @Override
+    protected boolean objectiveCompleted(ServerPlayer player, EventState state) {
+        return state.data().getInt("checkpoint") >= CHECKPOINTS;
+    }
 }
