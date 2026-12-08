@@ -78,7 +78,7 @@ public final class WorldEaterEvent extends EpicEvent {
                 if (phase != state.data().getInt("phase")) {
                     state.data().putInt("phase", phase);
                     eater.setPhase(phase);
-                    eater.playSound(SoundEvents.RESPAWN_ANCHOR_DEPLETE,
+                    eater.playSound(SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(),
                             1.4F, 0.55F + phase * 0.22F);
                     player.serverLevel().sendParticles(ParticleTypes.LARGE_SMOKE,
                             eater.getX(), eater.getY() + 1.0D, eater.getZ(),
