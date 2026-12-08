@@ -65,7 +65,7 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: random-events-${{ github.ref_name }}
+          name: random-events-build-${{ github.run_number }}
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
