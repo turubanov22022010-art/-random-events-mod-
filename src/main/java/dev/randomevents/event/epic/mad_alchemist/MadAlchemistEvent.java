@@ -1,0 +1,8 @@
+package dev.randomevents.event.epic.mad_alchemist;
+import dev.randomevents.core.EventState;import dev.randomevents.event.epic.EpicEvent;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.effect.MobEffectInstance;import net.minecraft.world.effect.MobEffects;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.Items;
+public final class MadAlchemistEvent extends EpicEvent{
+ public MadAlchemistEvent(){super("mad_alchemist",7200,new ItemStack(Items.POTION,12));}
+ @Override protected void onEpicTick(ServerPlayer p,EventState s){if(s.elapsedTicks()%180==0){int n=(s.elapsedTicks()/180)%4;if(n==0)p.addEffect(new MobEffectInstance(MobEffects.JUMP,140,2));else if(n==1)p.addEffect(new MobEffectInstance(MobEffects.SPEED,140,1));else if(n==2)p.addEffect(new MobEffectInstance(MobEffects.CONFUSION,100,0));else p.addEffect(new MobEffectInstance(MobEffects.GLOWING,140,0));}if(s.elapsedTicks()%20==0)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("event.random_events.mad_alchemist.progress",s.elapsedTicks()/20,180),true);}
+ @Override protected boolean objectiveCompleted(ServerPlayer p,EventState s){return s.elapsedTicks()>=3600&&p.isAlive();}
+ @Override protected void onEpicCleanup(ServerPlayer p,EventState s){p.removeEffect(MobEffects.JUMP);p.removeEffect(MobEffects.SPEED);p.removeEffect(MobEffects.CONFUSION);p.removeEffect(MobEffects.GLOWING);}
+}
