@@ -144,6 +144,21 @@ tasks.register('verifyEpicAssets') {
             throw new GradleException('epic_status.json must contain at least one completed epic event.')
         }
 
+        // Parse every JSON resource, not only language and status files.
+        def assetsRoot = file('src/main/resources/assets/random_events')
+        def jsonParser = new groovy.json.JsonSlurper()
+        def invalidJson = []
+        fileTree(assetsRoot).matching { include '**/*.json' }.files.each { jsonFile ->
+            try {
+                jsonParser.parse(jsonFile)
+            } catch (Exception exception) {
+                invalidJson << "${assetsRoot.toPath().relativize(jsonFile.toPath())}: ${exception.message}"
+            }
+        }
+        if (!invalidJson.isEmpty()) {
+            throw new GradleException("Invalid asset JSON files:\\n - " + invalidJson.join("\\n - "))
+        }
+
         def locales = [:]
         ['ru_ru', 'en_us'].each { locale ->
             def langFile = file("src/main/resources/assets/random_events/lang/${locale}.json")
@@ -178,10 +193,30 @@ tasks.register('verifyEpicAssets') {
             }
         }
 
+        // Every entity geometry needs its matching animation, texture and display name.
+        def geoFiles = fileTree(new File(assetsRoot, 'geo/entity')).matching { include '*.geo.json' }.files
+        geoFiles.each { geoFile ->
+            def entityId = geoFile.name.substring(0, geoFile.name.length() - '.geo.json'.length())
+            [
+                new File(assetsRoot, "animations/entity/${entityId}.animation.json"),
+                new File(assetsRoot, "textures/entity/${entityId}.png")
+            ].each { required ->
+                if (!required.isFile() || required.length() == 0) {
+                    missing << "entity ${entityId}: missing ${assetsRoot.toPath().relativize(required.toPath())}"
+                }
+            }
+            ['ru_ru', 'en_us'].each { locale ->
+                def key = "entity.random_events.${entityId}"
+                if (!locales[locale].containsKey(key) || !locales[locale][key]?.toString()?.trim()) {
+                    missing << "entity ${entityId}: missing ${locale} translation ${key}"
+                }
+            }
+        }
+
         if (!missing.isEmpty()) {
             throw new GradleException("Epic asset verification failed:\\n - " + missing.join("\\n - "))
         }
-        logger.lifecycle("Verified complete custom assets for ${status.size()} epic event(s): ${status.keySet().sort().join(', ')}")
+        logger.lifecycle("Verified all asset JSON and entity geometry/animation/texture/name sets.")
     }
 }
 
