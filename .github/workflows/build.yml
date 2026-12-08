@@ -84,6 +84,18 @@ jobs:
       - name: Create source ZIP
         run: |
           git archive --format=zip --prefix=random-events-source/ HEAD -o random-events-source.zip
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+          archive = Path("random-events-source.zip")
+          with ZipFile(archive, "a", compression=ZIP_DEFLATED) as output:
+              existing = set(output.namelist())
+              for source in Path("src/main/resources/assets/random_events").rglob("*"):
+                  if source.is_file():
+                      name = "random-events-source/" + source.as_posix()
+                      if name not in existing:
+                          output.write(source, name)
+          PY
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:

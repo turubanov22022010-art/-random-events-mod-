@@ -62,7 +62,7 @@ public final class EventSupport {
         ServerLevel level = player.serverLevel();
         T mob = type.create(level);
         if (mob == null) return null;
-        BlockPos pos = safeSurface(level, x, z);
+        BlockPos pos = safeSpawn(player, x, z);
         mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
                 level.random.nextFloat() * 360.0F, 0.0F);
         mob.setPersistenceRequired();
@@ -77,7 +77,7 @@ public final class EventSupport {
         ServerLevel level = player.serverLevel();
         Mob mob = type.create(level);
         if (mob == null) return null;
-        BlockPos pos = safeSurface(level, x, z);
+        BlockPos pos = safeSpawn(player, x, z);
         mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
                 level.random.nextFloat() * 360.0F, 0.0F);
         mob.setPersistenceRequired();
