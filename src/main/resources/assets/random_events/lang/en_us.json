@@ -569,5 +569,16 @@
   "event.random_events.epic.stage.2": "Stage Two",
   "event.random_events.epic.stage.3": "Final Stage",
   "event.random_events.epic.success": "Challenge completed. Reward granted.",
-  "event.random_events.epic.failure": "Challenge failed. The consequences have caught up with you."
+  "event.random_events.epic.failure": "Challenge failed. The consequences have caught up with you.",
+  "event.random_events.clockwork_titan": "Clockwork Titan",
+  "event.random_events.clockwork_titan.boss": "The Clockwork Titan",
+  "event.random_events.mirror_self": "Mirror Self",
+  "event.random_events.mirror_self.name": "Your Reflection",
+  "event.random_events.gravity_wells": "Gravity Wells",
+  "event.random_events.gravity_wells.progress": "Surges stabilized: %s/%s",
+  "event.random_events.living_dungeon": "Living Dungeon",
+  "event.random_events.living_dungeon.guardian": "Dungeon Guardian · wave %s",
+  "event.random_events.living_dungeon.wave": "Dungeon wave %s/%s",
+  "event.random_events.time_loop": "Time Loop",
+  "event.random_events.time_loop.progress": "Loops: %s/3 · activity: %s"
 }
