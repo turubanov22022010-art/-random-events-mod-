@@ -9,6 +9,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 
 import java.util.ArrayList;
@@ -19,7 +21,29 @@ public final class EventManager {
     private EventManager() {}
 
     public static RandomEventsSavedData data(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(RandomEventsSavedData.FACTORY, "random_events");
+        return level.getServer().overworld().getDataStorage()
+                .computeIfAbsent(RandomEventsSavedData.FACTORY, "random_events");
+    }
+
+    @SubscribeEvent
+    public static void onPlayerDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            endActive(player, data(player.serverLevel()));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            endActive(player, data(player.serverLevel()));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            endActive(player, data(player.serverLevel()));
+        }
     }
 
     @SubscribeEvent
