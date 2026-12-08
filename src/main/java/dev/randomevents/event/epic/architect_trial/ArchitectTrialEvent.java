@@ -4,6 +4,8 @@ import dev.randomevents.core.EventManager;
 import dev.randomevents.core.EventState;
 import dev.randomevents.core.RandomEventsSavedData;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -17,11 +19,17 @@ public final class ArchitectTrialEvent extends EpicEvent {
     private static final double BUILD_RADIUS_SQUARED = 400.0D;
 
     public ArchitectTrialEvent() {
-        super("architect_trial", 9000, new ItemStack(Items.DIAMOND_BLOCK, 8));
+        super("architect_trial", 9000, new ItemStack(ModItems.ARCHITECT_SEAL.get(), 1));
     }
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.ARCHITECT.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.architect"));
+            guardian.setCustomNameVisible(true);
+        }
         BlockPos origin = player.blockPosition();
         state.data().putInt("origin_x", origin.getX());
         state.data().putInt("origin_y", origin.getY());

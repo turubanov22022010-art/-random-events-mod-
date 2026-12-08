@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.ent_march;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.events.EventSupport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,11 +20,17 @@ public final class EntMarchEvent extends EpicEvent {
     private static final int GROVES = 3;
 
     public EntMarchEvent() {
-        super("ent_march", 9000, new ItemStack(Items.OAK_SAPLING, 64));
+        super("ent_march", 9000, new ItemStack(ModItems.ENT_SEED.get(), 1));
     }
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.ANCIENT_ENT.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.ancient_ent"));
+            guardian.setCustomNameVisible(true);
+        }
         double forward = Math.toRadians(player.getYRot());
         for (int i = 0; i < GROVES; i++) {
             double distance = 15.0D + i * 13.0D;

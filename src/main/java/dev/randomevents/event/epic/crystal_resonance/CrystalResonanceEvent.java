@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.crystal_resonance;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.events.EventSupport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,11 +19,17 @@ public final class CrystalResonanceEvent extends EpicEvent {
     private static final int REQUIRED_SHARDS = 3;
 
     public CrystalResonanceEvent() {
-        super("crystal_resonance", 7200, new ItemStack(Items.AMETHYST_BLOCK, 24));
+        super("crystal_resonance", 7200, new ItemStack(ModItems.CRYSTAL_HEART.get(), 1));
     }
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.CRYSTAL_GUARDIAN.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.crystal_guardian"));
+            guardian.setCustomNameVisible(true);
+        }
         state.data().putInt("initial_shards", player.getInventory().countItem(Items.AMETHYST_SHARD));
         state.data().putInt("shards", 0);
 

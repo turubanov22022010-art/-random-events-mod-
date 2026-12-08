@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.nightmare_realm;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.events.EventSupport;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -19,7 +21,7 @@ public final class NightmareRealmEvent extends EpicEvent {
     private static final int WAVES = 3;
 
     public NightmareRealmEvent() {
-        super("nightmare_realm", 9000, new ItemStack(Items.ECHO_SHARD, 16));
+        super("nightmare_realm", 9000, new ItemStack(ModItems.NIGHTMARE_ESSENCE.get(), 1));
     }
 
     @Override
@@ -27,6 +29,12 @@ public final class NightmareRealmEvent extends EpicEvent {
         EventSupport.captureEffect(player, state, MobEffects.DARKNESS, "nightmare_darkness");
         EventSupport.captureEffect(player, state, MobEffects.BLINDNESS, "nightmare_blindness");
         EventSupport.captureEffect(player, state, MobEffects.WEAKNESS, "nightmare_weakness");
+        var guardian = EventSupport.spawnMob(player, state, ModEntities.NIGHTMARE_STALKER.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (guardian != null) {
+            guardian.setTarget(player);
+            guardian.setCustomName(net.minecraft.network.chat.Component.translatable("entity.random_events.nightmare_stalker"));
+            guardian.setCustomNameVisible(true);
+        }
         state.data().putInt("wave", 0);
         state.data().putBoolean("wave_spawned", true);
         spawnWave(player, state, 0);

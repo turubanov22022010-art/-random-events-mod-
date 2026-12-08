@@ -2,6 +2,8 @@ package dev.randomevents.event.epic.world_eater;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
@@ -21,7 +23,7 @@ public final class WorldEaterEvent extends EpicEvent {
     private static final int FRAGMENTS = 3;
 
     public WorldEaterEvent() {
-        super("world_eater", 9000, new ItemStack(Items.NETHERITE_INGOT, 4));
+        super("world_eater", 9000, new ItemStack(ModItems.WORLD_EATER_CORE.get(), 1));
     }
 
     @Override
@@ -47,7 +49,7 @@ public final class WorldEaterEvent extends EpicEvent {
             EventSupport.track(state, fragment, "item");
         }
 
-        Mob mob = EventSupport.spawnMob(player, state, ModEntities.ITEM_DEVOURER.get(),
+        Mob mob = EventSupport.spawnMob(player, state, ModEntities.WORLD_EATER.get(),
                 player.getX() + 10.0D, player.getZ() + 8.0D);
         if (mob instanceof EpicGuardianEntity eater) {
             eater.setCustomName(Component.translatable("event.random_events.world_eater.boss"));
