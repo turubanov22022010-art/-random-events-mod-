@@ -640,5 +640,15 @@
   "event.random_events.dice_god": "Dice God",
   "event.random_events.dice_god.progress": "Fate rolls: %s/5",
   "event.random_events.phantom_orchestra": "Phantom Orchestra",
-  "event.random_events.phantom_orchestra.progress": "Silence maintained: %s/60 sec."
+  "event.random_events.phantom_orchestra.progress": "Silence maintained: %s/60 sec.",
+  "event.random_events.ice_titan_thaw": "Ice Titan Thaw",
+  "event.random_events.ice_titan_thaw.progress": "Heat accumulated: %s/45 sec.",
+  "event.random_events.soul_lanterns": "Soul Lanterns",
+  "event.random_events.soul_lanterns.progress": "Soul lights kindled: %s/5",
+  "event.random_events.portal_chase": "Portal Chase",
+  "event.random_events.portal_chase.progress": "Distance travelled: %s/1500 blocks",
+  "event.random_events.honey_war": "Honey War",
+  "event.random_events.honey_war.progress": "Honey supply: %s/8",
+  "event.random_events.silent_apocalypse": "Silent Apocalypse",
+  "event.random_events.silent_apocalypse.progress": "Survived: %s/90 sec."
 }
