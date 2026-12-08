@@ -557,6 +557,12 @@ def draw_batch_six_assets() -> None:
         d.rectangle((35, 46, 47, 60), fill=base, outline=(10, 8, 12, 255))
         for x, y in ((15, 22), (46, 22), (19, 44), (44, 44), (12, 8), (49, 8)):
             d.rectangle((x, y, x + 2, y + 2), fill=glow)
+        if mob_id == "sandworm":
+            mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+            for x, y, rx, ry, color in ((7, 27, 11, 12, base), (20, 27, 10, 11, accent), (33, 27, 10, 10, base), (45, 26, 10, 9, accent), (56, 24, 8, 8, base)):
+                d.ellipse((x-rx//2, y-ry//2, x+rx//2, y+ry//2), fill=color, outline=glow, width=2)
+            d.ellipse((49, 18, 54, 23), fill=glow); d.ellipse((58, 18, 62, 23), fill=glow)
+            d.line((48, 34, 60, 36), fill=(20, 12, 8, 255), width=2)
         (textures / "entity").mkdir(parents=True, exist_ok=True)
         mob.save(textures / f"entity/{mob_id}.png", format="PNG", optimize=False)
 
