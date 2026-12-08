@@ -9,16 +9,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Phantom;
-import net.minecraft.world.entity.monster.Warden;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.monster.Endermite;
-import net.minecraft.world.entity.monster.Illusioner;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
@@ -200,11 +196,15 @@ public final class BatchTwoEvents {
         @Override
         public void onStart(ServerPlayer player, EventState state) {
             super.onStart(player, state);
-            Mob golem = EventSupport.spawnMob(player, state, EntityType.IRON_GOLEM,
-                    player.getX() + 3.0D, player.getZ() + 3.0D);
+            Mob golem = EntityType.IRON_GOLEM.create(player.serverLevel());
             if (golem != null) {
+                var spawn = EventSupport.safeSurface(player.serverLevel(),
+                        player.getX() + 3.0D, player.getZ() + 3.0D);
+                golem.moveTo(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D, 0.0F, 0.0F);
+                golem.setPersistenceRequired();
                 golem.setCustomName(Component.translatable("event.random_events.golem_defense.golem"));
                 golem.setCustomNameVisible(true);
+                player.serverLevel().addFreshEntity(golem);
                 EventSupport.track(state, golem, "npc");
             }
             state.data().putInt("wave", 1);
@@ -619,8 +619,8 @@ public final class BatchTwoEvents {
             }
             double distance = Math.sqrt(EventSupport.distanceSquared(
                     player.getX(), 0, player.getZ(), cx, 0, cz));
-            if (distance > radius) {
-                player.addEffect(new MobEffectInstance(MobEffects.WITHER, 45, 0, true, false));
+            if (distance > radius && state.elapsedTicks() % 20 == 0) {
+                player.hurt(player.damageSources().magic(), 1.0F);
             }
         }
 
@@ -639,7 +639,6 @@ public final class BatchTwoEvents {
         @Override
         public void onCleanup(ServerPlayer player, EventState state) {
             super.onCleanup(player, state);
-            player.removeEffect(MobEffects.WITHER);
         }
     }
 }

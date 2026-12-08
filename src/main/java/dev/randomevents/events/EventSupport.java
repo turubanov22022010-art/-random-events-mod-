@@ -79,7 +79,7 @@ final class EventSupport {
     }
 
     static void discardTracked(ServerPlayer player, EventState state) {
-        for (String group : List.of("mob", "npc", "item", "rift")) {
+        for (String group : List.of("mob", "npc", "item", "rift", "boss", "node", "watcher")) {
             int count = state.data().getInt(group + "Count");
             for (int i = 0; i < count; i++) {
                 Entity entity = tracked(player, state, group, i);
