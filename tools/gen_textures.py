@@ -533,6 +533,34 @@ def draw_batch_five_assets() -> None:
         (textures/"block").mkdir(parents=True,exist_ok=True);block.save(textures/f"block/{blocks[mob_id]}.png",format="PNG",optimize=False)
 
 
+
+def draw_batch_six_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    palette = {
+        "cursed_compass_wraith": ((35, 30, 65, 255), (95, 75, 155, 255), (220, 190, 255, 255)),
+        "puppet_master": ((80, 35, 30, 255), (165, 65, 55, 255), (255, 185, 125, 255)),
+        "item_devourer": ((55, 45, 20, 255), (145, 105, 35, 255), (255, 225, 100, 255)),
+        "elemental_avatar": ((25, 65, 75, 255), (65, 155, 160, 255), (175, 255, 225, 255)),
+        "sandworm": ((105, 65, 30, 255), (190, 125, 55, 255), (255, 220, 130, 255)),
+    }
+    for mob_id, (base, accent, glow) in palette.items():
+        mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+        d.rectangle((15, 5, 48, 20), fill=base, outline=(10, 8, 12, 255), width=2)
+        d.rectangle((19, 9, 44, 17), fill=accent)
+        d.rectangle((22, 11, 27, 15), fill=glow); d.rectangle((37, 11, 42, 15), fill=glow)
+        d.rectangle((12, 21, 51, 46), fill=base, outline=(10, 8, 12, 255), width=2)
+        d.rectangle((18, 26, 45, 41), fill=accent, outline=glow, width=2)
+        d.rectangle((24, 30, 39, 37), fill=glow)
+        d.rectangle((5, 23, 13, 43), fill=base, outline=(10, 8, 12, 255))
+        d.rectangle((50, 23, 58, 43), fill=base, outline=(10, 8, 12, 255))
+        d.rectangle((17, 46, 29, 60), fill=base, outline=(10, 8, 12, 255))
+        d.rectangle((35, 46, 47, 60), fill=base, outline=(10, 8, 12, 255))
+        for x, y in ((15, 22), (46, 22), (19, 44), (44, 44), (12, 8), (49, 8)):
+            d.rectangle((x, y, x + 2, y + 2), fill=glow)
+        (textures / "entity").mkdir(parents=True, exist_ok=True)
+        mob.save(textures / f"entity/{mob_id}.png", format="PNG", optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -554,6 +582,7 @@ def main() -> None:
     draw_batch_three_assets()
     draw_batch_four_assets()
     draw_batch_five_assets()
+    draw_batch_six_assets()
     print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host, Dream Warden and Memory Thief assets.")
 
 
