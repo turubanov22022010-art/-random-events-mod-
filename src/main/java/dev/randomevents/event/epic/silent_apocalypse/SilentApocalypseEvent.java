@@ -136,7 +136,7 @@ public final class SilentApocalypseEvent extends EpicEvent {
             state.data().putBoolean("wave_active", false);
             state.data().putInt("stage", stage + 1);
             stage++;
-            player.playNotifySound(SoundEvents.SCULK_SENSOR_CLICKING, SoundSource.AMBIENT, 0.8F, 1.1F);
+            player.playNotifySound(SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.AMBIENT, 0.8F, 1.1F);
         }
 
         if (stage >= SHRINES && !state.data().getBoolean("boss_spawned")) {
