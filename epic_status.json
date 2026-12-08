@@ -118,5 +118,35 @@
     "geo": "geo/entity/toy_king.geo.json",
     "animation": "animations/entity/toy_king.animation.json",
     "texture": "textures/entity/toy_king.png"
+  },
+  "mimic_outbreak": {
+    "reward": "mimic_fang",
+    "geo": "geo/entity/mimic_overlord.geo.json",
+    "animation": "animations/entity/mimic_overlord.animation.json",
+    "texture": "textures/entity/mimic_overlord.png"
+  },
+  "tidal_wave": {
+    "reward": "tidal_core",
+    "geo": "geo/entity/tide_leviathan.geo.json",
+    "animation": "animations/entity/tide_leviathan.animation.json",
+    "texture": "textures/entity/tide_leviathan.png"
+  },
+  "ghost_train": {
+    "reward": "ghost_ticket",
+    "geo": "geo/entity/ghost_conductor.geo.json",
+    "animation": "animations/entity/ghost_conductor.animation.json",
+    "texture": "textures/entity/ghost_conductor.png"
+  },
+  "bone_garden": {
+    "reward": "bone_thorn",
+    "geo": "geo/entity/bone_warden.geo.json",
+    "animation": "animations/entity/bone_warden.animation.json",
+    "texture": "textures/entity/bone_warden.png"
+  },
+  "neon_city": {
+    "reward": "neon_shard",
+    "geo": "geo/entity/neon_sentinel.geo.json",
+    "animation": "animations/entity/neon_sentinel.animation.json",
+    "texture": "textures/entity/neon_sentinel.png"
   }
 }

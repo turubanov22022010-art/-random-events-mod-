@@ -53,6 +53,16 @@ public final class ModItems{
  public static final DeferredItem<BlockItem> WATCHING_EYE=ITEMS.register("watching_eye",()->new BlockItem(ModBlocks.WATCHING_EYE.get(),new Item.Properties()));
  public static final DeferredItem<Item> TOY_CROWN=ITEMS.register("toy_crown",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<BlockItem> TOY_CHEST=ITEMS.register("toy_chest",()->new BlockItem(ModBlocks.TOY_CHEST.get(),new Item.Properties()));
+ public static final DeferredItem<Item> MIMIC_FANG=ITEMS.register("mimic_fang",()->new GearHeartItem(new Item.Properties().stacksTo(32)));
+ public static final DeferredItem<BlockItem> MIMIC_CHEST=ITEMS.register("mimic_chest",()->new BlockItem(ModBlocks.MIMIC_CHEST.get(),new Item.Properties()));
+ public static final DeferredItem<Item> TIDAL_CORE=ITEMS.register("tidal_core",()->new GearHeartItem(new Item.Properties().stacksTo(32)));
+ public static final DeferredItem<BlockItem> TIDAL_BEACON=ITEMS.register("tidal_beacon",()->new BlockItem(ModBlocks.TIDAL_BEACON.get(),new Item.Properties()));
+ public static final DeferredItem<Item> GHOST_TICKET=ITEMS.register("ghost_ticket",()->new GearHeartItem(new Item.Properties().stacksTo(32)));
+ public static final DeferredItem<BlockItem> GHOST_SIGNAL=ITEMS.register("ghost_signal",()->new BlockItem(ModBlocks.GHOST_SIGNAL.get(),new Item.Properties()));
+ public static final DeferredItem<Item> BONE_THORN=ITEMS.register("bone_thorn",()->new GearHeartItem(new Item.Properties().stacksTo(32)));
+ public static final DeferredItem<BlockItem> BONE_ROOT=ITEMS.register("bone_root",()->new BlockItem(ModBlocks.BONE_ROOT.get(),new Item.Properties()));
+ public static final DeferredItem<Item> NEON_SHARD=ITEMS.register("neon_shard",()->new GearHeartItem(new Item.Properties().stacksTo(32)));
+ public static final DeferredItem<BlockItem> NEON_PYLON=ITEMS.register("neon_pylon",()->new BlockItem(ModBlocks.NEON_PYLON.get(),new Item.Properties()));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}
 }

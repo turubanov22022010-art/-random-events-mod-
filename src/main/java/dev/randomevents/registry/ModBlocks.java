@@ -26,6 +26,11 @@ public final class ModBlocks{
  public static final DeferredBlock<Block> RIFT_ANCHOR=BLOCKS.register("rift_anchor",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> WATCHING_EYE=BLOCKS.register("watching_eye",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> TOY_CHEST=BLOCKS.register("toy_chest",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> MIMIC_CHEST=BLOCKS.register("mimic_chest",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> TIDAL_BEACON=BLOCKS.register("tidal_beacon",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> GHOST_SIGNAL=BLOCKS.register("ghost_signal",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> BONE_ROOT=BLOCKS.register("bone_root",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> NEON_PYLON=BLOCKS.register("neon_pylon",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
  private ModBlocks(){}
  public static void register(IEventBus b){BLOCKS.register(b);}
 }

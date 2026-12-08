@@ -515,6 +515,24 @@ def draw_batch_four_assets() -> None:
         (textures/"block").mkdir(parents=True,exist_ok=True);block.save(textures/f"block/{blocks[mob_id]}.png",format="PNG",optimize=False)
 
 
+def draw_batch_five_assets() -> None:
+    textures=ROOT/"src/main/resources/assets/random_events/textures"
+    palette={"mimic_overlord":((65,35,25,255),(150,95,55,255),(245,190,115,255)),"tide_leviathan":((15,65,90,255),(35,145,170,255),(130,245,245,255)),"ghost_conductor":((35,35,45,255),(100,100,120,255),(195,210,255,255)),"bone_warden":((115,105,90,255),(195,185,160,255),(255,245,210,255)),"neon_sentinel":((65,25,85,255),(170,45,190,255),(255,125,245,255))}
+    blocks={"mimic_overlord":"mimic_chest","tide_leviathan":"tidal_beacon","ghost_conductor":"ghost_signal","bone_warden":"bone_root","neon_sentinel":"neon_pylon"}
+    items={"mimic_overlord":"mimic_fang","tide_leviathan":"tidal_core","ghost_conductor":"ghost_ticket","bone_warden":"bone_thorn","neon_sentinel":"neon_shard"}
+    for mob_id,(base,accent,glow) in palette.items():
+        mob=Image.new("RGBA",(64,64),(0,0,0,0));d=ImageDraw.Draw(mob)
+        d.rectangle((15,5,48,20),fill=base,outline=(10,10,18,255),width=2);d.rectangle((19,9,44,17),fill=accent);d.rectangle((22,11,27,15),fill=glow);d.rectangle((37,11,42,15),fill=glow)
+        d.rectangle((12,21,51,46),fill=base,outline=(10,10,18,255),width=2);d.rectangle((18,26,45,41),fill=accent,outline=glow,width=2);d.rectangle((24,30,39,37),fill=glow)
+        d.rectangle((5,23,13,43),fill=base,outline=(10,10,18,255));d.rectangle((50,23,58,43),fill=base,outline=(10,10,18,255));d.rectangle((17,46,29,60),fill=base,outline=(10,10,18,255));d.rectangle((35,46,47,60),fill=base,outline=(10,10,18,255))
+        for x,y in ((15,22),(46,22),(19,44),(44,44),(12,8),(49,8)):d.rectangle((x,y,x+2,y+2),fill=glow)
+        (textures/"entity").mkdir(parents=True,exist_ok=True);mob.save(textures/f"entity/{mob_id}.png",format="PNG",optimize=False)
+        item=Image.new("RGBA",(32,32),(0,0,0,0));d=ImageDraw.Draw(item);d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=base,outline=glow);d.ellipse((9,9,22,22),fill=accent,outline=glow,width=2);d.ellipse((13,13,18,18),fill=glow)
+        (textures/"item").mkdir(parents=True,exist_ok=True);item.save(textures/f"item/{items[mob_id]}.png",format="PNG",optimize=False)
+        block=Image.new("RGBA",(32,32),(0,0,0,0));d=ImageDraw.Draw(block);d.rectangle((3,3,28,28),fill=base,outline=glow,width=2);d.rectangle((7,7,24,24),fill=accent,outline=glow,width=2);d.ellipse((11,11,20,20),fill=glow)
+        (textures/"block").mkdir(parents=True,exist_ok=True);block.save(textures/f"block/{blocks[mob_id]}.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -535,6 +553,7 @@ def main() -> None:
     draw_memory_assets()
     draw_batch_three_assets()
     draw_batch_four_assets()
+    draw_batch_five_assets()
     print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host, Dream Warden and Memory Thief assets.")
 
 
