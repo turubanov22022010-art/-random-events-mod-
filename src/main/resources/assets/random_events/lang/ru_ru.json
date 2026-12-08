@@ -1,6 +1,6 @@
 {
   "mod.random_events.name": "Random Events",
-  "mod.random_events.description": "Мод для одиночного выживания с непредсказуемыми событиями, испытаниями, сражениями, исследовательскими задачами и временными изменениями мира.",
+  "mod.random_events.description": "Мод для одиночного Minecraft 1.21.1: 150 случайных событий, лёгкий HUD с FPS и координатами, управление расписанием и весами событий.",
   "hud.random_events.next": "До следующего события: %s",
   "message.random_events.started": "Событие началось: %s",
   "message.random_events.no_events": "Нет доступных событий.",
@@ -562,5 +562,7 @@
   "event.random_events.night_watcher.failed": "Ночное испытание завершилось.",
   "event.random_events.vindicator_surge": "Натиск поборников",
   "event.random_events.vindicator_surge.success": "Поборники побеждены!",
-  "event.random_events.vindicator_surge.failed": "Поборники остались."
+  "event.random_events.vindicator_surge.failed": "Поборники остались.",
+  "hud.random_events.fps": "Кадры/с: %s",
+  "hud.random_events.coordinates": "XYZ: %s %s %s"
 }

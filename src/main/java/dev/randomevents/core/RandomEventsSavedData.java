@@ -80,7 +80,15 @@ public final class RandomEventsSavedData extends SavedData {
         return tag;
     }
 
-    public void initializeDefaults(long interval) {\n        if (defaultsInitialized) return;\n        intervalTicks = Math.max(20L, interval);\n        remainingTicks = intervalTicks;\n        defaultsInitialized = true;\n        setDirty();\n    }\n\n    public boolean running() { return running; }
+    public void initializeDefaults(long interval) {
+        if (defaultsInitialized) return;
+        intervalTicks = Math.max(20L, interval);
+        remainingTicks = intervalTicks;
+        defaultsInitialized = true;
+        setDirty();
+    }
+
+    public boolean running() { return running; }
     public void setRunning(boolean value) { running = value; setDirty(); }
     public boolean paused() { return paused; }
     public void setPaused(boolean value) { paused = value; setDirty(); }

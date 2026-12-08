@@ -11,6 +11,7 @@
 - Configurable selection weight for each event.
 - Cleanup for temporary entities and restoration of effects captured before an event.
 - Russian and English localization.
+- A lightweight FPS/coordinates HUD that can be disabled in the config.
 - A dedicated icon for the Minecraft Mods list.
 
 ## Installation

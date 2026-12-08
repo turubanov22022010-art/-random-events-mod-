@@ -24,11 +24,11 @@ public final class RandomEventsHud {
         int y = 8;
         var graphics = event.getGuiGraphics();
         graphics.drawString(minecraft.font,
-                Component.literal("FPS: " + minecraft.getFps()), x, y, 0xFFFFFF, true);
+                Component.translatable("hud.random_events.fps", minecraft.getFps()), x, y, 0xFFFFFF, true);
         y += 11;
         var pos = minecraft.player.blockPosition();
         graphics.drawString(minecraft.font,
-                Component.literal("XYZ: " + pos.getX() + " " + pos.getY() + " " + pos.getZ()),
+                Component.translatable("hud.random_events.coordinates", pos.getX(), pos.getY(), pos.getZ()),
                 x, y, 0xFFFFFF, true);
     }
 }

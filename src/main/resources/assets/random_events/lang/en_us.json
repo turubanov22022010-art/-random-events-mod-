@@ -1,6 +1,6 @@
 {
   "mod.random_events.name": "Random Events",
-  "mod.random_events.description": "A single-player event mod with unpredictable challenges, combat encounters, exploration tasks and temporary changes to the world.",
+  "mod.random_events.description": "A single-player Minecraft 1.21.1 mod featuring 150 unpredictable events, a lightweight FPS/coordinates HUD, event scheduling controls and per-event weights.",
   "hud.random_events.next": "Next event in: %s",
   "message.random_events.started": "Event started: %s",
   "message.random_events.no_events": "No available events.",
@@ -562,5 +562,7 @@
   "event.random_events.night_watcher.failed": "The night challenge ended.",
   "event.random_events.vindicator_surge": "Vindicator Surge",
   "event.random_events.vindicator_surge.success": "The vindicators have been defeated.",
-  "event.random_events.vindicator_surge.failed": "The vindicators remain."
+  "event.random_events.vindicator_surge.failed": "The vindicators remain.",
+  "hud.random_events.fps": "FPS: %s",
+  "hud.random_events.coordinates": "XYZ: %s %s %s"
 }
