@@ -5,6 +5,7 @@ import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +15,7 @@ import net.minecraft.world.item.Items;
 
 public final class SandwormEvent extends EpicEvent {
     public SandwormEvent() {
-        super("sandworm", 9000, new ItemStack(Items.TURTLE_SCUTE, 12));
+        super("sandworm", 9000, () -> new ItemStack(ModItems.TIDAL_CORE.get(), 8));
     }
 
     @Override
