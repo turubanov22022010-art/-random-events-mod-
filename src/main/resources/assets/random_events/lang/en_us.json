@@ -631,5 +631,14 @@
   "event.random_events.elemental_shrines": "Elemental Shrines",
   "event.random_events.elemental_shrines.progress": "Shrines completed: %s/3",
   "event.random_events.sandworm": "Sandworm",
-  "event.random_events.sandworm.name": "Sandworm"
+  "event.random_events.sandworm.name": "Sandworm",
+  "event.random_events.mad_alchemist": "Mad Alchemist",
+  "event.random_events.mad_alchemist.progress": "Experiment duration: %s/180 sec.",
+  "event.random_events.last_lighthouse": "Last Lighthouse",
+  "event.random_events.last_lighthouse.progress": "Time at altitude: %s/60 sec.",
+  "event.random_events.ant_colony": "Ant Colony",
+  "event.random_events.dice_god": "Dice God",
+  "event.random_events.dice_god.progress": "Fate rolls: %s/5",
+  "event.random_events.phantom_orchestra": "Phantom Orchestra",
+  "event.random_events.phantom_orchestra.progress": "Silence maintained: %s/60 sec."
 }
