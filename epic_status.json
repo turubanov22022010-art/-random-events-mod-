@@ -1,0 +1,152 @@
+{
+  "clockwork_titan": {
+    "reward": "gear_heart",
+    "geo": "geo/entity/clockwork_titan.geo.json",
+    "animation": "animations/entity/clockwork_titan.animation.json",
+    "texture": "textures/entity/clockwork_titan.png"
+  },
+  "mirror_self": {
+    "reward": "mirror_token",
+    "geo": "geo/entity/mirror_self.geo.json",
+    "animation": "animations/entity/mirror_self.animation.json",
+    "texture": "textures/entity/mirror_self.png"
+  },
+  "gravity_wells": {
+    "reward": "gravity_core",
+    "geo": "geo/entity/gravity_warden.geo.json",
+    "animation": "animations/entity/gravity_warden.animation.json",
+    "texture": "textures/entity/gravity_warden.png"
+  },
+  "living_dungeon": {
+    "reward": "dungeon_key",
+    "geo": "geo/entity/dungeon_sentinel.geo.json",
+    "animation": "animations/entity/dungeon_sentinel.animation.json",
+    "texture": "textures/entity/dungeon_sentinel.png"
+  },
+  "time_loop": {
+    "reward": "chrono_shard",
+    "geo": "geo/entity/chronophage.geo.json",
+    "animation": "animations/entity/chronophage.animation.json",
+    "texture": "textures/entity/chronophage.png"
+  },
+  "sky_whale": {
+    "reward": "whale_song",
+    "geo": "geo/entity/sky_whale.geo.json",
+    "animation": "animations/entity/sky_whale.animation.json",
+    "texture": "textures/entity/sky_whale.png"
+  },
+  "shadow_market": {
+    "reward": "shadow_seal",
+    "geo": "geo/entity/shadow_broker.geo.json",
+    "animation": "animations/entity/shadow_broker.animation.json",
+    "texture": "textures/entity/shadow_broker.png"
+  },
+  "glitch_plague": {
+    "reward": "glitch_cure",
+    "geo": "geo/entity/glitch_host.geo.json",
+    "animation": "animations/entity/glitch_host.animation.json",
+    "texture": "textures/entity/glitch_host.png"
+  },
+  "dream_realm": {
+    "reward": "dream_feather",
+    "geo": "geo/entity/dream_warden.geo.json",
+    "animation": "animations/entity/dream_warden.animation.json",
+    "texture": "textures/entity/dream_warden.png"
+  },
+  "memory_thief": {
+    "reward": "memory_shard",
+    "geo": "geo/entity/memory_thief.geo.json",
+    "animation": "animations/entity/memory_thief.animation.json",
+    "texture": "textures/entity/memory_thief.png"
+  },
+  "storm_caller": {
+    "reward": "storm_heart",
+    "geo": "geo/entity/storm_caller.geo.json",
+    "animation": "animations/entity/storm_caller.animation.json",
+    "texture": "textures/entity/storm_caller.png"
+  },
+  "frozen_time_bubble": {
+    "reward": "ice_hourglass",
+    "geo": "geo/entity/frozen_wraith.geo.json",
+    "animation": "animations/entity/frozen_wraith.animation.json",
+    "texture": "textures/entity/frozen_wraith.png"
+  },
+  "spore_blight": {
+    "reward": "spore_antidote",
+    "geo": "geo/entity/spore_heart.geo.json",
+    "animation": "animations/entity/spore_heart.animation.json",
+    "texture": "textures/entity/spore_heart.png"
+  },
+  "echo_arena": {
+    "reward": "echo_blade",
+    "geo": "geo/entity/echo_champion.geo.json",
+    "animation": "animations/entity/echo_champion.animation.json",
+    "texture": "textures/entity/echo_champion.png"
+  },
+  "starfall": {
+    "reward": "star_core",
+    "geo": "geo/entity/star_sentinel.geo.json",
+    "animation": "animations/entity/star_sentinel.animation.json",
+    "texture": "textures/entity/star_sentinel.png"
+  },
+  "blood_moon_hunt": {
+    "reward": "blood_sigil",
+    "geo": "geo/entity/blood_marshal.geo.json",
+    "animation": "animations/entity/blood_marshal.animation.json",
+    "texture": "textures/entity/blood_marshal.png"
+  },
+  "paper_guardians": {
+    "reward": "paper_crown",
+    "geo": "geo/entity/paper_guardian.geo.json",
+    "animation": "animations/entity/paper_guardian.animation.json",
+    "texture": "textures/entity/paper_guardian.png"
+  },
+  "sky_rift": {
+    "reward": "rift_crystal",
+    "geo": "geo/entity/rift_sentinel.geo.json",
+    "animation": "animations/entity/rift_sentinel.animation.json",
+    "texture": "textures/entity/rift_sentinel.png"
+  },
+  "watching_gods": {
+    "reward": "watching_charm",
+    "geo": "geo/entity/watcher.geo.json",
+    "animation": "animations/entity/watcher.animation.json",
+    "texture": "textures/entity/watcher.png"
+  },
+  "toy_kingdom": {
+    "reward": "toy_crown",
+    "geo": "geo/entity/toy_king.geo.json",
+    "animation": "animations/entity/toy_king.animation.json",
+    "texture": "textures/entity/toy_king.png"
+  },
+  "mimic_outbreak": {
+    "reward": "mimic_fang",
+    "geo": "geo/entity/mimic_overlord.geo.json",
+    "animation": "animations/entity/mimic_overlord.animation.json",
+    "texture": "textures/entity/mimic_overlord.png"
+  },
+  "tidal_wave": {
+    "reward": "tidal_core",
+    "geo": "geo/entity/tide_leviathan.geo.json",
+    "animation": "animations/entity/tide_leviathan.animation.json",
+    "texture": "textures/entity/tide_leviathan.png"
+  },
+  "ghost_train": {
+    "reward": "ghost_ticket",
+    "geo": "geo/entity/ghost_conductor.geo.json",
+    "animation": "animations/entity/ghost_conductor.animation.json",
+    "texture": "textures/entity/ghost_conductor.png"
+  },
+  "bone_garden": {
+    "reward": "bone_thorn",
+    "geo": "geo/entity/bone_warden.geo.json",
+    "animation": "animations/entity/bone_warden.animation.json",
+    "texture": "textures/entity/bone_warden.png"
+  },
+  "neon_city": {
+    "reward": "neon_shard",
+    "geo": "geo/entity/neon_sentinel.geo.json",
+    "animation": "animations/entity/neon_sentinel.animation.json",
+    "texture": "textures/entity/neon_sentinel.png"
+  }
+}

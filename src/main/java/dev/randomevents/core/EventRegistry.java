@@ -1,6 +1,16 @@
 package dev.randomevents.core;
 
 import dev.randomevents.events.BuiltinEvents;
+import dev.randomevents.event.epic.EpicBatchOne;
+import dev.randomevents.event.epic.EpicBatchTwo;
+import dev.randomevents.event.epic.EpicBatchThree;
+import dev.randomevents.event.epic.EpicBatchFour;
+import dev.randomevents.event.epic.EpicBatchFive;
+import dev.randomevents.event.epic.EpicBatchSix;
+import dev.randomevents.event.epic.EpicBatchSeven;
+import dev.randomevents.event.epic.EpicBatchEight;
+import dev.randomevents.event.epic.EpicBatchNine;
+import dev.randomevents.event.epic.EpicBatchTen;
 import dev.randomevents.events.BatchOneEvents;
 import dev.randomevents.events.BatchTwoEvents;
 import dev.randomevents.events.BatchThreeEvents;
@@ -52,6 +62,16 @@ public final class EventRegistry {
         BatchElevenEvents.registerAll();
         BatchTwelveEvents.registerAll();
         BatchThirteenEvents.registerAll();
+        EpicBatchOne.registerAll();
+        EpicBatchTwo.registerAll();
+        EpicBatchThree.registerAll();
+        EpicBatchFour.registerAll();
+        EpicBatchFive.registerAll();
+        EpicBatchSix.registerAll();
+        EpicBatchSeven.registerAll();
+        EpicBatchEight.registerAll();
+        EpicBatchNine.registerAll();
+        EpicBatchTen.registerAll();
         frozen = true;
     }
 

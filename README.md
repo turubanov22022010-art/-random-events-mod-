@@ -1,170 +1,105 @@
-<div align="center">
-
 # Random Events
 
-**A dynamic event system for Minecraft 1.21.1 · NeoForge**
+**Random Events** — крупный мод случайных событий для **Minecraft 1.21.1 + NeoForge 21.1.x**. Он превращает одиночное выживание в постоянно меняющееся испытание: мир регулярно запускает случайные события, а игроку приходится адаптироваться, сражаться, исследовать окружение и выполнять особые задачи.
 
-События, которые превращают обычное выживание в постоянно меняющееся испытание.
+<p align="center">
+  <strong>200 событий · 150 обычных + 50 эпических · RU / EN</strong>
+</p>
 
-[Русский](#русский) · [English](#english) · [Команды](#команды) · [Установка](#установка)
+> **Важно о загрузке:** опубликованный релиз `v1.0.0` содержит предыдущую версию со 150 событиями. Полный каталог из 200 событий входит в версию `2.0.0`; её релиз ещё не опубликован. Не используй `v1.0.0`, если тебе нужна сборка со всеми 200 событиями.
 
-</div>
+## Возможности
 
----
+- **200 уникальных событий** с отдельными идентификаторами.
+- **150 обычных событий** и **50 эпических испытаний** с многоэтапными механиками.
+- Автоматический планировщик с фиксированными или случайными интервалами.
+- Ручной запуск любого события по его ID.
+- Индивидуальное включение и отключение событий.
+- Настраиваемый вес события при случайном выборе.
+- Сохранение состояния планировщика и настроек в данных мира.
+- Временные сущности и эффекты очищаются при завершении событий; для поддерживаемых механик предусмотрено восстановление изменённого состояния мира.
+- Локализация на русском и английском языках.
+- Компактный HUD с FPS и координатами, который можно отключить.
+- Кастомные эпические существа, модели, анимации и ресурсы на базе GeckoLib.
 
-## Русский
+## Требования
 
-**Random Events** — мод для Minecraft Java Edition 1.21.1 на NeoForge, ориентированный в первую очередь на одиночное выживание. Он добавляет систему случайных игровых событий: от коротких эффектов и необычных условий мира до боевых столкновений, экспедиций и заданий с конкретными целями.
-
-> **Текущая опубликованная версия исходников:** 150 событий. Дополнительный Epic Pack из 50 событий находится в отдельной ветке разработки и проходит проверку совместимости и сборки. До успешного CI и игрового тестирования эти 50 событий не считаются готовым релизом.
-
-### Возможности
-
-- **150 событий** с уникальными идентификаторами в текущей основной версии.
-- **Гибкое расписание:** фиксированный или случайный интервал между событиями.
-- **Управление событиями:** можно включать и отключать отдельные события.
-- **Настройка вероятности:** индивидуальный вес каждого события; вес 0 исключает его из случайного выбора.
-- **Сохранение состояния:** параметры планировщика и настройки хранятся в данных мира.
-- **Очистка после событий:** временные сущности и эффекты обрабатываются при завершении.
-- **Русский и английский языки.**
-- **HUD:** отображение FPS и координат.
-
-### Какие события встречаются
-
-| Категория | Примеры |
+| Компонент | Версия |
 |---|---|
-| Изменение условий | ускорение, замедление, лунная гравитация, внезапная ночь |
-| Выживание | ядовитый воздух, приступ голода, хрупкие кости |
-| Бои и оборона | осада деревни, охота фантомов, защита голема |
-| Исследование | затонувшая экспедиция, адский маршрут, поиск реликвий |
-| Испытания | последовательности сигналов, контрольные точки, испытания на время |
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.x (проект собирается на 21.1.172) |
+| Java | 21 |
+| GeckoLib | NeoForge 1.21.1, 4.7.6 или совместимая |
 
-### Установка
+GeckoLib является обязательной зависимостью мода.
 
-1. Установи **Minecraft Java Edition 1.21.1**.
-2. Установи совместимую версию **NeoForge 21.1.x**.
-3. Скачай JAR из раздела [Releases](../../releases), когда опубликован стабильный релиз.
-4. Перемести файл мода в папку mods.
-5. Запусти игру с профилем NeoForge.
+## Установка
 
-Мод рассчитан прежде всего на одиночную игру. Перед установкой в основной мир сделай резервную копию сохранения. Не устанавливай тестовые сборки в важные миры.
+1. Установи Minecraft 1.21.1 и NeoForge 21.1.x.
+2. Установи GeckoLib для NeoForge 1.21.1.
+3. Скачай JAR мода и помести его вместе с зависимостями в папку `mods`.
+4. Запусти игру через профиль NeoForge.
 
-### Команды
+Мод в первую очередь рассчитан на одиночное выживание. Перед использованием в основном мире сделай резервную копию сохранения: некоторые события временно меняют окружение.
 
-Все команды используют корень /rev.
+## Управление событиями
+
+Все команды используют корень `/rev`.
 
 | Команда | Назначение |
 |---|---|
-| /rev start | Запустить планировщик событий |
-| /rev stop | Остановить планировщик и завершить активное событие |
-| /rev pause | Переключить паузу |
-| /rev skip | Завершить активное событие и попытаться запустить следующее |
-| /rev trigger <id> | Запустить событие по ID |
-| /rev list | Показать зарегистрированные события |
-| /rev status | Показать состояние планировщика |
-| /rev interval 30s | Установить фиксированный интервал |
-| /rev interval random 30s 5m | Установить случайный интервал |
-| /rev enable <id> | Разрешить событие |
-| /rev disable <id> | Запретить событие |
-| /rev weight <id> <number> | Изменить вес события |
+| `/rev start` | Запустить планировщик |
+| `/rev stop` | Остановить планировщик и завершить активное событие |
+| `/rev pause` | Переключить паузу |
+| `/rev skip` | Завершить активное событие и попытаться запустить следующее |
+| `/rev trigger <id>` | Запустить событие по ID |
+| `/rev list` | Показать зарегистрированные ID |
+| `/rev status` | Показать состояние планировщика |
+| `/rev interval 30s` | Установить фиксированный интервал |
+| `/rev interval random 30s 5m` | Установить случайный интервал |
+| `/rev enable <id>` | Разрешить событие |
+| `/rev disable <id>` | Запретить событие |
+| `/rev weight <id> <number>` | Изменить вес события; 0 исключает его из случайного выбора |
 
-Интервалы задаются в секундах (s), минутах (m) или часах (h). Допустимый диапазон — от 1 секунды до 10 часов. Команды настройки требуют уровень прав 2.
+Интервалы принимают секунды (`s`), минуты (`m`) и часы (`h`). Допустимый диапазон — от 1 секунды до 10 часов. Команды изменения настроек требуют уровень прав 2.
 
-### Конфигурация
+## Конфигурация
 
-Общий конфигурационный файл NeoForge: config/random_events-common.toml.
+Файл общей конфигурации NeoForge: `config/random_events-common.toml`.
 
-- enabled — включение или отключение планировщика.
-- hudEnabled — отображение HUD.
-- intervalTicks — интервал по умолчанию в тиках.
+| Параметр | По умолчанию | Описание |
+|---|---:|---|
+| `enabled` | `true` | Включает автоматический планировщик |
+| `hudEnabled` | `true` | Показывает или скрывает HUD |
+| `intervalTicks` | `6000` | Интервал между событиями в тиках (300 секунд) |
+| `worldDamageReversible` | `true` | Включает обратимое изменение мира там, где оно поддерживается событием |
 
-### Сборка из исходников
+Дополнительные настройки расписания и выбора событий доступны через команды `/rev`.
 
-Требуется **JDK 21**.
+## Сборка из исходников
 
-~~~bash
+Требуется Java 21.
+
+```bash
 ./gradlew build
-~~~
+```
 
-Готовый JAR создаётся в build/libs/.
+Готовые JAR-файлы появятся в `build/libs/`. В CI дополнительно выполняются проверка каталога из 200 уникальных ID, проверка RU/EN-переводов, сборка и запуск dedicated server smoke test.
 
-### Разработка и статус
+## Статус проекта
 
-Проект развивается на NeoForge 1.21.1 с Java 21 и Gradle. GitHub Actions используется для автоматической компиляции и проверки сборок.
+- Каталог из 200 событий зарегистрирован в проекте.
+- Для событий проверяются уникальность ID и наличие RU/EN-названий.
+- Эпические ресурсы проходят отдельную проверку целостности.
+- Успешный CI не заменяет полноценное игровое тестирование: поведение каждого события стоит проверить в реальном мире Minecraft.
 
-- Основная ветка содержит базовый каталог из 150 событий.
-- Ветка [Epic Pack](../../tree/feature/epic-events-200) предназначена для разработки расширения ещё на 50 событий.
-- Публичный релиз расширения будет отмечен отдельно после успешной сборки и проверок.
+## Лицензия
 
-Сообщения об ошибках и предложения по улучшению можно оставлять во вкладке [Issues](../../issues).
+Проект распространяется по лицензии **MIT**. Полный текст находится в файле [LICENSE](LICENSE).
 
-### Лицензия
+## Ссылки
 
-Проект распространяется по лицензии [MIT](LICENSE).
-
----
-
-## English
-
-**Random Events** is a Minecraft Java Edition 1.21.1 mod for NeoForge, designed primarily for single-player survival. It introduces a configurable event scheduler that can change the conditions of a world, start combat encounters, launch exploration tasks, and challenge the player with timed objectives.
-
-> **Currently published source baseline:** 150 events. An additional 50-event Epic Pack is being developed on a separate branch and is undergoing build and compatibility checks. Those extra events are not considered a stable release until CI and in-game validation are complete.
-
-### Features
-
-- **150 events** with unique IDs in the current main branch.
-- **Flexible scheduling** with fixed or randomized intervals.
-- **Per-event controls** to enable or disable individual events.
-- **Weighted random selection** with configurable event weights; a weight of 0 excludes an event from random selection.
-- **World-persistent settings** for the scheduler and event configuration.
-- **Event cleanup** for temporary entities and effects.
-- **Russian and English localization.**
-- **HUD** with FPS and coordinates.
-
-### Event variety
-
-Events cover several gameplay styles:
-
-- World and movement modifiers.
-- Survival challenges and temporary status effects.
-- Combat encounters and village defense.
-- Exploration routes and collection objectives.
-- Timed trials, checkpoints, and signal sequences.
-
-### Installation
-
-1. Install **Minecraft Java Edition 1.21.1**.
-2. Install a compatible **NeoForge 21.1.x** version.
-3. Download a stable JAR from [Releases](../../releases) when one is available.
-4. Put the JAR into your Minecraft mods folder.
-5. Launch the NeoForge profile.
-
-The mod primarily targets single-player. Back up important worlds before installing or testing development builds.
-
-### Commands
-
-All commands use the /rev root. See the command table in the Russian section for the full list and descriptions.
-
-### Building from source
-
-Requires **JDK 21**:
-
-~~~bash
-./gradlew build
-~~~
-
-The resulting JAR is placed in build/libs/.
-
-### Development status
-
-The project uses NeoForge 1.21.1, Java 21, and Gradle. GitHub Actions is used for automated compilation and build checks.
-
-- The main branch contains the baseline catalog of 150 events.
-- The [Epic Pack branch](../../tree/feature/epic-events-200) contains work toward 50 additional events.
-- The expanded release will be announced after successful CI and validation.
-
-Bug reports and suggestions are welcome in [Issues](../../issues).
-
-### License
-
-Released under the [MIT License](LICENSE).
+- [Исходный код](https://github.com/turubanov22022010-art/-random-events-mod-)
+- [Ветка разработки 200 событий](https://github.com/turubanov22022010-art/-random-events-mod-/tree/feature/epic-events-200)
+- [GitHub Actions — сборки и проверки](https://github.com/turubanov22022010-art/-random-events-mod-/actions)
+- [История изменений](https://github.com/turubanov22022010-art/-random-events-mod-/commits/feature/epic-events-200)

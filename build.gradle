@@ -11,6 +11,18 @@ base {
     archivesName = mod_id
 }
 
+repositories {
+    mavenCentral()
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+    }
+}
+
+dependencies {
+    implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.7.6'
+}
+
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
     withSourcesJar()
@@ -53,43 +65,129 @@ tasks.withType(JavaCompile).configureEach {
 tasks.register('verifyEventCatalog') {
     dependsOn tasks.named('processResources')
     doLast {
-        def sourceFiles = fileTree('src/main/java/dev/randomevents/events').matching {
-            include '**/*.java'
+        def sourceFiles = fileTree('src/main/java/dev/randomevents').matching {
+            include 'events/**/*.java'
+            include 'event/epic/**/*.java'
         }.files
+
         def eventIds = []
         sourceFiles.each { source ->
             def matcher = source.getText('UTF-8') =~ /(?:new Definition|super)\("([a-z0-9_]+)"/
             matcher.each { match -> eventIds << match[1] }
         }
-        if (eventIds.size() != 150 || eventIds.toSet().size() != 150) {
-            throw new GradleException("Expected 150 unique event IDs, found ${eventIds.size()} total / ${eventIds.toSet().size()} unique")
+
+        def uniqueEventIds = eventIds.toSet()
+        if (eventIds.size() != 200 || uniqueEventIds.size() != 200) {
+            throw new GradleException(
+                "Expected exactly 200 unique event IDs, found " +
+                "${eventIds.size()} declarations and ${uniqueEventIds.size()} unique IDs."
+            )
         }
 
-        def json = new groovy.json.JsonSlurper()
+        def jsonParser = new groovy.json.JsonSlurper()
         ['ru_ru', 'en_us'].each { locale ->
             def langFile = file("src/main/resources/assets/random_events/lang/${locale}.json")
-            def translations = json.parse(langFile)
-            def missing = eventIds.findAll { !translations.containsKey('event.random_events.' + it) }
+            if (!langFile.isFile()) {
+                throw new GradleException("Missing language file: ${langFile}")
+            }
+
+            def translations
+            try {
+                translations = jsonParser.parse(langFile)
+            } catch (Exception exception) {
+                throw new GradleException("Invalid JSON in ${langFile}: ${exception.message}", exception)
+            }
+
+            def missing = uniqueEventIds.findAll { eventId ->
+                !translations.containsKey('event.random_events.' + eventId)
+            }
             if (!missing.isEmpty()) {
-                throw new GradleException("Missing ${locale} event translations: ${missing.join(', ')}")
+                throw new GradleException("Missing ${locale} event translations: ${missing.sort().join(', ')}")
             }
         }
 
-        def metadata = file("${buildDir}/resources/main/META-INF/neoforge.mods.toml")
-        def metadataText = metadata.getText('UTF-8')
+        def metadataFile = file("${buildDir}/resources/main/META-INF/neoforge.mods.toml")
+        if (!metadataFile.isFile()) {
+            throw new GradleException("Processed neoforge.mods.toml was not generated.")
+        }
+
+        def metadataText = metadataFile.getText('UTF-8')
         if (metadataText.contains('${')) {
-            throw new GradleException("Unexpanded placeholders remain in neoforge.mods.toml")
+            throw new GradleException("Unexpanded placeholders remain in neoforge.mods.toml.")
         }
-        def icon = file('src/main/resources/assets/random_events/icon.png')
-        if (!icon.isFile() || icon.length() < 100) {
-            throw new GradleException("Missing or invalid mod icon")
+        if (!metadataText.contains('modId="geckolib"')) {
+            throw new GradleException("GeckoLib dependency is missing from processed metadata.")
         }
-        logger.lifecycle("Verified 150 unique events, RU/EN translations, expanded NeoForge metadata and mod icon.")
+
+        def iconFile = file('src/main/resources/assets/random_events/icon.png')
+        if (!iconFile.isFile() || iconFile.length() < 100) {
+            throw new GradleException("Missing or invalid mod icon.")
+        }
+
+        logger.lifecycle("Verified 200 unique events, RU/EN translations, GeckoLib metadata and mod icon.")
+    }
+}
+
+
+tasks.register('verifyEpicAssets') {
+    inputs.file('epic_status.json')
+    inputs.files(fileTree('src/main/resources/assets/random_events'))
+
+    doLast {
+        def statusFile = file('epic_status.json')
+        if (!statusFile.isFile()) {
+            throw new GradleException('Missing epic_status.json')
+        }
+
+        def status = new groovy.json.JsonSlurper().parse(statusFile)
+        if (!(status instanceof Map) || status.isEmpty()) {
+            throw new GradleException('epic_status.json must contain at least one completed epic event.')
+        }
+
+        def locales = [:]
+        ['ru_ru', 'en_us'].each { locale ->
+            def langFile = file("src/main/resources/assets/random_events/lang/${locale}.json")
+            if (!langFile.isFile()) throw new GradleException("Missing language file: ${langFile}")
+            locales[locale] = new groovy.json.JsonSlurper().parse(langFile)
+        }
+
+        def missing = []
+        status.each { eventId, metadata ->
+            if (!(metadata instanceof Map) || !metadata.reward || !metadata.geo || !metadata.animation || !metadata.texture) {
+                missing << "${eventId}: missing reward item id in epic_status.json"
+            } else {
+                def rewardId = metadata.reward.toString()
+                [
+                    "src/main/resources/assets/random_events/${metadata.geo}",
+                    "src/main/resources/assets/random_events/${metadata.animation}",
+                    "src/main/resources/assets/random_events/${metadata.texture}",
+                    "src/main/resources/assets/random_events/models/item/${rewardId}.json",
+                    "src/main/resources/assets/random_events/textures/item/${rewardId}.png"
+                ].each { path ->
+                    if (!file(path).isFile() || file(path).length() == 0) missing << "${eventId}: ${path}"
+                }
+
+                ['ru_ru', 'en_us'].each { locale ->
+                    def translations = locales[locale]
+                    [("event.random_events." + eventId.toString()), ("item.random_events." + rewardId)].each { key ->
+                        if (!translations.containsKey(key) || !translations[key]?.toString()?.trim()) {
+                            missing << "${eventId}: missing ${locale} translation ${key}"
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!missing.isEmpty()) {
+            throw new GradleException("Epic asset verification failed:\\n - " + missing.join("\\n - "))
+        }
+        logger.lifecycle("Verified complete custom assets for ${status.size()} epic event(s): ${status.keySet().sort().join(', ')}")
     }
 }
 
 tasks.named('check') {
     dependsOn tasks.named('verifyEventCatalog')
+    dependsOn tasks.named('verifyEpicAssets')
 }
 
 tasks.named('jar', Jar).configure {

@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/**']
     tags: ['v*']
   workflow_dispatch:
 
@@ -24,6 +24,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate custom textures
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python tools/gen_textures.py
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -65,24 +73,34 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: random-events-${{ github.ref_name }}
+          name: random-events-build-${{ github.run_number }}
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
             !build/libs/*-javadoc.jar
           if-no-files-found: error
           retention-days: 30
+      - name: Create source ZIP
+        run: |
+          git archive --format=zip --prefix=random-events-source/ HEAD -o random-events-source.zip
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: random-events-source-${{ github.run_number }}
+          path: random-events-source.zip
+          if-no-files-found: error
+          retention-days: 30
       - name: Create GitHub Release
-        if: github.ref == 'refs/heads/main'
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
+          tag_name: ${{ github.ref_name }}
           target_commitish: ${{ github.sha }}
-          name: Random Events 1.0.0
+          name: Random Events ${{ github.ref_name }}
           body: |
-            Random Events 1.0.0 for Minecraft 1.21.1 / NeoForge 21.1.x.
+            Random Events for Minecraft 1.21.1 / NeoForge 21.1.x.
 
-            Includes 150 unique events, RU/EN translations, event scheduling and weights, persistent world data, and an FPS/coordinates HUD.
+            Includes 200 unique events (150 standard and 50 epic), RU/EN translations, event scheduling and weights, persistent world data, and an FPS/coordinates HUD.
           overwrite_files: true
           files: |
             build/libs/*.jar
