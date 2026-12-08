@@ -654,7 +654,7 @@
   "event.random_events.forbidden_library": "Forbidden Library",
   "event.random_events.forbidden_library.progress": "Forbidden pages read: %s/3",
   "event.random_events.mech_pilot": "Mech Pilot",
-  "event.random_events.mech_pilot.progress": "Flight time: %s/30 sec.",
+  "event.random_events.mech_pilot.progress": "Successful landings: %s/8",
   "event.random_events.wishing_well": "Wishing Well",
   "event.random_events.wishing_well.progress": "Offerings made: %s/3",
   "event.random_events.shapeshifter_hunt": "Shapeshifter Hunt",
