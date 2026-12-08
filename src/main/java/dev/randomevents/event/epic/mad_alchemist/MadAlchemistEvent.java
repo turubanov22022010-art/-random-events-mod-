@@ -3,6 +3,8 @@ package dev.randomevents.event.epic.mad_alchemist;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
+import dev.randomevents.registry.ModItems;
+import dev.randomevents.registry.ModEntities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
