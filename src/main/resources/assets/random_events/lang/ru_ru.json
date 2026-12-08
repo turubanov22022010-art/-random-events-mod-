@@ -625,9 +625,9 @@
   "event.random_events.cursed_compass.progress": "Пройдено ориентиров: %s/4",
   "event.random_events.puppet_master": "Кукловод",
   "event.random_events.puppet_master.puppet": "Марионетка",
-  "event.random_events.puppet_master.progress": "Марионеток освобождено: %s/3",
+  "event.random_events.puppet_master.progress": "Осталось марионеток: %s/%s",
   "event.random_events.item_devourer": "Пожиратель предметов",
-  "event.random_events.item_devourer.progress": "Время с пустыми руками: %s/45 сек.",
+  "event.random_events.item_devourer.progress": "Поглощено подношений: %s/%s",
   "event.random_events.elemental_shrines": "Стихийные святилища",
   "event.random_events.elemental_shrines.progress": "Святилищ пройдено: %s/3",
   "event.random_events.sandworm": "Песчаный червь",
@@ -862,5 +862,13 @@
   "event.random_events.neon_city.pylons": "Отключено неоновых пилонов: %s/%s",
   "event.random_events.neon_city.stage.1": "Отключите три неоновых пилона",
   "event.random_events.neon_city.stage.2": "Переживите 90 секунд неоновой ночи",
-  "event.random_events.neon_city.stage.3": "Погасите город — победите Неонового стража"
+  "event.random_events.neon_city.stage.3": "Погасите город — победите Неонового стража",
+  "event.random_events.cursed_compass.wraith": "Призрак компаса",
+  "event.random_events.cursed_compass.hint": "Проклятый компас ведёт к четырём далёким точкам. Найди их и переживи охоту призрака.",
+  "event.random_events.cursed_compass.checkpoint": "Точка достигнута: %s/%s",
+  "event.random_events.puppet_master.boss": "Кукловод",
+  "event.random_events.item_devourer.boss": "Пожиратель предметов",
+  "event.random_events.item_devourer.enraged": "Пожиратель предметов — насыщен",
+  "event.random_events.elemental_shrines.hint": "Найди три стихийных святилища и последовательно настрой их.",
+  "event.random_events.sandworm.progress": "Здоровье песчаного червя: %s/%s"
 }
