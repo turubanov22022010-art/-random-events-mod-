@@ -580,5 +580,15 @@
   "event.random_events.living_dungeon.guardian": "Страж подземелья · волна %s",
   "event.random_events.living_dungeon.wave": "Волна подземелья %s/%s",
   "event.random_events.time_loop": "Временная петля",
-  "event.random_events.time_loop.progress": "Циклы: %s/3 · активность: %s"
+  "event.random_events.time_loop.progress": "Циклы: %s/3 · активность: %s",
+  "event.random_events.sky_whale": "Небесный кит",
+  "event.random_events.sky_whale.progress": "Время в верхних потоках: %s/30 сек.",
+  "event.random_events.shadow_market": "Теневой рынок",
+  "event.random_events.shadow_market.progress": "Золото отдано торговцу: %s/12",
+  "event.random_events.glitch_plague": "Глитч-чумa",
+  "event.random_events.glitch_plague.progress": "Пережито фаз: %s/3",
+  "event.random_events.dream_realm": "Царство снов",
+  "event.random_events.dream_realm.progress": "Пройдено сновидений: %s/3",
+  "event.random_events.memory_thief": "Похититель памяти",
+  "event.random_events.memory_thief.progress": "Сопротивление: %s/60 сек."
 }
