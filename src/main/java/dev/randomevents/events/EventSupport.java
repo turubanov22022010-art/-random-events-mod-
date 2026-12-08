@@ -24,7 +24,7 @@ import java.util.UUID;
 public final class EventSupport {
     private EventSupport() {}
 
-    static void captureEffect(ServerPlayer player, EventState state, Holder<MobEffect> effect, String key) {
+    public static void captureEffect(ServerPlayer player, EventState state, Holder<MobEffect> effect, String key) {
         MobEffectInstance current = player.getEffect(effect);
         state.data().putBoolean(key + "Present", current != null);
         if (current == null) return;
@@ -35,7 +35,7 @@ public final class EventSupport {
         state.data().putBoolean(key + "ShowIcon", current.showIcon());
     }
 
-    static void restoreEffect(ServerPlayer player, EventState state, Holder<MobEffect> effect, String key) {
+    public static void restoreEffect(ServerPlayer player, EventState state, Holder<MobEffect> effect, String key) {
         player.removeEffect(effect);
         if (!state.data().getBoolean(key + "Present")) return;
         int remaining = state.data().getInt(key + "Duration") - state.elapsedTicks();
