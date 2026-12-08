@@ -92,26 +92,33 @@ public final class EventManager {
 
     public static boolean triggerRandom(ServerPlayer player, RandomEventsSavedData saved) {
         List<RandomEvent> candidates = new ArrayList<>();
+        long totalWeight = 0L;
         for (RandomEvent candidate : EventRegistry.all()) {
-            if (saved.history().contains(candidate.id())) continue;
+            if (saved.history().contains(candidate.id()) || !saved.eventEnabled(candidate.id())) continue;
+            int weight = saved.eventWeight(candidate.id());
+            if (weight <= 0) continue;
             try {
-                if (candidate.canRun(player)) candidates.add(candidate);
+                if (candidate.canRun(player)) { candidates.add(candidate); totalWeight += weight; }
             } catch (Throwable error) {
                 RandomEvents.LOGGER.error("canRun failed for {}", candidate.id(), error);
             }
         }
-        if (candidates.isEmpty()) {
+        if (candidates.isEmpty() || totalWeight <= 0L) {
             saved.setRemaining(saved.interval());
             player.displayClientMessage(Component.translatable("message.random_events.no_events"), false);
             return false;
         }
-        RandomEvent selected = candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
-        return trigger(player, saved, selected.id());
+        long roll = ThreadLocalRandom.current().nextLong(totalWeight);
+        for (RandomEvent candidate : candidates) {
+            roll -= saved.eventWeight(candidate.id());
+            if (roll < 0L) return trigger(player, saved, candidate.id());
+        }
+        return false;
     }
 
     public static boolean trigger(ServerPlayer player, RandomEventsSavedData saved, String id) {
         RandomEvent event = EventRegistry.get(id);
-        if (event == null || !saved.activeId().isEmpty()) return false;
+        if (event == null || !saved.eventEnabled(id) || !saved.activeId().isEmpty()) return false;
         EventState state = new EventState(id, event.durationTicks());
         state.data().putString("originalDimension", player.serverLevel().dimension().location().toString());
         try {

@@ -8,7 +8,11 @@ import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public final class RandomEventsSavedData extends SavedData {
     public static final Factory<RandomEventsSavedData> FACTORY =
@@ -24,6 +28,8 @@ public final class RandomEventsSavedData extends SavedData {
     private String activeId = "";
     private CompoundTag activeState = new CompoundTag();
     private final List<String> history = new ArrayList<>();
+    private final Map<String, Integer> eventWeights = new HashMap<>();
+    private final Set<String> disabledEvents = new HashSet<>();
     private long ticksSinceDirty;
 
     private RandomEventsSavedData() {}
@@ -41,6 +47,10 @@ public final class RandomEventsSavedData extends SavedData {
         data.activeState = tag.getCompound("ActiveState").copy();
         ListTag list = tag.getList("History", 8);
         for (int i = 0; i < Math.min(5, list.size()); i++) data.history.add(list.getString(i));
+        CompoundTag weights = tag.getCompound("EventWeights");
+        for (String id : weights.getAllKeys()) data.eventWeights.put(id, Math.max(0, weights.getInt(id)));
+        ListTag disabled = tag.getList("DisabledEvents", 8);
+        for (int i = 0; i < disabled.size(); i++) data.disabledEvents.add(disabled.getString(i));
         return data;
     }
 
@@ -58,6 +68,12 @@ public final class RandomEventsSavedData extends SavedData {
         ListTag list = new ListTag();
         history.forEach(id -> list.add(StringTag.valueOf(id)));
         tag.put("History", list);
+        CompoundTag weights = new CompoundTag();
+        eventWeights.forEach(weights::putInt);
+        tag.put("EventWeights", weights);
+        ListTag disabled = new ListTag();
+        disabledEvents.forEach(id -> disabled.add(StringTag.valueOf(id)));
+        tag.put("DisabledEvents", disabled);
         return tag;
     }
 
@@ -92,4 +108,8 @@ public final class RandomEventsSavedData extends SavedData {
     public void clearActive() { setActive("", new CompoundTag()); }
     public List<String> history() { return List.copyOf(history); }
     public void addHistory(String id) { history.remove(id); history.add(0, id); while (history.size() > 5) history.remove(5); setDirty(); }
+    public boolean eventEnabled(String id) { return !disabledEvents.contains(id); }
+    public void setEventEnabled(String id, boolean enabled) { if (enabled) disabledEvents.remove(id); else disabledEvents.add(id); setDirty(); }
+    public int eventWeight(String id) { return eventWeights.getOrDefault(id, 1); }
+    public void setEventWeight(String id, int weight) { eventWeights.put(id, Math.max(0, weight)); setDirty(); }
 }
