@@ -30,33 +30,37 @@ public final class EventManager {
     @SubscribeEvent
     public static void onPlayerDeath(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            endActive(player, data(player.serverLevel()));
+            cancelActive(player, data(player.serverLevel()));
         }
     }
 
     @SubscribeEvent
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            endActive(player, data(player.serverLevel()));
+            cancelActive(player, data(player.serverLevel()));
         }
     }
 
     @SubscribeEvent
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            endActive(player, data(player.serverLevel()));
+            cancelActive(player, data(player.serverLevel()));
         }
     }
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
-        if (server == null || !EventConfig.ENABLED.get()) return;
+        if (server == null) return;
         ServerPlayer player = server.getPlayerList().getPlayers().stream()
                 .filter(ServerPlayer::isAlive).findFirst().orElse(null);
         if (player == null) return;
 
         RandomEventsSavedData saved = data(server.overworld());
+        if (!EventConfig.ENABLED.get()) {
+            if (!saved.activeId().isEmpty()) cancelActive(player, saved);
+            return;
+        }
         if (!saved.running() || saved.paused()) return;
 
         if (!saved.activeId().isEmpty()) {
@@ -148,6 +152,16 @@ public final class EventManager {
         } catch (Throwable error) {
             RandomEvents.LOGGER.error("Cleanup failed for {}", event.id(), error);
         }
+    }
+
+    public static void cancelActive(ServerPlayer player, RandomEventsSavedData saved) {
+        if (saved.activeId().isEmpty()) return;
+        RandomEvent event = EventRegistry.get(saved.activeId());
+        if (event != null) {
+            EventState state = EventState.load(saved.activeState());
+            safeCleanup(event, player, state);
+        }
+        saved.clearActive();
     }
 
     public static void endActive(ServerPlayer player, RandomEventsSavedData saved) {

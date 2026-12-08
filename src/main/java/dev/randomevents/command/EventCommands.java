@@ -45,7 +45,7 @@ public final class EventCommands {
             .then(Commands.literal("stop").requires(s -> s.hasPermission(2)).executes(c -> {
                 var player = c.getSource().getPlayerOrException();
                 var data = EventManager.data(player.serverLevel());
-                EventManager.endActive(player, data);
+                EventManager.cancelActive(player, data);
                 data.setRunning(false);
                 c.getSource().sendSuccess(() -> Component.translatable("command.random_events.stopped"), false);
                 return 1;
