@@ -13,6 +13,7 @@ public final class ModBlocks{
  public static final DeferredBlock<Block> TIME_ANCHOR=BLOCKS.register("time_anchor",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(3.0F).lightLevel(state->9).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> WIND_PYLON=BLOCKS.register("wind_pylon",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(3.0F).lightLevel(state->8).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> MARKET_SIGIL=BLOCKS.register("market_sigil",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.5F).lightLevel(state->5).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> GLITCH_NODE=BLOCKS.register("glitch_node",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(3.0F).lightLevel(state->8).noOcclusion().noCollission()));
  private ModBlocks(){}
  public static void register(IEventBus b){BLOCKS.register(b);}
 }

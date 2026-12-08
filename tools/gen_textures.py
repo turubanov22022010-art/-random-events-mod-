@@ -393,6 +393,33 @@ def draw_shadow_market_assets() -> None:
     (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/market_sigil.png",format="PNG",optimize=False)
 
 
+def draw_glitch_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    mob=Image.new("RGBA",(64,64),(0,0,0,0)); d=ImageDraw.Draw(mob)
+    d.rectangle((15,5,48,20),fill=(34,25,48,255),outline=(8,5,15,255),width=2)
+    d.rectangle((19,9,44,17),fill=(75,40,100,255))
+    d.rectangle((22,11,27,15),fill=(70,255,190,255)); d.rectangle((37,11,42,15),fill=(255,60,220,255))
+    d.rectangle((12,21,51,46),fill=(24,18,38,255),outline=(8,5,15,255),width=2)
+    d.rectangle((18,26,45,41),fill=(70,35,100,255),outline=(70,255,190,255),width=2)
+    d.rectangle((24,30,39,37),fill=(255,60,220,255))
+    d.rectangle((5,23,13,43),fill=(45,24,65,255),outline=(8,5,15,255))
+    d.rectangle((50,23,58,43),fill=(45,24,65,255),outline=(8,5,15,255))
+    d.rectangle((17,46,29,60),fill=(20,15,31,255),outline=(8,5,15,255))
+    d.rectangle((35,46,47,60),fill=(20,15,31,255),outline=(8,5,15,255))
+    for x,y in ((15,22),(46,22),(19,44),(44,44),(12,8),(49,8)): d.rectangle((x,y,x+2,y+2),fill=(80,255,190,255))
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/glitch_host.png",format="PNG",optimize=False)
+    item=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=(45,25,70,255),outline=(75,255,190,255))
+    d.ellipse((9,9,22,22),fill=(95,45,130,255),outline=(255,80,220,255),width=2)
+    d.ellipse((13,13,18,18),fill=(130,255,220,255))
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/glitch_cure.png",format="PNG",optimize=False)
+    block=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+    d.rectangle((3,3,28,28),fill=(20,15,31,255),outline=(75,255,190,255),width=2)
+    d.rectangle((7,7,24,24),fill=(60,30,90,255),outline=(255,80,220,255),width=2)
+    d.line((8,8,23,23),fill=(90,255,200,255),width=2); d.line((23,8,8,23),fill=(255,80,220,255),width=2)
+    (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/glitch_node.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -408,7 +435,8 @@ def main() -> None:
     draw_chrono_assets()
     draw_sky_whale_assets()
     draw_shadow_market_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale and Shadow Broker assets.")
+    draw_glitch_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker and Glitch Host assets.")
 
 
 if __name__ == "__main__":

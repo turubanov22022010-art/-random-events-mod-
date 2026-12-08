@@ -40,5 +40,11 @@
     "geo": "geo/entity/shadow_broker.geo.json",
     "animation": "animations/entity/shadow_broker.animation.json",
     "texture": "textures/entity/shadow_broker.png"
+  },
+  "glitch_plague": {
+    "reward": "glitch_cure",
+    "geo": "geo/entity/glitch_host.geo.json",
+    "animation": "animations/entity/glitch_host.animation.json",
+    "texture": "textures/entity/glitch_host.png"
   }
 }

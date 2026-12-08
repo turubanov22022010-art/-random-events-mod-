@@ -719,5 +719,12 @@
   "event.random_events.shadow_market.paid": "Золота передано: %s/12",
   "event.random_events.shadow_market.stage.1": "Разрушьте три рыночные печати, чтобы открыть лавку",
   "event.random_events.shadow_market.stage.2": "Торговец готов — передайте двенадцать золотых слитков",
-  "event.random_events.shadow_market.stage.3": "Завершите теневой контракт"
+  "event.random_events.shadow_market.stage.3": "Завершите теневой контракт",
+  "item.random_events.glitch_cure": "Средство от сбоя",
+  "block.random_events.glitch_node": "Узел заражения",
+  "event.random_events.glitch_plague.host": "Носитель сбоя",
+  "event.random_events.glitch_plague.nodes": "Уничтожено узлов заражения: %s/%s",
+  "event.random_events.glitch_plague.stage.1": "Уничтожьте три узла заражения",
+  "event.random_events.glitch_plague.stage.2": "Носитель открыт — сопротивляйтесь импульсам заражения",
+  "event.random_events.glitch_plague.stage.3": "Перегрузка заражения — победите Носителя сбоя"
 }

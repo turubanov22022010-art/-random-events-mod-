@@ -719,5 +719,12 @@
   "event.random_events.shadow_market.paid": "Gold paid: %s/12",
   "event.random_events.shadow_market.stage.1": "Break the three market sigils to open the stall",
   "event.random_events.shadow_market.stage.2": "The broker is ready — pay twelve gold ingots",
-  "event.random_events.shadow_market.stage.3": "Complete the shadow contract"
+  "event.random_events.shadow_market.stage.3": "Complete the shadow contract",
+  "item.random_events.glitch_cure": "Glitch Cure",
+  "block.random_events.glitch_node": "Glitch Node",
+  "event.random_events.glitch_plague.host": "The Glitch Host",
+  "event.random_events.glitch_plague.nodes": "Infection nodes destroyed: %s/%s",
+  "event.random_events.glitch_plague.stage.1": "Destroy the three infection nodes",
+  "event.random_events.glitch_plague.stage.2": "The Glitch Host is exposed — resist the corruption pulses",
+  "event.random_events.glitch_plague.stage.3": "Corruption overload — defeat the Glitch Host"
 }
