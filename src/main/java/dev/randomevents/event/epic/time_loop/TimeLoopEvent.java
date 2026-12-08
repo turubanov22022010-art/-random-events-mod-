@@ -77,10 +77,8 @@ public final class TimeLoopEvent extends EpicEvent {
     protected void onEpicTick(ServerPlayer player, EventState state) {
         int broken = state.data().getInt("anchors_broken");
         Entity entity = EventSupport.tracked(player, state, "mob", 0);
-        if (!(entity instanceof EpicGuardianEntity chronophage) || !chronophage.isAlive()) return;
-
-        chronophage.setInvulnerable(broken < ANCHORS);
         if (broken < ANCHORS) {
+            if (entity instanceof Mob mob) mob.setInvulnerable(true);
             setBossProgress(broken / (float) ANCHORS);
             return;
         }
@@ -100,7 +98,7 @@ public final class TimeLoopEvent extends EpicEvent {
                 state.data().putInt("loops", loops + 1);
                 player.serverLevel().sendParticles(ParticleTypes.REVERSE_PORTAL,
                         oldX, oldY + 1, oldZ, 48, 1.1, 1, 1.1, 0.06);
-                player.playSound(SoundEvents.RESPAWN_ANCHOR_DEPLETE, 0.8F, 0.65F + loops * 0.2F);
+                player.playSound(SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), 0.8F, 0.65F + loops * 0.2F);
                 player.displayClientMessage(Component.translatable(
                         "event.random_events.time_loop.progress", loops + 1, LOOPS), true);
             }
@@ -109,6 +107,8 @@ public final class TimeLoopEvent extends EpicEvent {
             state.data().putDouble("checkpoint_z", currentZ);
         }
 
+        if (!(entity instanceof EpicGuardianEntity chronophage) || !chronophage.isAlive()) return;
+        chronophage.setInvulnerable(false);
         float health = chronophage.getHealth() / chronophage.getMaxHealth();
         int phase = health > 0.66F ? 0 : health > 0.33F ? 1 : 2;
         if (phase != state.data().getInt("phase")) {
