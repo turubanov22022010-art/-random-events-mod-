@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-final class EventSupport {
+public final class EventSupport {
     private EventSupport() {}
 
     static void captureEffect(ServerPlayer player, EventState state, Holder<MobEffect> effect, String key) {
@@ -45,14 +45,14 @@ final class EventSupport {
                 state.data().getBoolean(key + "ShowIcon")));
     }
 
-    static BlockPos safeSurface(ServerLevel level, double x, double z) {
+    public static BlockPos safeSurface(ServerLevel level, double x, double z) {
         int blockX = (int) Math.floor(x);
         int blockZ = (int) Math.floor(z);
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, blockX, blockZ);
         return new BlockPos(blockX, y, blockZ);
     }
 
-    static <T extends Mob> T spawnMob(ServerPlayer player, EventState state,
+    public static <T extends Mob> T spawnMob(ServerPlayer player, EventState state,
                                       EntityType<T> type, double x, double z) {
         ServerLevel level = player.serverLevel();
         T mob = type.create(level);
@@ -75,13 +75,13 @@ final class EventSupport {
         return item;
     }
 
-    static void track(EventState state, Entity entity, String group) {
+    public static void track(EventState state, Entity entity, String group) {
         int index = state.data().getInt(group + "Count");
         state.data().putUUID(group + "_" + index, entity.getUUID());
         state.data().putInt(group + "Count", index + 1);
     }
 
-    static Entity tracked(ServerPlayer player, EventState state, String group, int index) {
+    public static Entity tracked(ServerPlayer player, EventState state, String group, int index) {
         String key = group + "_" + index;
         if (!state.data().hasUUID(key)) return null;
         UUID uuid = state.data().getUUID(key);
@@ -92,7 +92,7 @@ final class EventSupport {
         return null;
     }
 
-    static int aliveTracked(ServerPlayer player, EventState state, String group) {
+    public static int aliveTracked(ServerPlayer player, EventState state, String group) {
         int count = state.data().getInt(group + "Count");
         int alive = 0;
         for (int i = 0; i < count; i++) {
@@ -102,7 +102,7 @@ final class EventSupport {
         return alive;
     }
 
-    static void discardTracked(ServerPlayer player, EventState state) {
+    public static void discardTracked(ServerPlayer player, EventState state) {
         for (String group : List.of("mob", "npc", "item", "rift", "boss", "node", "watcher")) {
             int count = state.data().getInt(group + "Count");
             for (int i = 0; i < count; i++) {
@@ -112,13 +112,13 @@ final class EventSupport {
         }
     }
 
-    static void particles(ServerLevel level, ParticleOptions particle,
+    public static void particles(ServerLevel level, ParticleOptions particle,
                           double x, double y, double z, int count,
                           double spreadX, double spreadY, double spreadZ, double speed) {
         level.sendParticles(particle, x, y, z, count, spreadX, spreadY, spreadZ, speed);
     }
 
-    static double distanceSquared(double x1, double y1, double z1,
+    public static double distanceSquared(double x1, double y1, double z1,
                                   double x2, double y2, double z2) {
         double dx = x1 - x2;
         double dy = y1 - y2;
@@ -126,7 +126,7 @@ final class EventSupport {
         return dx * dx + dy * dy + dz * dz;
     }
 
-    static List<ServerLevel> levels(ServerPlayer player) {
+    public static List<ServerLevel> levels(ServerPlayer player) {
         List<ServerLevel> result = new ArrayList<>();
         player.server.getAllLevels().forEach(result::add);
         return result;
