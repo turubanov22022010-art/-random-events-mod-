@@ -631,5 +631,14 @@
   "event.random_events.elemental_shrines": "Стихийные святилища",
   "event.random_events.elemental_shrines.progress": "Святилищ пройдено: %s/3",
   "event.random_events.sandworm": "Песчаный червь",
-  "event.random_events.sandworm.name": "Песчаный червь"
+  "event.random_events.sandworm.name": "Песчаный червь",
+  "event.random_events.mad_alchemist": "Безумный алхимик",
+  "event.random_events.mad_alchemist.progress": "Эксперимент продолжается: %s/180 сек.",
+  "event.random_events.last_lighthouse": "Последний маяк",
+  "event.random_events.last_lighthouse.progress": "Время на высоте: %s/60 сек.",
+  "event.random_events.ant_colony": "Муравьиная колония",
+  "event.random_events.dice_god": "Бог костей",
+  "event.random_events.dice_god.progress": "Бросков судьбы: %s/5",
+  "event.random_events.phantom_orchestra": "Призрачный оркестр",
+  "event.random_events.phantom_orchestra.progress": "Тишина сохранена: %s/60 сек."
 }
