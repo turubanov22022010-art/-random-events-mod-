@@ -650,5 +650,15 @@
   "event.random_events.honey_war": "Медовая война",
   "event.random_events.honey_war.progress": "Запас мёда: %s/8",
   "event.random_events.silent_apocalypse": "Безмолвный апокалипсис",
-  "event.random_events.silent_apocalypse.progress": "Пережито: %s/90 сек."
+  "event.random_events.silent_apocalypse.progress": "Пережито: %s/90 сек.",
+  "event.random_events.forbidden_library": "Запретная библиотека",
+  "event.random_events.forbidden_library.progress": "Прочитано запретных страниц: %s/3",
+  "event.random_events.mech_pilot": "Пилот меха",
+  "event.random_events.mech_pilot.progress": "Время полёта: %s/30 сек.",
+  "event.random_events.wishing_well": "Исполняющий желания колодец",
+  "event.random_events.wishing_well.progress": "Подношений сделано: %s/3",
+  "event.random_events.shapeshifter_hunt": "Охота на оборотня",
+  "event.random_events.shapeshifter_hunt.progress": "Форм раскрыто: %s/5",
+  "event.random_events.sky_pirates": "Небесные пираты",
+  "event.random_events.sky_pirates.progress": "Время в небесах: %s/45 сек."
 }
