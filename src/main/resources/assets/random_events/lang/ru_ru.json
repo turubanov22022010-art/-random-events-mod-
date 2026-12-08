@@ -1176,5 +1176,7 @@
   "event.random_events.nightmare_realm.hint": "Ищи подсказки вокруг себя",
   "event.random_events.ent_march.hint": "Ищи подсказки вокруг себя",
   "event.random_events.world_eater.hint": "Ищи подсказки вокруг себя",
-  "event.random_events.architect_trial.hint": "Ищи подсказки вокруг себя"
+  "event.random_events.architect_trial.hint": "Ищи подсказки вокруг себя",
+  "hud.random_events.active": "Событие: %s (%s)",
+  "hud.random_events.paused": "Пауза: %s"
 }

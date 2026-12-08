@@ -1176,5 +1176,7 @@
   "event.random_events.nightmare_realm.hint": "Look for clues nearby",
   "event.random_events.ent_march.hint": "Look for clues nearby",
   "event.random_events.world_eater.hint": "Look for clues nearby",
-  "event.random_events.architect_trial.hint": "Look for clues nearby"
+  "event.random_events.architect_trial.hint": "Look for clues nearby",
+  "hud.random_events.active": "Event: %s (%s)",
+  "hud.random_events.paused": "Paused: %s"
 }

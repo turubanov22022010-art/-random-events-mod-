@@ -205,10 +205,13 @@ tasks.register('verifyEpicAssets') {
                     missing << "entity ${entityId}: missing ${assetsRoot.toPath().relativize(required.toPath())}"
                 }
             }
-            ['ru_ru', 'en_us'].each { locale ->
-                def key = "entity.random_events.${entityId}"
-                if (!locales[locale].containsKey(key) || !locales[locale][key]?.toString()?.trim()) {
-                    missing << "entity ${entityId}: missing ${locale} translation ${key}"
+            ['ru_ru', 'en_us'].each { entityLocale ->
+                def entityLangFile = file("src/main/resources/assets/random_events/lang/${entityLocale}.json")
+                def entityLanguage = new groovy.json.JsonSlurper().parse(entityLangFile)
+                def entityKey = "entity.random_events.${entityId}".toString()
+                def entityName = entityLanguage.get(entityKey)
+                if (entityName == null || !entityName.toString().trim()) {
+                    missing << "entity ${entityId}: missing ${entityLocale} translation ${entityKey}"
                 }
             }
         }
