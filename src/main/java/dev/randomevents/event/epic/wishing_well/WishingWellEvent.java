@@ -29,7 +29,9 @@ public final class WishingWellEvent extends EpicEvent {
         int offerings = state.data().getInt("offerings");
         if (offerings < REQUIRED_OFFERINGS
                 && player.getInventory().countItem(Items.GOLD_INGOT) >= GOLD_PER_OFFERING) {
-            player.getInventory().removeItem(Items.GOLD_INGOT, GOLD_PER_OFFERING);
+            if (!consumeGold(player)) {
+                return;
+            }
             offerings++;
             state.data().putInt("offerings", offerings);
             player.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER,
@@ -44,6 +46,20 @@ public final class WishingWellEvent extends EpicEvent {
                     "event.random_events.wishing_well.progress",
                     offerings, REQUIRED_OFFERINGS), true);
         }
+    }
+
+    private static boolean consumeGold(ServerPlayer player) {
+        int remaining = GOLD_PER_OFFERING;
+        for (int slot = 0; slot < player.getInventory().getContainerSize() && remaining > 0; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (!stack.is(Items.GOLD_INGOT)) {
+                continue;
+            }
+            int consumed = Math.min(remaining, stack.getCount());
+            stack.shrink(consumed);
+            remaining -= consumed;
+        }
+        return remaining == 0;
     }
 
     @Override
