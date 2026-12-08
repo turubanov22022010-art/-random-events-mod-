@@ -10,6 +10,7 @@ import dev.randomevents.event.epic.EpicBatchSix;
 import dev.randomevents.event.epic.EpicBatchSeven;
 import dev.randomevents.event.epic.EpicBatchEight;
 import dev.randomevents.event.epic.EpicBatchNine;
+import dev.randomevents.event.epic.EpicBatchTen;
 import dev.randomevents.events.BatchOneEvents;
 import dev.randomevents.events.BatchTwoEvents;
 import dev.randomevents.events.BatchThreeEvents;
@@ -70,6 +71,7 @@ public final class EventRegistry {
         EpicBatchSeven.registerAll();
         EpicBatchEight.registerAll();
         EpicBatchNine.registerAll();
+        EpicBatchTen.registerAll();
         frozen = true;
     }
 
