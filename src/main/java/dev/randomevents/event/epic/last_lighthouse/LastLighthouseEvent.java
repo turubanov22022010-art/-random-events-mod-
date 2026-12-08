@@ -4,6 +4,8 @@ import dev.randomevents.core.BlockRollback;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
+import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +18,7 @@ import net.minecraft.world.item.Items;
 
 public final class LastLighthouseEvent extends EpicEvent {
     public LastLighthouseEvent() {
-        super("last_lighthouse", 7200, new ItemStack(Items.BEACON, 1));
+        super("last_lighthouse", 7200, new ItemStack(ModItems.LIGHTHOUSE_LENS.get(), 1));
     }
 
     @Override
@@ -72,7 +74,7 @@ public final class LastLighthouseEvent extends EpicEvent {
 
     private void spawnWave(ServerPlayer player, EventState state, int wave, double x, double z) {
         EntityType<? extends Mob> type = switch (wave) {
-            case 0 -> EntityType.PHANTOM;
+            case 0 -> ModEntities.LIGHTHOUSE_KEEPER.get();
             case 1 -> EntityType.VEX;
             default -> EntityType.WITCH;
         };
@@ -88,6 +90,7 @@ public final class LastLighthouseEvent extends EpicEvent {
                     x + Math.cos(angle) * radius,
                     z + Math.sin(angle) * radius);
             if (attacker != null) {
+                if (wave == 0) { attacker.setCustomName(Component.translatable("entity.random_events.lighthouse_keeper")); attacker.setCustomNameVisible(true); attacker.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(120.0D); attacker.setHealth(120.0F); }
                 attacker.setTarget(player);
                 attacker.setPersistenceRequired();
             }

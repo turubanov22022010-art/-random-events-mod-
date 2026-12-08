@@ -63,6 +63,11 @@ public final class ModItems{
  public static final DeferredItem<BlockItem> BONE_ROOT=ITEMS.register("bone_root",()->new BlockItem(ModBlocks.BONE_ROOT.get(),new Item.Properties()));
  public static final DeferredItem<Item> NEON_SHARD=ITEMS.register("neon_shard",()->new GearHeartItem(new Item.Properties().stacksTo(32)));
  public static final DeferredItem<BlockItem> NEON_PYLON=ITEMS.register("neon_pylon",()->new BlockItem(ModBlocks.NEON_PYLON.get(),new Item.Properties()));
+ public static final DeferredItem<Item> ALCHEMIST_VIAL=ITEMS.register("alchemist_vial",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> LIGHTHOUSE_LENS=ITEMS.register("lighthouse_lens",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> ANT_QUEEN_CROWN=ITEMS.register("ant_queen_crown",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> DICE_GOD_TOKEN=ITEMS.register("dice_god_token",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> ORCHESTRA_BATON=ITEMS.register("orchestra_baton",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}
 }

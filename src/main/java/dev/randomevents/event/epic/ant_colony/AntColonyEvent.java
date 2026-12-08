@@ -4,6 +4,8 @@ import dev.randomevents.core.BlockRollback;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
+import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,7 +20,7 @@ import net.minecraft.world.item.Items;
 
 public final class AntColonyEvent extends EpicEvent {
     public AntColonyEvent() {
-        super("ant_colony", 9000, new ItemStack(Items.HONEYCOMB_BLOCK, 12));
+        super("ant_colony", 9000, new ItemStack(ModItems.ANT_QUEEN_CROWN.get(), 1));
     }
 
     @Override
@@ -60,9 +62,11 @@ public final class AntColonyEvent extends EpicEvent {
         }
 
         if (wave == 2) {
-            Mob broodmother = EventSupport.spawnMobAny(player, state, EntityType.CAVE_SPIDER,
+            Mob broodmother = EventSupport.spawnMobAny(player, state, ModEntities.ANT_QUEEN.get(),
                     nest.getX() + 2.0D, nest.getZ() + 2.0D);
             if (broodmother != null) {
+                broodmother.setCustomName(Component.translatable("entity.random_events.ant_queen"));
+                broodmother.setCustomNameVisible(true);
                 AttributeInstance health = broodmother.getAttribute(Attributes.MAX_HEALTH);
                 AttributeInstance damage = broodmother.getAttribute(Attributes.ATTACK_DAMAGE);
                 if (health != null) {

@@ -1178,5 +1178,15 @@
   "event.random_events.world_eater.hint": "Look for clues nearby",
   "event.random_events.architect_trial.hint": "Look for clues nearby",
   "hud.random_events.active": "Event: %s (%s)",
-  "hud.random_events.paused": "Paused: %s"
+  "hud.random_events.paused": "Paused: %s",
+  "entity.random_events.mad_alchemist": "Mad Alchemist",
+  "entity.random_events.lighthouse_keeper": "Lighthouse Keeper",
+  "entity.random_events.ant_queen": "Ant Queen",
+  "entity.random_events.dice_god": "Dice God",
+  "entity.random_events.phantom_orchestra": "Phantom Conductor",
+  "item.random_events.alchemist_vial": "Alchemist's Vial",
+  "item.random_events.lighthouse_lens": "Lighthouse Lens",
+  "item.random_events.ant_queen_crown": "Ant Queen Crown",
+  "item.random_events.dice_god_token": "Dice God's Token",
+  "item.random_events.orchestra_baton": "Phantom Baton"
 }

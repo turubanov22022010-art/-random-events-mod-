@@ -3,6 +3,8 @@ package dev.randomevents.event.epic.phantom_orchestra;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
+import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -16,7 +18,7 @@ public final class PhantomOrchestraEvent extends EpicEvent {
     private static final int ACT_TICKS = 400;
 
     public PhantomOrchestraEvent() {
-        super("phantom_orchestra", 7200, new ItemStack(Items.MUSIC_DISC_OTHERSIDE, 1));
+        super("phantom_orchestra", 7200, new ItemStack(ModItems.ORCHESTRA_BATON.get(), 1));
     }
 
     @Override
@@ -35,10 +37,12 @@ public final class PhantomOrchestraEvent extends EpicEvent {
     private void spawnSoloist(ServerPlayer player, EventState state, int act) {
         double angle = player.serverLevel().random.nextDouble() * Math.PI * 2.0D;
         double radius = 14.0D + act * 2.0D;
-        Mob phantom = EventSupport.spawnMobAny(player, state, EntityType.PHANTOM,
+        Mob phantom = EventSupport.spawnMobAny(player, state, ModEntities.PHANTOM_ORCHESTRA.get(),
                 player.getX() + Math.cos(angle) * radius,
                 player.getZ() + Math.sin(angle) * radius);
         if (phantom != null) {
+            phantom.setCustomName(Component.translatable("entity.random_events.phantom_orchestra"));
+            phantom.setCustomNameVisible(true);
             phantom.setTarget(player);
             phantom.setPersistenceRequired();
         }

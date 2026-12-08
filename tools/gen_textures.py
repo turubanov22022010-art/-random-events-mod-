@@ -567,6 +567,60 @@ def draw_batch_six_assets() -> None:
         mob.save(textures / f"entity/{mob_id}.png", format="PNG", optimize=False)
 
 
+def draw_batch_seven_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    palette = {
+        "mad_alchemist": ((50, 35, 75, 255), (135, 85, 180, 255), (255, 190, 80, 255)),
+        "lighthouse_keeper": ((35, 55, 80, 255), (85, 155, 190, 255), (230, 245, 255, 255)),
+        "ant_queen": ((75, 55, 25, 255), (165, 110, 45, 255), (255, 220, 110, 255)),
+        "dice_god": ((25, 25, 55, 255), (80, 90, 175, 255), (245, 235, 140, 255)),
+        "phantom_orchestra": ((35, 45, 55, 255), (105, 145, 165, 255), (220, 255, 255, 255)),
+    }
+    item_palette = {
+        "alchemist_vial": ((70, 30, 90, 255), (160, 80, 190, 255), (255, 210, 90, 255)),
+        "lighthouse_lens": ((35, 65, 90, 255), (100, 170, 210, 255), (240, 255, 255, 255)),
+        "ant_queen_crown": ((85, 55, 20, 255), (180, 120, 40, 255), (255, 225, 120, 255)),
+        "dice_god_token": ((30, 30, 65, 255), (90, 100, 190, 255), (255, 245, 150, 255)),
+        "orchestra_baton": ((30, 55, 65, 255), (100, 160, 170, 255), (235, 255, 255, 255)),
+    }
+    for mob_id, (base, accent, glow) in palette.items():
+        mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+        d.rectangle((15, 5, 48, 20), fill=base, outline=(10, 8, 12, 255), width=2)
+        d.rectangle((19, 9, 44, 17), fill=accent); d.rectangle((22, 11, 27, 15), fill=glow); d.rectangle((37, 11, 42, 15), fill=glow)
+        d.rectangle((12, 21, 51, 46), fill=base, outline=(10, 8, 12, 255), width=2)
+        d.rectangle((18, 26, 45, 41), fill=accent, outline=glow, width=2); d.rectangle((24, 30, 39, 37), fill=glow)
+        d.rectangle((5, 23, 13, 43), fill=base, outline=(10, 8, 12, 255)); d.rectangle((50, 23, 58, 43), fill=base, outline=(10, 8, 12, 255))
+        d.rectangle((17, 46, 29, 60), fill=base, outline=(10, 8, 12, 255)); d.rectangle((35, 46, 47, 60), fill=base, outline=(10, 8, 12, 255))
+        if mob_id == "mad_alchemist":
+            d.polygon([(15, 8), (32, 0), (49, 8), (44, 12), (20, 12)], fill=glow, outline=accent)
+        elif mob_id == "lighthouse_keeper":
+            d.rectangle((26, 1, 38, 7), fill=glow, outline=accent); d.line((32, 0, 32, 5), fill=base, width=2)
+        elif mob_id == "ant_queen":
+            for x in (20, 28, 36, 44): d.line((x, 21, x - 5, 13), fill=glow, width=2)
+        elif mob_id == "dice_god":
+            d.rectangle((21, 24, 43, 42), fill=glow, outline=accent, width=2)
+            for x, y in ((26, 29), (38, 29), (32, 33), (26, 38), (38, 38)): d.ellipse((x - 1, y - 1, x + 1, y + 1), fill=base)
+        elif mob_id == "phantom_orchestra":
+            d.line((12, 17, 5, 7), fill=glow, width=3); d.ellipse((3, 4, 9, 10), fill=glow)
+        (textures / "entity").mkdir(parents=True, exist_ok=True)
+        mob.save(textures / f"entity/{mob_id}.png", format="PNG", optimize=False)
+    for item_id, (base, accent, glow) in item_palette.items():
+        item = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(item)
+        if item_id == "alchemist_vial":
+            d.rectangle((12, 2, 20, 7), fill=glow, outline=base); d.rounded_rectangle((8, 7, 24, 29), radius=4, fill=accent, outline=glow, width=2); d.rectangle((10, 18, 22, 25), fill=base)
+        elif item_id == "lighthouse_lens":
+            d.polygon([(16, 1), (29, 16), (16, 30), (3, 16)], fill=accent, outline=glow); d.ellipse((10, 10, 22, 22), fill=glow)
+        elif item_id == "ant_queen_crown":
+            d.polygon([(3, 25), (5, 8), (12, 17), (16, 3), (20, 17), (27, 8), (29, 25)], fill=accent, outline=glow); d.rectangle((4, 25, 28, 29), fill=base, outline=glow)
+        elif item_id == "dice_god_token":
+            d.rounded_rectangle((3, 3, 29, 29), radius=5, fill=base, outline=glow, width=2)
+            for x, y in ((9, 9), (23, 9), (16, 16), (9, 23), (23, 23)): d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=glow)
+        else:
+            d.line((6, 26, 25, 5), fill=accent, width=5); d.ellipse((19, 1, 29, 11), fill=glow, outline=base, width=2); d.rectangle((3, 24, 11, 30), fill=base, outline=glow)
+        (textures / "item").mkdir(parents=True, exist_ok=True)
+        item.save(textures / f"item/{item_id}.png", format="PNG", optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -589,6 +643,7 @@ def main() -> None:
     draw_batch_four_assets()
     draw_batch_five_assets()
     draw_batch_six_assets()
+    draw_batch_seven_assets()
     print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host, Dream Warden and Memory Thief assets.")
 
 

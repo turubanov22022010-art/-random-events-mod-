@@ -16,7 +16,7 @@ import net.minecraft.core.Holder;
 
 public final class MadAlchemistEvent extends EpicEvent {
     public MadAlchemistEvent() {
-        super("mad_alchemist", 7200, new ItemStack(Items.POTION, 12));
+        super("mad_alchemist", 7200, new ItemStack(ModItems.ALCHEMIST_VIAL.get(), 1));
     }
 
     @Override
@@ -31,7 +31,7 @@ public final class MadAlchemistEvent extends EpicEvent {
 
     private void spawnExperiment(ServerPlayer player, EventState state, int wave) {
         EntityType<? extends Mob> type = switch (wave) {
-            case 0 -> EntityType.WITCH;
+            case 0 -> ModEntities.MAD_ALCHEMIST.get();
             case 1 -> EntityType.CAVE_SPIDER;
             default -> EntityType.HUSK;
         };
@@ -47,6 +47,7 @@ public final class MadAlchemistEvent extends EpicEvent {
                     player.getX() + Math.cos(angle) * radius,
                     player.getZ() + Math.sin(angle) * radius);
             if (subject != null) {
+                if (wave == 0) { subject.setCustomName(Component.translatable("entity.random_events.mad_alchemist")); subject.setCustomNameVisible(true); subject.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100.0D); subject.setHealth(100.0F); }
                 subject.setTarget(player);
                 subject.setPersistenceRequired();
             }

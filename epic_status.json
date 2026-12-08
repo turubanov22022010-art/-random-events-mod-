@@ -178,5 +178,35 @@
     "geo": "geo/entity/sandworm.geo.json",
     "animation": "animations/entity/sandworm.animation.json",
     "texture": "textures/entity/sandworm.png"
+  },
+  "mad_alchemist": {
+    "reward": "alchemist_vial",
+    "geo": "geo/entity/mad_alchemist.geo.json",
+    "animation": "animations/entity/mad_alchemist.animation.json",
+    "texture": "textures/entity/mad_alchemist.png"
+  },
+  "last_lighthouse": {
+    "reward": "lighthouse_lens",
+    "geo": "geo/entity/lighthouse_keeper.geo.json",
+    "animation": "animations/entity/lighthouse_keeper.animation.json",
+    "texture": "textures/entity/lighthouse_keeper.png"
+  },
+  "ant_colony": {
+    "reward": "ant_queen_crown",
+    "geo": "geo/entity/ant_queen.geo.json",
+    "animation": "animations/entity/ant_queen.animation.json",
+    "texture": "textures/entity/ant_queen.png"
+  },
+  "dice_god": {
+    "reward": "dice_god_token",
+    "geo": "geo/entity/dice_god.geo.json",
+    "animation": "animations/entity/dice_god.animation.json",
+    "texture": "textures/entity/dice_god.png"
+  },
+  "phantom_orchestra": {
+    "reward": "orchestra_baton",
+    "geo": "geo/entity/phantom_orchestra.geo.json",
+    "animation": "animations/entity/phantom_orchestra.animation.json",
+    "texture": "textures/entity/phantom_orchestra.png"
   }
 }

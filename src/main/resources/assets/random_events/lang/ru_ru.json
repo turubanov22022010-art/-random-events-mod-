@@ -1178,5 +1178,15 @@
   "event.random_events.world_eater.hint": "Ищи подсказки вокруг себя",
   "event.random_events.architect_trial.hint": "Ищи подсказки вокруг себя",
   "hud.random_events.active": "Событие: %s (%s)",
-  "hud.random_events.paused": "Пауза: %s"
+  "hud.random_events.paused": "Пауза: %s",
+  "entity.random_events.mad_alchemist": "Безумный алхимик",
+  "entity.random_events.lighthouse_keeper": "Хранитель маяка",
+  "entity.random_events.ant_queen": "Королева муравьёв",
+  "entity.random_events.dice_god": "Божество костей",
+  "entity.random_events.phantom_orchestra": "Призрачный дирижёр",
+  "item.random_events.alchemist_vial": "Флакон алхимика",
+  "item.random_events.lighthouse_lens": "Линза маяка",
+  "item.random_events.ant_queen_crown": "Корона муравьиной королевы",
+  "item.random_events.dice_god_token": "Жетон божества костей",
+  "item.random_events.orchestra_baton": "Дирижёрская палочка"
 }

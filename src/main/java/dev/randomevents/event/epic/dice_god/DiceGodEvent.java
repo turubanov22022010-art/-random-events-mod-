@@ -3,6 +3,8 @@ package dev.randomevents.event.epic.dice_god;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
+import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,13 +13,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.Mob;
 
 public final class DiceGodEvent extends EpicEvent {
     private static final int ROLL_LIMIT = 5;
     private static final int TRIAL_TIMEOUT = 500;
 
     public DiceGodEvent() {
-        super("dice_god", 7200, new ItemStack(Items.DIAMOND, 16));
+        super("dice_god", 7200, new ItemStack(ModItems.DICE_GOD_TOKEN.get(), 1));
     }
 
     @Override
@@ -25,6 +28,8 @@ public final class DiceGodEvent extends EpicEvent {
         state.data().putInt("resolved", 0);
         state.data().putInt("successes", 0);
         captureEffects(player, state);
+        Mob god = EventSupport.spawnMobAny(player, state, ModEntities.DICE_GOD.get(), player.getX() + 8.0D, player.getZ() + 6.0D);
+        if (god != null) { god.setCustomName(Component.translatable("entity.random_events.dice_god")); god.setCustomNameVisible(true); god.setTarget(player); god.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(160.0D); god.setHealth(160.0F); god.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(8.0D); }
         beginRoll(player, state);
     }
 
