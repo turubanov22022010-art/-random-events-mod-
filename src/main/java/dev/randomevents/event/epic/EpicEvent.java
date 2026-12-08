@@ -207,13 +207,17 @@ public abstract class EpicEvent implements RandomEvent {
     ) {
         bossBar.removePlayer(player);
 
-        onEpicCleanup(player, state);
-
-        if (player.getServer() != null) {
-            BlockRollback.restoreAll(player.getServer(), state);
+        try {
+            onEpicCleanup(player, state);
+        } finally {
+            try {
+                if (player.getServer() != null) {
+                    BlockRollback.restoreAll(player.getServer(), state);
+                }
+            } finally {
+                EventSupport.discardTracked(player, state);
+            }
         }
-
-        EventSupport.discardTracked(player, state);
     }
 
     protected Component stageTitle(int stage) {
