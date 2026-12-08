@@ -275,6 +275,8 @@ public final class BatchTwoEvents {
                 boss.setCustomName(Component.translatable("event.random_events.illusioner_contract.boss"));
                 boss.setCustomNameVisible(true);
                 EventSupport.track(state, boss, "boss");
+            } else {
+                state.data().putBoolean("spawnFailed", true);
             }
             for (int i = 0; i < 2; i++) {
                 Mob guard = EventSupport.spawnMob(player, state, EntityType.PILLAGER,
@@ -286,7 +288,9 @@ public final class BatchTwoEvents {
         @Override
         public void onTick(ServerPlayer player, EventState state) {
             Entity boss = EventSupport.tracked(player, state, "boss", 0);
-            if (boss == null || !boss.isAlive()) state.data().putBoolean("defeated", true);
+            if (!state.data().getBoolean("spawnFailed") && (boss == null || !boss.isAlive())) {
+                state.data().putBoolean("defeated", true);
+            }
         }
 
         @Override
@@ -296,7 +300,8 @@ public final class BatchTwoEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            boolean success = state.data().getBoolean("defeated");
+            boolean success = state.data().getBoolean("defeated")
+                    && !state.data().getBoolean("spawnFailed");
             announce(player, success ? "event.random_events.illusioner_contract.success"
                     : "event.random_events.illusioner_contract.failed");
             if (success) reward(player, new ItemStack(Items.EMERALD, 5));
@@ -311,6 +316,7 @@ public final class BatchTwoEvents {
         public void onStart(ServerPlayer player, EventState state) {
             super.onStart(player, state);
             state.data().putInt("cores", 0);
+            state.data().putInt("goldBaseline", player.getInventory().countItem(Items.GOLD_BLOCK));
             for (int i = 0; i < 3; i++) {
                 double angle = Math.PI * 2.0D * i / 3.0D;
                 Mob guard = EventSupport.spawnMob(player, state, EntityType.PIGLIN_BRUTE,
@@ -333,10 +339,6 @@ public final class BatchTwoEvents {
         public void onTick(ServerPlayer player, EventState state) {
             int count = player.getInventory().countItem(Items.GOLD_BLOCK);
             int baseline = state.data().getInt("goldBaseline");
-            if (state.elapsedTicks() == 0) {
-                state.data().putInt("goldBaseline", count);
-                baseline = count;
-            }
             state.data().putInt("cores", Math.max(state.data().getInt("cores"), count - baseline));
             player.displayClientMessage(Component.translatable(
                     "event.random_events.bastion_extraction.progress",
