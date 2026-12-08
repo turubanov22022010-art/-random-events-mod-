@@ -569,5 +569,16 @@
   "event.random_events.epic.stage.2": "Вторая стадия",
   "event.random_events.epic.stage.3": "Финальная стадия",
   "event.random_events.epic.success": "Испытание пройдено. Награда получена.",
-  "event.random_events.epic.failure": "Испытание провалено. Последствия настигли вас."
+  "event.random_events.epic.failure": "Испытание провалено. Последствия настигли вас.",
+  "event.random_events.clockwork_titan": "Механический титан",
+  "event.random_events.clockwork_titan.boss": "Заводной титан",
+  "event.random_events.mirror_self": "Зеркальное отражение",
+  "event.random_events.mirror_self.name": "Ваше отражение",
+  "event.random_events.gravity_wells": "Гравитационные колодцы",
+  "event.random_events.gravity_wells.progress": "Стабилизировано импульсов: %s/%s",
+  "event.random_events.living_dungeon": "Живое подземелье",
+  "event.random_events.living_dungeon.guardian": "Страж подземелья · волна %s",
+  "event.random_events.living_dungeon.wave": "Волна подземелья %s/%s",
+  "event.random_events.time_loop": "Временная петля",
+  "event.random_events.time_loop.progress": "Циклы: %s/3 · активность: %s"
 }
