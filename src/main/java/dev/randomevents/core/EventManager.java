@@ -21,8 +21,10 @@ public final class EventManager {
     private EventManager() {}
 
     public static RandomEventsSavedData data(ServerLevel level) {
-        return level.getServer().overworld().getDataStorage()
+        RandomEventsSavedData saved = level.getServer().overworld().getDataStorage()
                 .computeIfAbsent(RandomEventsSavedData.FACTORY, "random_events");
+        saved.initializeDefaults(EventConfig.INTERVAL_TICKS.get());
+        return saved;
     }
 
     @SubscribeEvent
@@ -74,7 +76,8 @@ public final class EventManager {
                     active.onCleanup(player, state);
                     saved.clearActive();
                     resetTimer(saved);
-                } else if (state.elapsedTicks() % 20 == 0) {
+                } else {
+                    // Persist the live event state every tick so a restart cannot rewind temporary mechanics.
                     saved.setActive(active.id(), state.save());
                 }
             } catch (Throwable error) {

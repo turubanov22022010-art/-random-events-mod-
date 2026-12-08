@@ -31,11 +31,13 @@ public final class RandomEventsSavedData extends SavedData {
     private final Map<String, Integer> eventWeights = new HashMap<>();
     private final Set<String> disabledEvents = new HashSet<>();
     private long ticksSinceDirty;
+    private boolean defaultsInitialized;
 
     private RandomEventsSavedData() {}
 
     public static RandomEventsSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         RandomEventsSavedData data = new RandomEventsSavedData();
+        data.defaultsInitialized = tag.getBoolean("DefaultsInitialized");
         data.running = tag.getBoolean("Running");
         data.paused = tag.getBoolean("Paused");
         data.remainingTicks = Math.max(0, tag.getLong("Remaining"));
@@ -56,6 +58,7 @@ public final class RandomEventsSavedData extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.putBoolean("DefaultsInitialized", defaultsInitialized);
         tag.putBoolean("Running", running);
         tag.putBoolean("Paused", paused);
         tag.putLong("Remaining", remainingTicks);
@@ -77,7 +80,7 @@ public final class RandomEventsSavedData extends SavedData {
         return tag;
     }
 
-    public boolean running() { return running; }
+    public void initializeDefaults(long interval) {\n        if (defaultsInitialized) return;\n        intervalTicks = Math.max(20L, interval);\n        remainingTicks = intervalTicks;\n        defaultsInitialized = true;\n        setDirty();\n    }\n\n    public boolean running() { return running; }
     public void setRunning(boolean value) { running = value; setDirty(); }
     public boolean paused() { return paused; }
     public void setPaused(boolean value) { paused = value; setDirty(); }
