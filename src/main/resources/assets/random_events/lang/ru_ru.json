@@ -726,5 +726,12 @@
   "event.random_events.glitch_plague.nodes": "Уничтожено узлов заражения: %s/%s",
   "event.random_events.glitch_plague.stage.1": "Уничтожьте три узла заражения",
   "event.random_events.glitch_plague.stage.2": "Носитель открыт — сопротивляйтесь импульсам заражения",
-  "event.random_events.glitch_plague.stage.3": "Перегрузка заражения — победите Носителя сбоя"
+  "event.random_events.glitch_plague.stage.3": "Перегрузка заражения — победите Носителя сбоя",
+  "item.random_events.dream_feather": "Перо сновидений",
+  "block.random_events.dream_anchor": "Якорь сновидений",
+  "event.random_events.dream_realm.warden": "Страж сновидений",
+  "event.random_events.dream_realm.anchors": "Разрушено якорей сновидений: %s/%s",
+  "event.random_events.dream_realm.stage.1": "Разрушьте три якоря сновидений",
+  "event.random_events.dream_realm.stage.2": "Страж пробуждается — сопротивляйтесь меняющимся состояниям сна",
+  "event.random_events.dream_realm.stage.3": "Проснитесь — победите Стража сновидений"
 }

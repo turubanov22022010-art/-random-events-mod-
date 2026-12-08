@@ -9,5 +9,5 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 @EventBusSubscriber(modid=RandomEvents.MOD_ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class MirrorSelfClient{
  private MirrorSelfClient(){}
- @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(ModEntities.MIRROR_SELF.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.GRAVITY_WARDEN.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.DUNGEON_SENTINEL.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.CHRONOPHAGE.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.GLITCH_HOST.get(),EpicGuardianRenderer::new);}
+ @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(ModEntities.MIRROR_SELF.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.GRAVITY_WARDEN.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.DUNGEON_SENTINEL.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.CHRONOPHAGE.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.GLITCH_HOST.get(),EpicGuardianRenderer::new);e.registerEntityRenderer(ModEntities.DREAM_WARDEN.get(),EpicGuardianRenderer::new);}
 }

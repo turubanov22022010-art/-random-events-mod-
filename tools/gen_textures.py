@@ -420,6 +420,33 @@ def draw_glitch_assets() -> None:
     (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/glitch_node.png",format="PNG",optimize=False)
 
 
+def draw_dream_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    mob=Image.new("RGBA",(64,64),(0,0,0,0)); d=ImageDraw.Draw(mob)
+    d.rectangle((15,5,48,20),fill=(65,45,95,255),outline=(18,12,28,255),width=2)
+    d.rectangle((19,9,44,17),fill=(120,85,155,255))
+    d.rectangle((22,11,27,15),fill=(250,195,255,255)); d.rectangle((37,11,42,15),fill=(250,195,255,255))
+    d.rectangle((12,21,51,46),fill=(45,30,70,255),outline=(18,12,28,255),width=2)
+    d.rectangle((18,26,45,41),fill=(100,70,140,255),outline=(200,145,235,255),width=2)
+    d.rectangle((24,30,39,37),fill=(230,175,255,255))
+    d.rectangle((5,23,13,43),fill=(70,48,105,255),outline=(18,12,28,255))
+    d.rectangle((50,23,58,43),fill=(70,48,105,255),outline=(18,12,28,255))
+    d.rectangle((17,46,29,60),fill=(38,25,58,255),outline=(18,12,28,255))
+    d.rectangle((35,46,47,60),fill=(38,25,58,255),outline=(18,12,28,255))
+    d.polygon([(14,4),(32,0),(50,4),(46,9),(18,9)],fill=(95,60,130,255),outline=(210,160,245,255))
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/dream_warden.png",format="PNG",optimize=False)
+    item=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=(100,65,140,255),outline=(230,185,255,255))
+    d.ellipse((9,9,22,22),fill=(190,135,230,255),outline=(245,220,255,255),width=2)
+    d.ellipse((13,13,18,18),fill=(255,245,255,255))
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/dream_feather.png",format="PNG",optimize=False)
+    block=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+    d.rectangle((3,3,28,28),fill=(42,28,65,255),outline=(180,120,220,255),width=2)
+    d.rectangle((7,7,24,24),fill=(95,60,130,255),outline=(230,180,255,255),width=2)
+    d.ellipse((11,11,20,20),fill=(230,180,255,255),outline=(255,240,255,255),width=2)
+    (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/dream_anchor.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -436,7 +463,8 @@ def main() -> None:
     draw_sky_whale_assets()
     draw_shadow_market_assets()
     draw_glitch_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker and Glitch Host assets.")
+    draw_dream_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host and Dream Warden assets.")
 
 
 if __name__ == "__main__":

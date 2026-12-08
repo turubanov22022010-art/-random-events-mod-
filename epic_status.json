@@ -46,5 +46,11 @@
     "geo": "geo/entity/glitch_host.geo.json",
     "animation": "animations/entity/glitch_host.animation.json",
     "texture": "textures/entity/glitch_host.png"
+  },
+  "dream_realm": {
+    "reward": "dream_feather",
+    "geo": "geo/entity/dream_warden.geo.json",
+    "animation": "animations/entity/dream_warden.animation.json",
+    "texture": "textures/entity/dream_warden.png"
   }
 }

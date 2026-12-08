@@ -726,5 +726,12 @@
   "event.random_events.glitch_plague.nodes": "Infection nodes destroyed: %s/%s",
   "event.random_events.glitch_plague.stage.1": "Destroy the three infection nodes",
   "event.random_events.glitch_plague.stage.2": "The Glitch Host is exposed — resist the corruption pulses",
-  "event.random_events.glitch_plague.stage.3": "Corruption overload — defeat the Glitch Host"
+  "event.random_events.glitch_plague.stage.3": "Corruption overload — defeat the Glitch Host",
+  "item.random_events.dream_feather": "Dream Feather",
+  "block.random_events.dream_anchor": "Dream Anchor",
+  "event.random_events.dream_realm.warden": "The Dream Warden",
+  "event.random_events.dream_realm.anchors": "Dream anchors shattered: %s/%s",
+  "event.random_events.dream_realm.stage.1": "Shatter the three dream anchors",
+  "event.random_events.dream_realm.stage.2": "The Dream Warden awakens — resist its shifting dream states",
+  "event.random_events.dream_realm.stage.3": "Wake up — defeat the Dream Warden"
 }
