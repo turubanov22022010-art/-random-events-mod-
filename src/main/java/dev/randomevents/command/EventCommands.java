@@ -18,6 +18,7 @@ public final class EventCommands {
                 var data = EventManager.data(player.serverLevel());
                 data.setRunning(true);
                 data.setPaused(false);
+                c.getSource().sendSuccess(() -> Component.translatable("command.random_events.started"), false);
                 return 1;
             }))
             .then(Commands.literal("stop").requires(s -> s.hasPermission(2)).executes(c -> {
@@ -25,6 +26,7 @@ public final class EventCommands {
                 var data = EventManager.data(player.serverLevel());
                 EventManager.endActive(player, data);
                 data.setRunning(false);
+                c.getSource().sendSuccess(() -> Component.translatable("command.random_events.stopped"), false);
                 return 1;
             }))
             .then(Commands.literal("pause").requires(s -> s.hasPermission(2)).executes(c -> {
@@ -42,16 +44,17 @@ public final class EventCommands {
                 return EventManager.triggerRandom(player, data) ? 1 : 0;
             }))
             .then(Commands.literal("trigger").then(Commands.argument("id", StringArgumentType.word())
-                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
-                    EventRegistry.all().stream().map(RandomEvent::id), b))
+                .suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                    EventRegistry.all().stream().map(RandomEvent::id), builder))
                 .requires(s -> s.hasPermission(2)).executes(c -> {
                     var player = c.getSource().getPlayerOrException();
                     return EventManager.trigger(player, EventManager.data(player.serverLevel()),
                         StringArgumentType.getString(c, "id")) ? 1 : 0;
                 })))
             .then(Commands.literal("list").executes(c -> {
-                for (RandomEvent event : EventRegistry.all())
-                    c.getSource().sendSuccess(() -> Component.literal(event.id()), false);
+                for (RandomEvent registeredEvent : EventRegistry.all()) {
+                    c.getSource().sendSuccess(() -> Component.literal(registeredEvent.id()), false);
+                }
                 return EventRegistry.size();
             }))
             .then(Commands.literal("status").executes(c -> {

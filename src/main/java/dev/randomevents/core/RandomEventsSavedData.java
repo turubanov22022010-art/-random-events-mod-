@@ -4,7 +4,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
-import net.minecraft.world.level.saveddata.DataFixTypes;
+import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.ArrayList;
@@ -24,6 +24,7 @@ public final class RandomEventsSavedData extends SavedData {
     private String activeId = "";
     private CompoundTag activeState = new CompoundTag();
     private final List<String> history = new ArrayList<>();
+    private long ticksSinceDirty;
 
     private RandomEventsSavedData() {}
 
@@ -66,7 +67,15 @@ public final class RandomEventsSavedData extends SavedData {
     public void setPaused(boolean value) { paused = value; setDirty(); }
     public long remaining() { return remainingTicks; }
     public void setRemaining(long value) { remainingTicks = Math.max(0, value); setDirty(); }
-    public void tickTimer() { if (remainingTicks > 0) { remainingTicks--; setDirty(); } }
+    public void tickTimer() {
+        if (remainingTicks > 0) {
+            remainingTicks--;
+            if (++ticksSinceDirty >= 20) {
+                ticksSinceDirty = 0;
+                setDirty();
+            }
+        }
+    }
     public long interval() { return intervalTicks; }
     public void setInterval(long value) { intervalTicks = Math.max(20, value); randomInterval = false; setDirty(); }
     public void setRandomRange(long min, long max) { minTicks = Math.max(20, min); maxTicks = Math.max(minTicks, max); randomInterval = true; setDirty(); }
@@ -75,7 +84,11 @@ public final class RandomEventsSavedData extends SavedData {
     public long maxTicks() { return maxTicks; }
     public String activeId() { return activeId; }
     public CompoundTag activeState() { return activeState.copy(); }
-    public void setActive(String id, CompoundTag state) { activeId = id == null ? "" : id; activeState = state == null ? new CompoundTag() : state.copy(); setDirty(); }
+    public void setActive(String id, CompoundTag state) {
+        activeId = id == null ? "" : id;
+        activeState = state == null ? new CompoundTag() : state.copy();
+        setDirty();
+    }
     public void clearActive() { setActive("", new CompoundTag()); }
     public List<String> history() { return List.copyOf(history); }
     public void addHistory(String id) { history.remove(id); history.add(0, id); while (history.size() > 5) history.remove(5); setDirty(); }

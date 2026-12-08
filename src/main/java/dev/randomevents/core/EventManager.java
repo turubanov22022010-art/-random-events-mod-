@@ -53,6 +53,7 @@ public final class EventManager {
         ServerPlayer player = server.getPlayerList().getPlayers().stream()
                 .filter(ServerPlayer::isAlive).findFirst().orElse(null);
         if (player == null) return;
+
         RandomEventsSavedData saved = data(server.overworld());
         if (!saved.running() || saved.paused()) return;
 
@@ -62,16 +63,18 @@ public final class EventManager {
                 saved.clearActive();
                 return;
             }
+
             EventState state = EventState.load(saved.activeState());
             try {
                 active.onTick(player, state);
                 state.advance();
-                if (state.finished()) {
+                boolean completed = active.shouldFinish(player, state);
+                if (state.finished() || completed) {
                     active.onEnd(player, state);
                     active.onCleanup(player, state);
                     saved.clearActive();
                     resetTimer(saved);
-                } else {
+                } else if (state.elapsedTicks() % 20 == 0) {
                     saved.setActive(active.id(), state.save());
                 }
             } catch (Throwable error) {
@@ -89,12 +92,12 @@ public final class EventManager {
 
     public static boolean triggerRandom(ServerPlayer player, RandomEventsSavedData saved) {
         List<RandomEvent> candidates = new ArrayList<>();
-        for (RandomEvent event : EventRegistry.all()) {
-            if (saved.history().contains(event.id())) continue;
+        for (RandomEvent candidate : EventRegistry.all()) {
+            if (saved.history().contains(candidate.id())) continue;
             try {
-                if (event.canRun(player)) candidates.add(event);
+                if (candidate.canRun(player)) candidates.add(candidate);
             } catch (Throwable error) {
-                RandomEvents.LOGGER.error("canRun failed for {}", event.id(), error);
+                RandomEvents.LOGGER.error("canRun failed for {}", candidate.id(), error);
             }
         }
         if (candidates.isEmpty()) {
@@ -129,8 +132,11 @@ public final class EventManager {
     }
 
     private static void safeCleanup(RandomEvent event, ServerPlayer player, EventState state) {
-        try { event.onCleanup(player, state); }
-        catch (Throwable error) { RandomEvents.LOGGER.error("Cleanup failed for {}", event.id(), error); }
+        try {
+            event.onCleanup(player, state);
+        } catch (Throwable error) {
+            RandomEvents.LOGGER.error("Cleanup failed for {}", event.id(), error);
+        }
     }
 
     public static void endActive(ServerPlayer player, RandomEventsSavedData saved) {
@@ -138,9 +144,13 @@ public final class EventManager {
         RandomEvent event = EventRegistry.get(saved.activeId());
         if (event != null) {
             EventState state = EventState.load(saved.activeState());
-            try { event.onEnd(player, state); }
-            catch (Throwable error) { RandomEvents.LOGGER.error("End failed for {}", event.id(), error); }
-            finally { safeCleanup(event, player, state); }
+            try {
+                event.onEnd(player, state);
+            } catch (Throwable error) {
+                RandomEvents.LOGGER.error("End failed for {}", event.id(), error);
+            } finally {
+                safeCleanup(event, player, state);
+            }
         }
         saved.clearActive();
     }
