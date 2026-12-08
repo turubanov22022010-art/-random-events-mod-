@@ -6,6 +6,8 @@
   <strong>200 events · 150 standard + 50 epic · English / Русский</strong>
 </p>
 
+> **Download note:** the published `v1.0.0` release is the previous 150-event build. The full 200-event catalog is part of version `2.0.0`, which has not been published yet. Do not use `v1.0.0` if you need all 200 events.
+
 ## Features
 
 - **200 unique events**, each with its own ID.
