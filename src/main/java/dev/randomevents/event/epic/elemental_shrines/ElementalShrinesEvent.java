@@ -3,6 +3,9 @@ package dev.randomevents.event.epic.elemental_shrines;
 import dev.randomevents.core.BlockRollback;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.events.EventSupport;
+import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
+import dev.randomevents.registry.ModEntities;
 import dev.randomevents.registry.ModBlocks;
 import dev.randomevents.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -25,6 +28,19 @@ public final class ElementalShrinesEvent extends EpicEvent {
 
     @Override
     protected void onEpicStart(ServerPlayer player, EventState state) {
+        EventSupport.captureEffect(player, state, MobEffects.FIRE_RESISTANCE, "shrine_fire");
+        EventSupport.captureEffect(player, state, MobEffects.WATER_BREATHING, "shrine_water");
+        EventSupport.captureEffect(player, state, MobEffects.DAMAGE_RESISTANCE, "shrine_resistance");
+        Mob avatar = EventSupport.spawnMob(player, state, ModEntities.ELEMENTAL_AVATAR.get(), player.getX() + 13, player.getZ() + 8);
+        if (avatar instanceof EpicGuardianEntity boss) {
+            boss.setCustomName(Component.translatable("event.random_events.elemental_shrines.avatar"));
+            boss.setCustomNameVisible(true);
+            boss.setTarget(player);
+            boss.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(150.0D);
+            boss.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(12.0D);
+            boss.setHealth(150.0F);
+            boss.setInvulnerable(true);
+        } else state.data().putBoolean("avatar_missing", true);
         state.data().putInt("shrines", 0);
         state.data().putInt("active_shrine", 0);
         Block[] shrineBlocks = {ModBlocks.STORM_TOTEM.get(), ModBlocks.FROZEN_CLOCK.get(), ModBlocks.SPORE_POD.get()};
@@ -44,6 +60,8 @@ public final class ElementalShrinesEvent extends EpicEvent {
     @Override
     protected void onEpicTick(ServerPlayer player, EventState state) {
         int active = state.data().getInt("active_shrine");
+        Mob avatar = EventSupport.tracked(player, state, "mob", 0) instanceof Mob mob ? mob : null;
+        if (avatar != null && avatar.isAlive()) avatar.setInvulnerable(active < SHRINE_COUNT);
         if (active >= SHRINE_COUNT) return;
         BlockPos target = new BlockPos(state.data().getInt("shrine_" + active + "_x"),
                 state.data().getInt("shrine_" + active + "_y"),
@@ -70,7 +88,15 @@ public final class ElementalShrinesEvent extends EpicEvent {
     }
 
     @Override
+    protected void onEpicCleanup(ServerPlayer player, EventState state) {
+        EventSupport.restoreEffect(player, state, MobEffects.FIRE_RESISTANCE, "shrine_fire");
+        EventSupport.restoreEffect(player, state, MobEffects.WATER_BREATHING, "shrine_water");
+        EventSupport.restoreEffect(player, state, MobEffects.DAMAGE_RESISTANCE, "shrine_resistance");
+    }
+
+    @Override
     protected boolean objectiveCompleted(ServerPlayer player, EventState state) {
-        return state.data().getInt("shrines") >= SHRINE_COUNT;
+        return !state.data().getBoolean("avatar_missing") && state.data().getInt("shrines") >= SHRINE_COUNT
+                && EventSupport.aliveTracked(player, state, "mob") == 0;
     }
 }
