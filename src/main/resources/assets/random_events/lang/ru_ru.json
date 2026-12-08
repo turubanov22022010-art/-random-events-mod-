@@ -660,5 +660,15 @@
   "event.random_events.shapeshifter_hunt": "Охота на оборотня",
   "event.random_events.shapeshifter_hunt.progress": "Форм раскрыто: %s/5",
   "event.random_events.sky_pirates": "Небесные пираты",
-  "event.random_events.sky_pirates.progress": "Время в небесах: %s/45 сек."
+  "event.random_events.sky_pirates.progress": "Время в небесах: %s/45 сек.",
+  "event.random_events.crystal_resonance": "Кристальный резонанс",
+  "event.random_events.crystal_resonance.progress": "Настроено резонансов: %s/3",
+  "event.random_events.nightmare_realm": "Царство кошмаров",
+  "event.random_events.nightmare_realm.progress": "Пережито кошмаров: %s/90 сек.",
+  "event.random_events.ent_march": "Марш энтов",
+  "event.random_events.ent_march.progress": "Пройдено энтами: %s/1800 блоков",
+  "event.random_events.world_eater": "Пожиратель миров",
+  "event.random_events.world_eater.progress": "Преодолено расстояние: %s/2400 блоков",
+  "event.random_events.architect_trial": "Испытание архитектора",
+  "event.random_events.architect_trial.progress": "Строительных материалов: %s/48"
 }
