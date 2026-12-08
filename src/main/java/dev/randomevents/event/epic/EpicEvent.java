@@ -2,6 +2,7 @@ package dev.randomevents.event.epic;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.core.RandomEvent;
+import dev.randomevents.events.EventSupport;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
@@ -114,6 +115,10 @@ public abstract class EpicEvent implements RandomEvent {
     public void onCleanup(ServerPlayer player, EventState state) {
         bossBar.removePlayer(player);
         onEpicCleanup(player, state);
+        // Every entity registered by an event is temporary unless the event explicitly
+        // transfers it elsewhere. Remove tracked mobs, projectiles, nodes and item entities
+        // on success, timeout, cancellation, logout, dimension change and failed startup.
+        EventSupport.discardTracked(player, state);
     }
 
     protected Component stageTitle(int stage) {
