@@ -35,18 +35,12 @@ public abstract class EpicEvent implements RandomEvent {
             int durationTicks,
             ItemStack reward
     ) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("Epic event ID cannot be empty.");
-        }
-
-        if (durationTicks < MIN_DURATION_TICKS
-                || durationTicks > MAX_DURATION_TICKS) {
-            throw new IllegalArgumentException(
-                    "Epic event duration must be between 3 and 10 minutes."
-            );
-        }
-
-        this(id, durationTicks, () -> reward == null ? ItemStack.EMPTY : reward.copy());
+        this(id, durationTicks, () -> {
+            if (reward == null) {
+                throw new IllegalArgumentException("Epic event reward cannot be null.");
+            }
+            return reward.copy();
+        });
     }
 
     protected EpicEvent(String id, int durationTicks, Supplier<ItemStack> reward) {
