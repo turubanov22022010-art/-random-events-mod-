@@ -171,11 +171,12 @@ public final class BlockRollback {
                     snapshot.getInt(Z_KEY)
             );
 
-            if (level.isOutsideBuildHeight(position) || !level.hasChunkAt(position)) {
+            if (level.isOutsideBuildHeight(position)) {
                 continue;
             }
 
             try {
+                level.getChunkAt(position);
                 BlockState originalState = NbtUtils.readBlockState(
                         blockLookup,
                         snapshot.getCompound(STATE_KEY)
@@ -236,9 +237,11 @@ public final class BlockRollback {
                         snapshot.getInt(Z_KEY)
                 );
 
-                if (level.isOutsideBuildHeight(position) || !level.hasChunkAt(position)) {
+                if (level.isOutsideBuildHeight(position)) {
                     continue;
                 }
+
+                level.getChunkAt(position);
 
                 HolderLookup<Block> blockLookup =
                         level.registryAccess().lookupOrThrow(Registries.BLOCK);
