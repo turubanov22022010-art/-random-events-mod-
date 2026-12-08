@@ -4,6 +4,7 @@ import dev.randomevents.core.EventManager;
 import dev.randomevents.core.EventState;
 import dev.randomevents.core.RandomEventsSavedData;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModItems;
 import dev.randomevents.registry.ModEntities;
 import net.minecraft.core.BlockPos;
