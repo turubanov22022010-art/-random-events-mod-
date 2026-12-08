@@ -4,6 +4,7 @@ import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +17,7 @@ public final class CursedCompassEvent extends EpicEvent {
     private static final double STEP = 28.0D;
 
     public CursedCompassEvent() {
-        super("cursed_compass", 7200, new ItemStack(Items.RECOVERY_COMPASS));
+        super("cursed_compass", 7200, () -> new ItemStack(ModItems.CHRONO_SHARD.get(), 8));
     }
 
     @Override
