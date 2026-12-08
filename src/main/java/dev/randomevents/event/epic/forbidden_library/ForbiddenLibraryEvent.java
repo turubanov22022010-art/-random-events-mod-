@@ -16,7 +16,7 @@ public final class ForbiddenLibraryEvent extends EpicEvent {
     private static final int REQUIRED_BOOKS = 3;
 
     public ForbiddenLibraryEvent() {
-        super("forbidden_library", 7200, new ItemStack(Items.ENCHANTED_BOOK, 3));
+        super("forbidden_library", 7200, new ItemStack(ModItems.FORBIDDEN_TOME.get(), 1));
     }
 
     @Override

@@ -2,6 +2,7 @@ package dev.randomevents.event.epic.mech_pilot;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModItems;
 import dev.randomevents.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,7 +17,7 @@ public final class MechPilotEvent extends EpicEvent {
     private static final double REQUIRED_HEIGHT = 3.0D;
 
     public MechPilotEvent() {
-        super("mech_pilot", 7200, new ItemStack(Items.IRON_BLOCK, 32));
+        super("mech_pilot", 7200, new ItemStack(ModItems.MECH_CORE.get(), 1));
     }
 
     @Override

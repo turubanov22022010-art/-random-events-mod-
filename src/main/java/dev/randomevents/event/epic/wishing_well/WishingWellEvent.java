@@ -2,6 +2,7 @@ package dev.randomevents.event.epic.wishing_well;
 
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
+import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModItems;
 import dev.randomevents.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,7 +17,7 @@ public final class WishingWellEvent extends EpicEvent {
     private static final int GOLD_PER_OFFERING = 4;
 
     public WishingWellEvent() {
-        super("wishing_well", 7200, new ItemStack(Items.EMERALD, 32));
+        super("wishing_well", 7200, new ItemStack(ModItems.WISH_COIN.get(), 1));
     }
 
     @Override
