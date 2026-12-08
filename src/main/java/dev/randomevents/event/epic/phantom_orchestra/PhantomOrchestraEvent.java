@@ -1,0 +1,8 @@
+package dev.randomevents.event.epic.phantom_orchestra;
+import dev.randomevents.core.EventState;import dev.randomevents.event.epic.EpicEvent;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.Items;
+public final class PhantomOrchestraEvent extends EpicEvent{
+ public PhantomOrchestraEvent(){super("phantom_orchestra",7200,new ItemStack(Items.MUSIC_DISC_OTHERSIDE,1));}
+ @Override protected void onEpicStart(ServerPlayer p,EventState s){s.data().putInt("quiet",0);s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());}
+ @Override protected void onEpicTick(ServerPlayer p,EventState s){double dx=p.getX()-s.data().getDouble("x"),dz=p.getZ()-s.data().getDouble("z");if(dx*dx+dz*dz<0.01)s.data().putInt("quiet",s.data().getInt("quiet")+1);else s.data().putInt("quiet",0);s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());if(s.elapsedTicks()%160==0)p.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,net.minecraft.sounds.SoundSource.PLAYERS,0.8F,0.6F+(p.serverLevel().random.nextFloat()*0.8F));if(s.elapsedTicks()%20==0)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("event.random_events.phantom_orchestra.progress",s.data().getInt("quiet")/20,60),true);}
+ @Override protected boolean objectiveCompleted(ServerPlayer p,EventState s){return s.data().getInt("quiet")>=1200;}
+}
