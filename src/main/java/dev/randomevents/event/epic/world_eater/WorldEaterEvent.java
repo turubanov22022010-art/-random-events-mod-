@@ -1,0 +1,9 @@
+package dev.randomevents.event.epic.world_eater;
+import dev.randomevents.core.EventState;import dev.randomevents.event.epic.EpicEvent;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.effect.MobEffectInstance;import net.minecraft.world.effect.MobEffects;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.Items;
+public final class WorldEaterEvent extends EpicEvent{
+ public WorldEaterEvent(){super("world_eater",9000,new ItemStack(Items.NETHERITE_INGOT,4));}
+ @Override protected void onEpicStart(ServerPlayer p,EventState s){s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());s.data().putInt("distance",0);}
+ @Override protected void onEpicTick(ServerPlayer p,EventState s){double dx=p.getX()-s.data().getDouble("x"),dz=p.getZ()-s.data().getDouble("z");s.data().putInt("distance",s.data().getInt("distance")+(int)Math.sqrt(dx*dx+dz*dz));s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());if(s.elapsedTicks()%220==0&&s.elapsedTicks()>0){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,80,0));p.addEffect(new MobEffectInstance(MobEffects.HUNGER,120,1));p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE,p.getX(),p.getY()+2,p.getZ(),50,2,2,2,0.02);}if(s.elapsedTicks()%20==0)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("event.random_events.world_eater.progress",s.data().getInt("distance"),2400),true);}
+ @Override protected boolean objectiveCompleted(ServerPlayer p,EventState s){return s.data().getInt("distance")>=2400;}
+ @Override protected void onEpicCleanup(ServerPlayer p,EventState s){p.removeEffect(MobEffects.DARKNESS);p.removeEffect(MobEffects.HUNGER);}
+}
