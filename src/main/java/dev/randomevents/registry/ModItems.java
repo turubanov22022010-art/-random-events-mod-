@@ -7,6 +7,7 @@ import net.neoforged.neoforge.registries.*;
 public final class ModItems{
  public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(RandomEvents.MOD_ID);
  public static final DeferredItem<Item> GEAR_HEART=ITEMS.register("gear_heart",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> MIRROR_TOKEN=ITEMS.register("mirror_token",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<BlockItem> SPRING_HEART=ITEMS.register("spring_heart",()->new BlockItem(ModBlocks.SPRING_HEART.get(),new Item.Properties()));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}

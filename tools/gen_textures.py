@@ -269,7 +269,8 @@ def main() -> None:
         print(f"Generated {output_file.relative_to(ROOT)}")
 
     draw_clockwork_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures and Clockwork Titan assets.")
+    draw_mirror_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan and Mirror Self assets.")
 
 
 if __name__ == "__main__":
