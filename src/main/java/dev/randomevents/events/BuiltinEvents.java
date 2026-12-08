@@ -85,9 +85,9 @@ public final class BuiltinEvents {
                     state.data().putBoolean("wasRaining", level.isRaining());
                     state.data().putBoolean("wasThundering", level.isThundering());
                     if (definition.mechanic() == Mechanic.STORM) {
-                        level.setWeatherParameters(0, durationTicks(), durationTicks(), true, true);
+                        level.setWeatherParameters(0, durationTicks(), true, true);
                     } else {
-                        level.setWeatherParameters(durationTicks(), 0, 0, false, false);
+                        level.setWeatherParameters(durationTicks(), 0, false, false);
                     }
                 }
                 case MOON_GRAVITY -> {
@@ -129,7 +129,7 @@ public final class BuiltinEvents {
                     if (state.data().contains("wasRaining")) {
                         boolean rain = state.data().getBoolean("wasRaining");
                         boolean thunder = state.data().getBoolean("wasThundering");
-                        level.setWeatherParameters(0, 0, 0, rain, thunder);
+                        level.setWeatherParameters(0, 0, rain, thunder);
                     }
                 }
                 default -> { }

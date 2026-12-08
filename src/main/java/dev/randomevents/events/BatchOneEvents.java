@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,10 +23,10 @@ import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.monster.Blaze;
-import net.minecraft.world.entity.monster.Warden;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.WanderingTrader;
-import net.minecraft.world.entity.animal.trader.Llama;
+import net.minecraft.world.entity.animal.horse.Llama;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.item.ItemStack;
@@ -377,7 +378,7 @@ public final class BatchOneEvents {
                 if (player.distanceToSqr(x, y, z) <= 12.25D) {
                     int progress = state.data().getInt("progress_" + i) + 1;
                     state.data().putInt("progress_" + i, progress);
-                    player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 0, true, false));
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 0, true, false));
                     if (progress >= 50) {
                         state.data().putBoolean("closed_" + i, true);
                         player.playNotifySound(SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.8F, 1.2F);
@@ -494,7 +495,7 @@ public final class BatchOneEvents {
             if (collector != null) {
                 collector.setCustomName(Component.translatable("event.random_events.the_collector.name"));
                 collector.setCustomNameVisible(true);
-                collector.setCarriedBlock(Items.DIAMOND_BLOCK.defaultBlockState());
+                collector.setCarriedBlock(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK.defaultBlockState());
                 collector.getAttribute(Attributes.MAX_HEALTH).setBaseValue(50.0D);
                 collector.setHealth(50.0F);
             }
