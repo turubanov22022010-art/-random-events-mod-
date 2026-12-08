@@ -21,6 +21,7 @@ public final class EventRegistry {
 
     public static void registerAll() {
         if (initialized) return;
+        dev.randomevents.events.BuiltinEvents.registerAll();
         initialized = true;
     }
 
