@@ -1,28 +1,46 @@
 # Random Events
 
-**Random Events** is a Minecraft 1.21.1 NeoForge mod focused on unpredictable single-player survival. It adds **150 registered events** that vary the flow of a world through hostile encounters, survival challenges, exploration objectives, movement trials and temporary effects.
+**Random Events** is a large random-event mod for **Minecraft 1.21.1 + NeoForge 21.1.x**. It turns single-player survival into a changing series of challenges: events occur over time and ask the player to adapt, fight, explore, and complete special objectives.
+
+<p align="center">
+  <strong>200 events · 150 standard + 50 epic · English / Русский</strong>
+</p>
 
 ## Features
 
-- 150 registered events with unique IDs.
-- Automatic event scheduler with fixed or randomized intervals.
-- Scheduler state and event settings saved with world data.
-- Per-event enable/disable controls.
-- Configurable selection weight for each event.
-- Cleanup for temporary entities and restoration of effects captured before an event.
+- **200 unique events**, each with its own ID.
+- **150 standard events** and **50 epic challenges** with multi-stage mechanics.
+- Automatic scheduler with fixed or randomized intervals.
+- Manually trigger any event by ID.
+- Enable or disable events individually.
+- Configure each event's random-selection weight.
+- Scheduler state and event settings persist in world data.
+- Temporary entities and effects are cleaned up when events end; supported mechanics restore modified world state.
 - Russian and English localization.
-- A lightweight FPS/coordinates HUD that can be disabled in the config.
-- A dedicated icon for the Minecraft Mods list.
+- Compact FPS and coordinates HUD with a config toggle.
+- Custom epic creatures, models, animations, and assets powered by GeckoLib.
+
+## Requirements
+
+| Component | Version |
+|---|---|
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.x (the project builds against 21.1.172) |
+| Java | 21 |
+| GeckoLib | NeoForge 1.21.1, 4.7.6 or compatible |
+
+GeckoLib is a required dependency.
 
 ## Installation
 
-1. Install Minecraft 1.21.1 and a compatible NeoForge 21.1.x build.
-2. Place the Random Events JAR in your `mods` folder.
-3. Launch the NeoForge profile.
+1. Install Minecraft 1.21.1 and NeoForge 21.1.x.
+2. Install GeckoLib for NeoForge 1.21.1.
+3. Download the mod JAR and place it, together with its dependencies, in the `mods` folder.
+4. Launch the game using the NeoForge profile.
 
-The mod is designed primarily for single-player. Back up important worlds before testing development builds.
+The mod is primarily designed for single-player survival. Back up your world before using it in an established save: some events temporarily modify the environment.
 
-## Commands
+## Event commands
 
 All commands use the `/rev` root.
 
@@ -32,35 +50,54 @@ All commands use the `/rev` root.
 | `/rev stop` | Stop the scheduler and end the active event |
 | `/rev pause` | Toggle scheduler pause |
 | `/rev skip` | End the active event and attempt to start another |
-| `/rev trigger <id>` | Trigger a specific event manually |
+| `/rev trigger <id>` | Trigger an event by ID |
 | `/rev list` | List registered event IDs |
 | `/rev status` | Show scheduler status |
 | `/rev interval 30s` | Set a fixed interval |
 | `/rev interval random 30s 5m` | Set a randomized interval |
 | `/rev enable <id>` | Enable an event |
 | `/rev disable <id>` | Disable an event |
-| `/rev weight <id> <number>` | Set selection weight; 0 excludes the event from random selection |
+| `/rev weight <id> <number>` | Set event weight; 0 excludes it from random selection |
 
-Intervals accept seconds (`s`), minutes (`m`) and hours (`h`). The allowed range is 1 second to 10 hours. Settings-management commands require permission level 2.
+Intervals accept seconds (`s`), minutes (`m`), and hours (`h`). The allowed range is 1 second to 10 hours. Settings-management commands require permission level 2.
 
 ## Configuration
 
-NeoForge common config: `config/random_events-common.toml`. Options: `enabled` (scheduler toggle), `hudEnabled` (FPS/coordinates HUD) and `intervalTicks` (default interval in ticks).
+NeoForge common config: `config/random_events-common.toml`.
+
+| Option | Default | Description |
+|---|---:|---|
+| `enabled` | `true` | Enables the automatic scheduler |
+| `hudEnabled` | `true` | Shows or hides the HUD |
+| `intervalTicks` | `6000` | Interval between events in ticks (300 seconds) |
+| `worldDamageReversible` | `true` | Enables reversible world changes where supported by an event |
+
+Additional scheduling and event-selection controls are available through `/rev` commands.
 
 ## Building from source
 
-Requirements: Java 21.
+Java 21 is required.
 
 ```bash
 ./gradlew build
 ```
 
-The built JAR is placed in `build/libs/`.
+Built JAR files are placed in `build/libs/`. CI also verifies the catalog of 200 unique IDs, RU/EN event translations, the build, and a dedicated-server startup smoke test.
+
+## Project status
+
+- The project registers a catalog of 200 events.
+- Event ID uniqueness and RU/EN event-name coverage are checked automatically.
+- Epic assets have a separate integrity check.
+- A successful CI run is not a substitute for full in-game testing: each event should still be exercised in a real Minecraft world.
 
 ## License
 
-This project is distributed under the MIT License. See `LICENSE` for the full text.
+This project is distributed under the **MIT License**. See [LICENSE](LICENSE) for the full text.
 
-## Quality status
+## Links
 
-CI verifies compilation and JAR packaging. This does not replace in-game testing. Before a public release, test all event mechanics, world save/load, dimension changes and event behavior during real survival gameplay.
+- [Source code](https://github.com/turubanov22022010-art/-random-events-mod-)
+- [200-event development branch](https://github.com/turubanov22022010-art/-random-events-mod-/tree/feature/epic-events-200)
+- [GitHub Actions — builds and checks](https://github.com/turubanov22022010-art/-random-events-mod-/actions)
+- [Commit history](https://github.com/turubanov22022010-art/-random-events-mod-/commits/feature/epic-events-200)

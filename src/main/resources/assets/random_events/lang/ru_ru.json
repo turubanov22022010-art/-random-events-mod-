@@ -1,6 +1,6 @@
 {
   "mod.random_events.name": "Random Events",
-  "mod.random_events.description": "Мод для одиночного Minecraft 1.21.1: 150 случайных событий, лёгкий HUD с FPS и координатами, управление расписанием и весами событий.",
+  "mod.random_events.description": "Мод для одиночного Minecraft 1.21.1: 200 случайных событий, включая 50 эпических испытаний, планировщик, настройки весов и HUD с FPS и координатами.",
   "hud.random_events.next": "До следующего события: %s",
   "message.random_events.started": "Событие началось: %s",
   "message.random_events.no_events": "Нет доступных событий.",

@@ -1,6 +1,6 @@
 {
   "mod.random_events.name": "Random Events",
-  "mod.random_events.description": "A single-player Minecraft 1.21.1 mod featuring 150 unpredictable events, a lightweight FPS/coordinates HUD, event scheduling controls and per-event weights.",
+  "mod.random_events.description": "A single-player Minecraft 1.21.1 mod with 200 random events, including 50 epic challenges, a configurable scheduler, event weights, and an FPS/coordinates HUD.",
   "hud.random_events.next": "Next event in: %s",
   "message.random_events.started": "Event started: %s",
   "message.random_events.no_events": "No available events.",
