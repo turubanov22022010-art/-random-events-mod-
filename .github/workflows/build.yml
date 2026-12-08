@@ -1,5 +1,9 @@
 name: Build Random Events
 
+concurrency:
+  group: random-events-build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
