@@ -89,6 +89,7 @@ public final class SoulLanternsEvent extends EpicEvent {
             conductor.setCustomNameVisible(true);
             conductor.setTarget(player);
             conductor.setPhase(0);
+            EventSupport.track(state, conductor, "boss");
         } else {
             state.data().putBoolean("spawn_failed", true);
         }
@@ -125,7 +126,7 @@ public final class SoulLanternsEvent extends EpicEvent {
         }
 
         if (state.data().getBoolean("boss_spawned")) {
-            var entity = EventSupport.tracked(player, state, "mob", 0);
+            var entity = EventSupport.tracked(player, state, "boss", 0);
             if (entity instanceof EpicGuardianEntity conductor && conductor.isAlive()) {
                 float health = conductor.getHealth() / conductor.getMaxHealth();
                 int phase = health > 0.66F ? 0 : health > 0.33F ? 1 : 2;
