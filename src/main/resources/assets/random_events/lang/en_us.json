@@ -590,5 +590,15 @@
   "event.random_events.dream_realm": "Dream Realm",
   "event.random_events.dream_realm.progress": "Dreams traversed: %s/3",
   "event.random_events.memory_thief": "Memory Thief",
-  "event.random_events.memory_thief.progress": "Resistance: %s/60 sec."
+  "event.random_events.memory_thief.progress": "Resistance: %s/60 sec.",
+  "event.random_events.storm_caller": "Storm Caller",
+  "event.random_events.storm_caller.progress": "Storm energy gathered: %s/90 sec.",
+  "event.random_events.frozen_time_bubble": "Frozen Time Bubble",
+  "event.random_events.frozen_time_bubble.progress": "Stillness maintained: %s/45 sec.",
+  "event.random_events.spore_blight": "Spore Blight",
+  "event.random_events.spore_blight.progress": "Cleansing accumulated: %s/45 sec.",
+  "event.random_events.echo_arena": "Echo Arena",
+  "event.random_events.echo_arena.wave": "Arena wave %s/%s",
+  "event.random_events.starfall": "Starfall",
+  "event.random_events.starfall.progress": "Fallen stars: %s/6"
 }
