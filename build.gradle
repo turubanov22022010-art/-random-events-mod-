@@ -169,7 +169,7 @@ tasks.register('verifyEpicAssets') {
 
                 ['ru_ru', 'en_us'].each { locale ->
                     def translations = locales[locale]
-                    ["event.random_events.${eventId}", "item.random_events.${rewardId}"].each { key ->
+                    [("event.random_events." + eventId.toString()), ("item.random_events." + rewardId)].each { key ->
                         if (!translations.containsKey(key) || !translations[key]?.toString()?.trim()) {
                             missing << "${eventId}: missing ${locale} translation ${key}"
                         }
