@@ -49,8 +49,11 @@ public final class ItemDevourerEvent extends EpicEvent {
         state.data().putInt("meal_timer", timer);
         if (timer >= 90 && meals < REQUIRED_MEALS) {
             state.data().putInt("meal_timer", 0);
-            ItemEntity offering = new ItemEntity(player.serverLevel(), boss.getX() + 2.5D,
-                    boss.getY() + .5D, boss.getZ(), new ItemStack(Items.GOLD_INGOT, 2));
+            double angle = player.serverLevel().random.nextDouble() * Math.PI * 2.0D;
+            double radius = 5.0D + player.serverLevel().random.nextDouble() * 3.0D;
+            ItemEntity offering = new ItemEntity(player.serverLevel(),
+                    player.getX() + Math.cos(angle) * radius, player.getY() + .2D,
+                    player.getZ() + Math.sin(angle) * radius, new ItemStack(Items.GOLD_INGOT, 2));
             offering.setPickUpDelay(0);
             player.serverLevel().addFreshEntity(offering);
             EventSupport.track(state, offering, "item");
