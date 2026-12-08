@@ -7,7 +7,6 @@ concurrency:
 on:
   push:
     branches: [main, 'feature/**']
-    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -91,17 +90,16 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: v${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: Random Events ${{ github.ref_name }}
+          name: Random Events build ${{ github.run_number }}
           body: |
             Random Events for Minecraft 1.21.1 / NeoForge 21.1.x.
 
             Includes 200 unique events (150 standard and 50 epic), RU/EN translations, event scheduling and weights, persistent world data, and an FPS/coordinates HUD.
-          overwrite_files: true
           files: |
             build/libs/*.jar
             !build/libs/*-sources.jar
