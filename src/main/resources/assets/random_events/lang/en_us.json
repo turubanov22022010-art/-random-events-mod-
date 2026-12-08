@@ -733,5 +733,13 @@
   "event.random_events.dream_realm.anchors": "Dream anchors shattered: %s/%s",
   "event.random_events.dream_realm.stage.1": "Shatter the three dream anchors",
   "event.random_events.dream_realm.stage.2": "The Dream Warden awakens — resist its shifting dream states",
-  "event.random_events.dream_realm.stage.3": "Wake up — defeat the Dream Warden"
+  "event.random_events.dream_realm.stage.3": "Wake up — defeat the Dream Warden",
+  "item.random_events.memory_shard": "Memory Shard",
+  "block.random_events.memory_fragment": "Memory Fragment",
+  "event.random_events.memory_thief.boss": "The Memory Thief",
+  "event.random_events.memory_thief.fragments": "Memory fragments recovered: %s/%s",
+  "event.random_events.memory_thief.pulse": "Memory disruption pulse %s",
+  "event.random_events.memory_thief.stage.1": "Recover the three stolen memory fragments",
+  "event.random_events.memory_thief.stage.2": "The Memory Thief is exposed — withstand its memory pulses",
+  "event.random_events.memory_thief.stage.3": "Take your memories back — defeat the thief"
 }

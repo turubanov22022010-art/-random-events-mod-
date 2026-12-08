@@ -15,6 +15,7 @@ public final class ModBlocks{
  public static final DeferredBlock<Block> MARKET_SIGIL=BLOCKS.register("market_sigil",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.5F).lightLevel(state->5).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> GLITCH_NODE=BLOCKS.register("glitch_node",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(3.0F).lightLevel(state->8).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> DREAM_ANCHOR=BLOCKS.register("dream_anchor",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(2.8F).lightLevel(state->8).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> MEMORY_FRAGMENT=BLOCKS.register("memory_fragment",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2.8F).lightLevel(state->7).noOcclusion().noCollission()));
  private ModBlocks(){}
  public static void register(IEventBus b){BLOCKS.register(b);}
 }

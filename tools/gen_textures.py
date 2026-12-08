@@ -447,6 +447,33 @@ def draw_dream_assets() -> None:
     (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/dream_anchor.png",format="PNG",optimize=False)
 
 
+def draw_memory_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    mob=Image.new("RGBA",(64,64),(0,0,0,0)); d=ImageDraw.Draw(mob)
+    d.rectangle((15,5,48,20),fill=(28,55,70,255),outline=(8,15,20,255),width=2)
+    d.rectangle((19,9,44,17),fill=(60,105,125,255))
+    d.rectangle((22,11,27,15),fill=(120,245,230,255)); d.rectangle((37,11,42,15),fill=(120,245,230,255))
+    d.rectangle((12,21,51,46),fill=(20,38,48,255),outline=(8,15,20,255),width=2)
+    d.rectangle((18,26,45,41),fill=(42,85,100,255),outline=(110,220,210,255),width=2)
+    d.rectangle((24,30,39,37),fill=(150,255,235,255))
+    d.rectangle((5,23,13,43),fill=(28,60,70,255),outline=(8,15,20,255))
+    d.rectangle((50,23,58,43),fill=(28,60,70,255),outline=(8,15,20,255))
+    d.rectangle((17,46,29,60),fill=(16,30,38,255),outline=(8,15,20,255))
+    d.rectangle((35,46,47,60),fill=(16,30,38,255),outline=(8,15,20,255))
+    for x,y in ((15,22),(46,22),(19,44),(44,44),(12,8),(49,8)): d.rectangle((x,y,x+2,y+2),fill=(120,245,230,255))
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/memory_thief.png",format="PNG",optimize=False)
+    item=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=(25,65,75,255),outline=(140,245,230,255))
+    d.ellipse((9,9,22,22),fill=(70,155,160,255),outline=(205,255,245,255),width=2)
+    d.ellipse((13,13,18,18),fill=(240,255,250,255))
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/memory_shard.png",format="PNG",optimize=False)
+    block=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+    d.rectangle((3,3,28,28),fill=(18,38,48,255),outline=(105,220,210,255),width=2)
+    d.rectangle((7,7,24,24),fill=(40,90,100,255),outline=(185,250,235,255),width=2)
+    d.ellipse((11,11,20,20),fill=(125,240,225,255),outline=(225,255,250,255),width=2)
+    (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/memory_fragment.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -464,7 +491,8 @@ def main() -> None:
     draw_shadow_market_assets()
     draw_glitch_assets()
     draw_dream_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host and Dream Warden assets.")
+    draw_memory_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage, Sky Whale, Shadow Broker, Glitch Host, Dream Warden and Memory Thief assets.")
 
 
 if __name__ == "__main__":

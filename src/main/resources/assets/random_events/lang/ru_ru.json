@@ -733,5 +733,13 @@
   "event.random_events.dream_realm.anchors": "Разрушено якорей сновидений: %s/%s",
   "event.random_events.dream_realm.stage.1": "Разрушьте три якоря сновидений",
   "event.random_events.dream_realm.stage.2": "Страж пробуждается — сопротивляйтесь меняющимся состояниям сна",
-  "event.random_events.dream_realm.stage.3": "Проснитесь — победите Стража сновидений"
+  "event.random_events.dream_realm.stage.3": "Проснитесь — победите Стража сновидений",
+  "item.random_events.memory_shard": "Осколок памяти",
+  "block.random_events.memory_fragment": "Фрагмент памяти",
+  "event.random_events.memory_thief.boss": "Похититель памяти",
+  "event.random_events.memory_thief.fragments": "Возвращено фрагментов памяти: %s/%s",
+  "event.random_events.memory_thief.pulse": "Импульс искажения памяти %s",
+  "event.random_events.memory_thief.stage.1": "Верните три похищенных фрагмента памяти",
+  "event.random_events.memory_thief.stage.2": "Похититель открыт — выдержите его импульсы искажения памяти",
+  "event.random_events.memory_thief.stage.3": "Верните свои воспоминания — победите похитителя"
 }

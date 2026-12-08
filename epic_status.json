@@ -52,5 +52,11 @@
     "geo": "geo/entity/dream_warden.geo.json",
     "animation": "animations/entity/dream_warden.animation.json",
     "texture": "textures/entity/dream_warden.png"
+  },
+  "memory_thief": {
+    "reward": "memory_shard",
+    "geo": "geo/entity/memory_thief.geo.json",
+    "animation": "animations/entity/memory_thief.animation.json",
+    "texture": "textures/entity/memory_thief.png"
   }
 }
