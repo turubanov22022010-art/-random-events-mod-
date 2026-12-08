@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 public final class BatchEightEvents {
     private BatchEightEvents() {}
     public static void registerAll() {
-        EventRegistry.register(new EvokerRitual());
+        EventRegistry.register(new IllusionerRitual());
         EventRegistry.register(new BlazeLine());
         EventRegistry.register(new HoglinCharge());
         EventRegistry.register(new RavagerDuel());
@@ -46,9 +46,9 @@ public final class BatchEightEvents {
             if(ok&&reward!=null&&!p.getInventory().add(reward))p.drop(reward,false);
         }
     }
-    private static final class EvokerRitual extends Challenge {
-        EvokerRitual(){super("evoker_ritual",135);}
-        @Override public void onStart(ServerPlayer p,EventState s){super.onStart(p,s);ring(p,s,EntityType.EVOKER,1,16);ring(p,s,EntityType.VINDICATOR,3,12);}
+    private static final class IllusionerRitual extends Challenge {
+        IllusionerRitual(){super("illusioner_ritual",135);}
+        @Override public void onStart(ServerPlayer p,EventState s){super.onStart(p,s);ring(p,s,EntityType.ILLUSIONER,1,16);ring(p,s,EntityType.VINDICATOR,3,12);}
         @Override public boolean shouldFinish(ServerPlayer p,EventState s){return EventSupport.aliveTracked(p,s,"mob")==0;}
         @Override public void onEnd(ServerPlayer p,EventState s){finish(p,s,new ItemStack(Items.TOTEM_OF_UNDYING,1));}
     }
