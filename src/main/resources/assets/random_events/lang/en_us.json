@@ -1,0 +1,18 @@
+{
+  "mod.random_events.name": "Random Events",
+  "mod.random_events.description": "A mod containing random events.",
+  "hud.random_events.next": "Next event in: %s",
+  "message.random_events.started": "Event started: %s",
+  "message.random_events.no_events": "No available events.",
+  "command.random_events.started": "Event scheduler started.",
+  "command.random_events.stopped": "Event scheduler stopped.",
+  "command.random_events.paused": "Pause toggled.",
+  "command.random_events.interval_set": "Interval set: %s",
+  "command.random_events.random_interval": "Random interval enabled.",
+  "command.random_events.trigger_failed": "Could not trigger event.",
+  "command.random_events.unknown_event": "Unknown event.",
+  "command.random_events.enabled": "Event enabled.",
+  "command.random_events.disabled": "Event disabled.",
+  "command.random_events.weight_set": "Event weight updated.",
+  "command.random_events.status": "Running: %s | Paused: %s | Remaining: %s | Active event: %s"
+}
