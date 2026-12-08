@@ -140,9 +140,12 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player, state.data().getBoolean("failed")
-                    ? "event.random_events.village_siege.failed"
-                    : "event.random_events.village_siege.success");
+            boolean success = !state.data().getBoolean("failed")
+                    && state.data().getInt("wave") >= 3
+                    && EventSupport.aliveTracked(player, state, "mob") == 0;
+            announce(player, success
+                    ? "event.random_events.village_siege.success"
+                    : "event.random_events.village_siege.failed");
         }
     }
 
@@ -184,22 +187,24 @@ public final class BatchOneEvents {
                 trader.getNavigation().moveTo(state.data().getDouble("targetX"),
                         trader.getY(), state.data().getDouble("targetZ"), 0.9D);
             }
-            if (entity == null || !entity.isAlive()) state.data().putBoolean("failed", true);
+            if (entity == null || !entity.isAlive()) {
+                state.data().putBoolean("failed", true);
+            } else if (entity.distanceToSqr(state.data().getDouble("targetX"), entity.getY(),
+                    state.data().getDouble("targetZ")) < 100.0D) {
+                state.data().putBoolean("success", true);
+            }
         }
 
         @Override
         public boolean shouldFinish(ServerPlayer player, EventState state) {
-            Entity entity = EventSupport.tracked(player, state, "npc", 0);
-            if (entity == null || !entity.isAlive()) return true;
-            return entity.distanceToSqr(state.data().getDouble("targetX"), entity.getY(),
-                    state.data().getDouble("targetZ")) < 100.0D;
+            return state.data().getBoolean("failed") || state.data().getBoolean("success");
         }
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player, state.data().getBoolean("failed")
-                    ? "event.random_events.caravan_escort.failed"
-                    : "event.random_events.caravan_escort.success");
+            announce(player, state.data().getBoolean("success")
+                    ? "event.random_events.caravan_escort.success"
+                    : "event.random_events.caravan_escort.failed");
         }
     }
 
@@ -290,7 +295,9 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player, "event.random_events.fortress_hunt.complete");
+            announce(player, EventSupport.aliveTracked(player, state, "mob") == 0
+                    ? "event.random_events.fortress_hunt.complete"
+                    : "event.random_events.fortress_hunt.failed");
         }
     }
 
@@ -436,7 +443,9 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player, "event.random_events.shadow_double.complete");
+            announce(player, EventSupport.aliveTracked(player, state, "mob") == 0
+                    ? "event.random_events.shadow_double.complete"
+                    : "event.random_events.shadow_double.failed");
         }
     }
 
@@ -480,7 +489,9 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player, "event.random_events.temporal_debt.complete");
+            announce(player.isAlive()
+                    ? "event.random_events.temporal_debt.complete"
+                    : "event.random_events.temporal_debt.failed");
         }
     }
 
@@ -504,13 +515,26 @@ public final class BatchOneEvents {
         }
 
         @Override
+        public void onTick(ServerPlayer player, EventState state) {
+            Entity collector = EventSupport.tracked(player, state, "mob", 0);
+            if (collector != null && !collector.isAlive()) state.data().putBoolean("defeated", true);
+        }
+
+        @Override
         public boolean shouldFinish(ServerPlayer player, EventState state) {
-            return EventSupport.aliveTracked(player, state, "mob") == 0;
+            return state.data().getBoolean("defeated");
         }
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player, "event.random_events.the_collector.complete");
+            if (state.data().getBoolean("defeated")) {
+                if (!player.getInventory().add(new ItemStack(Items.DIAMOND))) {
+                    player.drop(new ItemStack(Items.DIAMOND), false);
+                }
+                announce(player, "event.random_events.the_collector.complete");
+            } else {
+                announce(player, "event.random_events.the_collector.failed");
+            }
         }
     }
 
@@ -536,7 +560,7 @@ public final class BatchOneEvents {
             double distance = Math.sqrt(dx * dx + dz * dz);
             if (distance > radius && state.elapsedTicks() % 20 == 0) {
                 player.hurt(player.damageSources().magic(), 2.0F);
-                player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1, true, false));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 1, true, false));
             }
             if (state.elapsedTicks() % 5 == 0) {
                 for (int i = 0; i < 48; i++) {
@@ -550,7 +574,9 @@ public final class BatchOneEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            announce(player, "event.random_events.last_safe_zone.survived");
+            announce(player.isAlive() && state.elapsedTicks() >= durationTicks()
+                    ? "event.random_events.last_safe_zone.survived"
+                    : "event.random_events.last_safe_zone.failed");
         }
     }
 }
