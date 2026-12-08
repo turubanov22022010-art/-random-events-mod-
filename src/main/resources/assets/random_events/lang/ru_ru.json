@@ -676,5 +676,10 @@
   "event.random_events.clockwork_titan.stage.1": "Заводка: разбейте все четыре пружинных сердца",
   "event.random_events.clockwork_titan.stage.2": "Механический натиск: вторая фаза",
   "event.random_events.clockwork_titan.stage.3": "Критическая перегрузка: финальная фаза",
-  "event.random_events.clockwork_titan.hearts": "Разбито пружинных сердец: %s/%s"
+  "event.random_events.clockwork_titan.hearts": "Разбито пружинных сердец: %s/%s",
+  "item.random_events.mirror_token": "Зеркальный жетон",
+  "event.random_events.mirror_self.guardian": "Ваше отражение",
+  "event.random_events.mirror_self.stage.1": "Отражение обретает форму",
+  "event.random_events.mirror_self.stage.2": "Отражение подстраивается под вашу силу",
+  "event.random_events.mirror_self.stage.3": "Зеркало трескается — добейте двойника"
 }

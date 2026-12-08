@@ -676,5 +676,10 @@
   "event.random_events.clockwork_titan.stage.1": "Wind-up: break all four spring hearts",
   "event.random_events.clockwork_titan.stage.2": "Clockwork assault: phase two",
   "event.random_events.clockwork_titan.stage.3": "Critical overdrive: final phase",
-  "event.random_events.clockwork_titan.hearts": "Spring hearts broken: %s/%s"
+  "event.random_events.clockwork_titan.hearts": "Spring hearts broken: %s/%s",
+  "item.random_events.mirror_token": "Mirror Token",
+  "event.random_events.mirror_self.guardian": "The Reflected You",
+  "event.random_events.mirror_self.stage.1": "The reflection takes shape",
+  "event.random_events.mirror_self.stage.2": "The reflection adapts to your strength",
+  "event.random_events.mirror_self.stage.3": "The mirror breaks — finish the double"
 }

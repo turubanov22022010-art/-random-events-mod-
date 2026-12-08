@@ -1,6 +1,7 @@
 package dev.randomevents.registry;
 import dev.randomevents.RandomEvents;
 import dev.randomevents.event.epic.clockwork_titan.ClockworkTitan;
+import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.*;
 import net.neoforged.bus.api.IEventBus;

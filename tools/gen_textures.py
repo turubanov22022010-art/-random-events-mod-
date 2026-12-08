@@ -235,6 +235,31 @@ def draw_clockwork_assets() -> None:
     (assets/"block").mkdir(parents=True,exist_ok=True); spring.save(assets/"block/spring_heart.png",format="PNG",optimize=False)
 
 
+def draw_mirror_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    digest = hashlib.sha256("mirror_self".encode("utf-8")).digest()
+    base = (60 + digest[0] % 90, 60 + digest[1] % 90, 80 + digest[2] % 90, 255)
+    hi = (min(255, base[0] + 95), min(255, base[1] + 95), min(255, base[2] + 95), 255)
+    accent = (120 + digest[3] % 130, 80 + digest[4] % 120, 160 + digest[5] % 90, 255)
+    mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+    d.rectangle((15,5,48,20), fill=base, outline=(10,12,20,255), width=2)
+    d.rectangle((18,8,45,17), fill=hi); d.rectangle((21,11,26,14), fill=accent); d.rectangle((37,11,42,14), fill=accent)
+    d.rectangle((13,21,50,45), fill=base, outline=(12,14,22,255), width=2)
+    d.rectangle((18,25,45,41), fill=hi, outline=(20,20,35,255), width=2); d.rectangle((26,29,37,37), fill=accent)
+    d.rectangle((5,22,14,42), fill=base, outline=(12,14,22,255), width=2); d.rectangle((49,22,58,42), fill=base, outline=(12,14,22,255), width=2)
+    d.rectangle((17,45,29,60), fill=base, outline=(12,14,22,255), width=2); d.rectangle((35,45,47,60), fill=base, outline=(12,14,22,255), width=2)
+    for x,y in ((18,22),(43,22),(18,42),(43,42)): d.point((x,y), fill=accent)
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/mirror_self.png",format="PNG",optimize=False)
+
+    digest = hashlib.sha256("mirror_token".encode("utf-8")).digest()
+    base = (70 + digest[0] % 100, 50 + digest[1] % 100, 90 + digest[2] % 100, 255)
+    hi = (min(255,base[0]+100),min(255,base[1]+100),min(255,base[2]+100),255)
+    item = Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=base,outline=hi)
+    d.ellipse((9,9,22,22),fill=hi,outline=(20,15,30,255),width=2); d.ellipse((13,13,18,18),fill=(255,220,130,255))
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/mirror_token.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 

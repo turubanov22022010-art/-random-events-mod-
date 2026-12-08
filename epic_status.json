@@ -4,5 +4,11 @@
     "geo": "geo/entity/clockwork_titan.geo.json",
     "animation": "animations/entity/clockwork_titan.animation.json",
     "texture": "textures/entity/clockwork_titan.png"
+  },
+  "mirror_self": {
+    "reward": "mirror_token",
+    "geo": "geo/entity/mirror_self.geo.json",
+    "animation": "animations/entity/mirror_self.animation.json",
+    "texture": "textures/entity/mirror_self.png"
   }
 }
