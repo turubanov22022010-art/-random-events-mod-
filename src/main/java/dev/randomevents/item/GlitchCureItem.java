@@ -18,7 +18,7 @@ public final class GlitchCureItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 1, false, true, true));
-            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 12, 0, false, true, true));
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 12, 0, false, true, true));
             player.getCooldowns().addCooldown(this, 20 * 38);
             if (!player.getAbilities().instabuild) stack.shrink(1);
         }
