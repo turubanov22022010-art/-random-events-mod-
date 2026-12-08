@@ -47,7 +47,7 @@ public final class ElementalShrinesEvent extends EpicEvent {
         for (int i = 0; i < SHRINE_COUNT; i++) {
             BlockPos pos = player.blockPosition().offset(OFFSETS[i][0], 0, OFFSETS[i][1]);
             pos = player.serverLevel().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos);
-            BlockPos shrine = pos.above();
+            BlockPos shrine = pos;
             BlockRollback.snapshot(player.serverLevel(), state, shrine);
             player.serverLevel().setBlock(shrine, shrineBlocks[i].defaultBlockState(), Block.UPDATE_ALL);
             state.data().putInt("shrine_" + i + "_x", shrine.getX());
