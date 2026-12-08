@@ -88,5 +88,35 @@
     "geo": "geo/entity/star_sentinel.geo.json",
     "animation": "animations/entity/star_sentinel.animation.json",
     "texture": "textures/entity/star_sentinel.png"
+  },
+  "blood_moon_hunt": {
+    "reward": "blood_sigil",
+    "geo": "geo/entity/blood_marshal.geo.json",
+    "animation": "animations/entity/blood_marshal.animation.json",
+    "texture": "textures/entity/blood_marshal.png"
+  },
+  "paper_guardians": {
+    "reward": "paper_crown",
+    "geo": "geo/entity/paper_guardian.geo.json",
+    "animation": "animations/entity/paper_guardian.animation.json",
+    "texture": "textures/entity/paper_guardian.png"
+  },
+  "sky_rift": {
+    "reward": "rift_crystal",
+    "geo": "geo/entity/rift_sentinel.geo.json",
+    "animation": "animations/entity/rift_sentinel.animation.json",
+    "texture": "textures/entity/rift_sentinel.png"
+  },
+  "watching_gods": {
+    "reward": "watching_charm",
+    "geo": "geo/entity/watcher.geo.json",
+    "animation": "animations/entity/watcher.animation.json",
+    "texture": "textures/entity/watcher.png"
+  },
+  "toy_kingdom": {
+    "reward": "toy_crown",
+    "geo": "geo/entity/toy_king.geo.json",
+    "animation": "animations/entity/toy_king.animation.json",
+    "texture": "textures/entity/toy_king.png"
   }
 }

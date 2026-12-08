@@ -43,6 +43,16 @@ public final class ModItems{
  public static final DeferredItem<BlockItem> ARENA_RUNE=ITEMS.register("arena_rune",()->new BlockItem(ModBlocks.ARENA_RUNE.get(),new Item.Properties()));
  public static final DeferredItem<Item> STAR_CORE=ITEMS.register("star_core",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<BlockItem> STAR_FRAGMENT=ITEMS.register("star_fragment",()->new BlockItem(ModBlocks.STAR_FRAGMENT.get(),new Item.Properties()));
+ public static final DeferredItem<Item> BLOOD_SIGIL=ITEMS.register("blood_sigil",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> BLOOD_ALTAR=ITEMS.register("blood_altar",()->new BlockItem(ModBlocks.BLOOD_ALTAR.get(),new Item.Properties()));
+ public static final DeferredItem<Item> PAPER_CROWN=ITEMS.register("paper_crown",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> PAPER_SEAL=ITEMS.register("paper_seal",()->new BlockItem(ModBlocks.PAPER_SEAL.get(),new Item.Properties()));
+ public static final DeferredItem<Item> RIFT_CRYSTAL=ITEMS.register("rift_crystal",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> RIFT_ANCHOR=ITEMS.register("rift_anchor",()->new BlockItem(ModBlocks.RIFT_ANCHOR.get(),new Item.Properties()));
+ public static final DeferredItem<Item> WATCHING_CHARM=ITEMS.register("watching_charm",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> WATCHING_EYE=ITEMS.register("watching_eye",()->new BlockItem(ModBlocks.WATCHING_EYE.get(),new Item.Properties()));
+ public static final DeferredItem<Item> TOY_CROWN=ITEMS.register("toy_crown",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> TOY_CHEST=ITEMS.register("toy_chest",()->new BlockItem(ModBlocks.TOY_CHEST.get(),new Item.Properties()));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}
 }
