@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -67,7 +68,12 @@ public final class BatchNineEvents {
     }
     private static final class SlimeBurst extends Challenge {
         SlimeBurst(){super("slime_burst",110);}
-        @Override public void onStart(ServerPlayer p,EventState s){super.onStart(p,s);ring(p,s,EntityType.SLIME,5,11);}
+        @Override public void onStart(ServerPlayer p,EventState s){
+            super.onStart(p,s);
+            for(int i=0;i<5;i++){double a=Math.PI*2.0D*i/5.0D;
+                Mob mob=EventSupport.spawnMob(p,s,EntityType.SLIME,p.getX()+Math.cos(a)*11,p.getZ()+Math.sin(a)*11);
+                if(mob instanceof Slime slime)slime.setSize(1,true);}
+        }
         @Override public boolean shouldFinish(ServerPlayer p,EventState s){return EventSupport.aliveTracked(p,s,"mob")==0;}
         @Override public void onEnd(ServerPlayer p,EventState s){finish(p,s,new ItemStack(Items.SLIME_BALL,12));}
     }
