@@ -380,7 +380,7 @@ public final class BatchTwoEvents {
             if (EventSupport.distanceSquared(player.getX(), player.getY(), player.getZ(),
                     x, player.getY(), z) <= 9.0D) {
                 state.data().putInt("step", step + 1);
-                player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.0F + step * 0.15F);
+                player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.8F, 1.0F + step * 0.15F);
                 player.displayClientMessage(Component.translatable(
                         "event.random_events.signal_sequence.progress", step + 1, 4), true);
             }
@@ -566,7 +566,7 @@ public final class BatchTwoEvents {
             if (focus >= 40) {
                 state.data().putInt("target", targetIndex + 1);
                 state.data().putInt("focus", 0);
-                player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME, SoundSource.PLAYERS, 0.7F, 1.25F);
+                player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.7F, 1.25F);
                 player.displayClientMessage(Component.translatable(
                         "event.random_events.observer_protocol.progress", targetIndex + 1, 3), true);
             }
