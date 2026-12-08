@@ -1,6 +1,6 @@
 {
   "mod.random_events.name": "Random Events",
-  "mod.random_events.description": "A mod containing random events.",
+  "mod.random_events.description": "A single-player event mod with unpredictable challenges, combat encounters, exploration tasks and temporary changes to the world.",
   "hud.random_events.next": "Next event in: %s",
   "message.random_events.started": "Event started: %s",
   "message.random_events.no_events": "No available events.",

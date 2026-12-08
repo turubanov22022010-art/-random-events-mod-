@@ -1,6 +1,6 @@
 {
   "mod.random_events.name": "Random Events",
-  "mod.random_events.description": "Мод со случайными событиями.",
+  "mod.random_events.description": "Мод для одиночного выживания с непредсказуемыми событиями, испытаниями, сражениями, исследовательскими задачами и временными изменениями мира.",
   "hud.random_events.next": "До следующего события: %s",
   "message.random_events.started": "Событие началось: %s",
   "message.random_events.no_events": "Нет доступных событий.",
