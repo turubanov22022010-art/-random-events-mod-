@@ -63,16 +63,17 @@ tasks.withType(JavaCompile).configureEach {
 tasks.register('verifyEventCatalog') {
     dependsOn tasks.named('processResources')
     doLast {
-        def sourceFiles = fileTree('src/main/java/dev/randomevents/events').matching {
-            include '**/*.java'
+        def sourceFiles = fileTree('src/main/java/dev/randomevents').matching {
+            include 'events/**/*.java'
+            include 'event/epic/**/*.java'
         }.files
         def eventIds = []
         sourceFiles.each { source ->
             def matcher = source.getText('UTF-8') =~ /(?:new Definition|super)\("([a-z0-9_]+)"/
             matcher.each { match -> eventIds << match[1] }
         }
-        if (eventIds.size() != 150 || eventIds.toSet().size() != 150) {
-            throw new GradleException("Expected 150 unique event IDs, found ${eventIds.size()} total / ${eventIds.toSet().size()} unique")
+        if (eventIds.size() != 200 || eventIds.toSet().size() != 200) {
+            throw new GradleException("Expected 200 unique event IDs, found ${eventIds.size()} total / ${eventIds.toSet().size()} unique")
         }
 
         def json = new groovy.json.JsonSlurper()
@@ -94,7 +95,7 @@ tasks.register('verifyEventCatalog') {
         if (!icon.isFile() || icon.length() < 100) {
             throw new GradleException("Missing or invalid mod icon")
         }
-        logger.lifecycle("Verified 150 unique events, RU/EN translations, expanded NeoForge metadata and mod icon.")
+        logger.lifecycle("Verified 200 unique events, RU/EN translations, expanded NeoForge metadata and mod icon.")
     }
 }
 
