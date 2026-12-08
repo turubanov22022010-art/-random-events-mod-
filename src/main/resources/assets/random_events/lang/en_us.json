@@ -650,5 +650,15 @@
   "event.random_events.honey_war": "Honey War",
   "event.random_events.honey_war.progress": "Honey supply: %s/8",
   "event.random_events.silent_apocalypse": "Silent Apocalypse",
-  "event.random_events.silent_apocalypse.progress": "Survived: %s/90 sec."
+  "event.random_events.silent_apocalypse.progress": "Survived: %s/90 sec.",
+  "event.random_events.forbidden_library": "Forbidden Library",
+  "event.random_events.forbidden_library.progress": "Forbidden pages read: %s/3",
+  "event.random_events.mech_pilot": "Mech Pilot",
+  "event.random_events.mech_pilot.progress": "Flight time: %s/30 sec.",
+  "event.random_events.wishing_well": "Wishing Well",
+  "event.random_events.wishing_well.progress": "Offerings made: %s/3",
+  "event.random_events.shapeshifter_hunt": "Shapeshifter Hunt",
+  "event.random_events.shapeshifter_hunt.progress": "Forms revealed: %s/5",
+  "event.random_events.sky_pirates": "Sky Pirates",
+  "event.random_events.sky_pirates.progress": "Time in the skies: %s/45 sec."
 }
