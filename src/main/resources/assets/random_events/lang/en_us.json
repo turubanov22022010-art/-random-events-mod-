@@ -681,5 +681,13 @@
   "event.random_events.mirror_self.guardian": "The Reflected You",
   "event.random_events.mirror_self.stage.1": "The reflection takes shape",
   "event.random_events.mirror_self.stage.2": "The reflection adapts to your strength",
-  "event.random_events.mirror_self.stage.3": "The mirror breaks — finish the double"
+  "event.random_events.mirror_self.stage.3": "The mirror breaks — finish the double",
+  "item.random_events.gravity_core": "Gravity Core",
+  "block.random_events.gravity_anchor": "Gravity Anchor",
+  "event.random_events.gravity_wells.warden": "Gravity Warden",
+  "event.random_events.gravity_wells.anchors": "Gravity anchors disabled: %s/%s",
+  "event.random_events.gravity_wells.surge": "Gravity surge %s",
+  "event.random_events.gravity_wells.stage.1": "Collapse the three gravity anchors",
+  "event.random_events.gravity_wells.stage.2": "The Warden is exposed — survive its pull fields",
+  "event.random_events.gravity_wells.stage.3": "Singularity overload — defeat the Warden"
 }

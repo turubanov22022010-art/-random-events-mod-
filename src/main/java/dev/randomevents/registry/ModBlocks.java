@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.*;
 public final class ModBlocks{
  public static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(RandomEvents.MOD_ID);
  public static final DeferredBlock<Block> SPRING_HEART=BLOCKS.register("spring_heart",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.5F).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> GRAVITY_ANCHOR=BLOCKS.register("gravity_anchor",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F).lightLevel(state->7).noOcclusion().noCollission()));
  private ModBlocks(){}
  public static void register(IEventBus b){BLOCKS.register(b);}
 }

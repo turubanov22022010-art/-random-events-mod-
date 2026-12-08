@@ -3,6 +3,7 @@ import dev.randomevents.command.EventCommands;
 import dev.randomevents.config.EventConfig;
 import dev.randomevents.core.*;
 import dev.randomevents.event.epic.clockwork_titan.ClockworkTitanEvent;
+import dev.randomevents.event.epic.gravity_wells.GravityWellsEvent;
 import dev.randomevents.network.NetworkHandler;
 import dev.randomevents.registry.*;
 import net.neoforged.bus.api.IEventBus;
@@ -14,5 +15,5 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 @Mod(RandomEvents.MOD_ID) public final class RandomEvents{
  public static final String MOD_ID="random_events";public static final Logger LOGGER=LoggerFactory.getLogger(MOD_ID);
- public RandomEvents(IEventBus b){ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON,EventConfig.SPEC);b.addListener(NetworkHandler::register);ModEntities.register(b);ModBlocks.register(b);ModItems.register(b);ModSounds.register(b);EventRegistry.registerAll();NeoForge.EVENT_BUS.register(EventManager.class);NeoForge.EVENT_BUS.addListener(EventCommands::register);NeoForge.EVENT_BUS.addListener(ClockworkTitanEvent::onSpringHeartBroken);LOGGER.info("Random Events initialized");}
+ public RandomEvents(IEventBus b){ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON,EventConfig.SPEC);b.addListener(NetworkHandler::register);ModEntities.register(b);ModBlocks.register(b);ModItems.register(b);ModSounds.register(b);EventRegistry.registerAll();NeoForge.EVENT_BUS.register(EventManager.class);NeoForge.EVENT_BUS.addListener(EventCommands::register);NeoForge.EVENT_BUS.addListener(ClockworkTitanEvent::onSpringHeartBroken);NeoForge.EVENT_BUS.addListener(GravityWellsEvent::onAnchorBroken);LOGGER.info("Random Events initialized");}
 }

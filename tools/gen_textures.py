@@ -260,6 +260,33 @@ def draw_mirror_assets() -> None:
     (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/mirror_token.png",format="PNG",optimize=False)
 
 
+def draw_gravity_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+    d.rectangle((15,5,48,20), fill=(34,55,92,255), outline=(8,15,32,255), width=2)
+    d.rectangle((19,9,44,17), fill=(75,125,190,255))
+    d.rectangle((22,11,27,15), fill=(120,235,255,255)); d.rectangle((37,11,42,15), fill=(120,235,255,255))
+    d.rectangle((12,21,51,46), fill=(28,44,78,255), outline=(8,15,32,255), width=2)
+    d.rectangle((18,26,45,41), fill=(48,88,145,255), outline=(105,190,255,255), width=2)
+    d.rectangle((24,30,39,37), fill=(115,225,255,255))
+    d.rectangle((5,23,13,43), fill=(33,58,98,255), outline=(8,15,32,255))
+    d.rectangle((50,23,58,43), fill=(33,58,98,255), outline=(8,15,32,255))
+    d.rectangle((17,46,29,60), fill=(24,37,66,255), outline=(8,15,32,255))
+    d.rectangle((35,46,47,60), fill=(24,37,66,255), outline=(8,15,32,255))
+    for x,y in ((9,20),(51,20),(15,44),(46,44),(20,19),(42,19)): d.rectangle((x,y,x+2,y+2), fill=(115,225,255,255))
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/gravity_warden.png",format="PNG",optimize=False)
+    item = Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=(25,60,110,255),outline=(120,225,255,255))
+    d.ellipse((9,9,22,22),fill=(80,170,230,255),outline=(200,245,255,255),width=2)
+    d.ellipse((13,13,18,18),fill=(225,255,255,255))
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/gravity_core.png",format="PNG",optimize=False)
+    block = Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+    d.rectangle((3,3,28,28),fill=(20,35,60,255),outline=(100,190,245,255),width=2)
+    d.rectangle((7,7,24,24),fill=(42,83,130,255),outline=(150,225,255,255),width=2)
+    d.ellipse((11,11,20,20),fill=(120,230,255,255),outline=(220,250,255,255),width=2)
+    (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/gravity_anchor.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -270,7 +297,8 @@ def main() -> None:
 
     draw_clockwork_assets()
     draw_mirror_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan and Mirror Self assets.")
+    draw_gravity_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self and Gravity Warden assets.")
 
 
 if __name__ == "__main__":

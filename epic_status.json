@@ -10,5 +10,11 @@
     "geo": "geo/entity/mirror_self.geo.json",
     "animation": "animations/entity/mirror_self.animation.json",
     "texture": "textures/entity/mirror_self.png"
+  },
+  "gravity_wells": {
+    "reward": "gravity_core",
+    "geo": "geo/entity/gravity_warden.geo.json",
+    "animation": "animations/entity/gravity_warden.animation.json",
+    "texture": "textures/entity/gravity_warden.png"
   }
 }
