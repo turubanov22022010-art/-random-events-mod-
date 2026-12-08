@@ -4,6 +4,7 @@ import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +17,7 @@ public final class ItemDevourerEvent extends EpicEvent {
     private static final int REQUIRED_MEALS = 6;
 
     public ItemDevourerEvent() {
-        super("item_devourer", 9000, new ItemStack(Items.DIAMOND, 12));
+        super("item_devourer", 9000, () -> new ItemStack(ModItems.MIMIC_FANG.get(), 12));
     }
 
     @Override
