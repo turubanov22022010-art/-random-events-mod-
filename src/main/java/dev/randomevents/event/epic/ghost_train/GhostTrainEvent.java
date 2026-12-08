@@ -1,0 +1,9 @@
+package dev.randomevents.event.epic.ghost_train;
+import dev.randomevents.core.EventState;import dev.randomevents.event.epic.EpicEvent;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.effect.MobEffectInstance;import net.minecraft.world.effect.MobEffects;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.Items;
+public final class GhostTrainEvent extends EpicEvent{
+ public GhostTrainEvent(){super("ghost_train",7200,new ItemStack(Items.POWERED_RAIL,32));}
+ @Override protected void onEpicStart(ServerPlayer p,EventState s){s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());s.data().putInt("distance",0);}
+ @Override protected void onEpicTick(ServerPlayer p,EventState s){double dx=p.getX()-s.data().getDouble("x"),dz=p.getZ()-s.data().getDouble("z");int d=(int)Math.sqrt(dx*dx+dz*dz);if(d>0)s.data().putInt("distance",s.data().getInt("distance")+d);s.data().putDouble("x",p.getX());s.data().putDouble("z",p.getZ());if(s.elapsedTicks()%120==0){p.addEffect(new MobEffectInstance(MobEffects.SPEED,100,1));p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME,p.getX(),p.getY()+0.5,p.getZ(),40,1,0.3,1,0.02);p.playNotifySound(net.minecraft.sounds.SoundEvents.MINECART_RIDING,net.minecraft.sounds.SoundSource.PLAYERS,0.8F,0.6F);}if(s.elapsedTicks()%20==0)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("event.random_events.ghost_train.progress",s.data().getInt("distance"),1200),true);}
+ @Override protected boolean objectiveCompleted(ServerPlayer p,EventState s){return s.data().getInt("distance")>=1200;}
+ @Override protected void onEpicCleanup(ServerPlayer p,EventState s){p.removeEffect(MobEffects.SPEED);}
+}
