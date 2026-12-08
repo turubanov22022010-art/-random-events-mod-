@@ -3,7 +3,6 @@ package dev.randomevents.event.epic.world_eater;
 import dev.randomevents.core.EventState;
 import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.registry.ModItems;
-import dev.randomevents.registry.ModEntities;
 import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
