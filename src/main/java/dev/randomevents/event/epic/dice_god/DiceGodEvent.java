@@ -20,7 +20,7 @@ public final class DiceGodEvent extends EpicEvent {
     private static final int TRIAL_TIMEOUT = 500;
 
     public DiceGodEvent() {
-        super("dice_god", 7200, new ItemStack(ModItems.DICE_GOD_TOKEN.get(), 1));
+        super("dice_god", 7200, () -> new ItemStack(ModItems.DICE_GOD_TOKEN.get(), 1));
     }
 
     @Override

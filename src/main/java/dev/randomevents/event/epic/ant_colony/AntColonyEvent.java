@@ -20,7 +20,7 @@ import net.minecraft.world.item.Items;
 
 public final class AntColonyEvent extends EpicEvent {
     public AntColonyEvent() {
-        super("ant_colony", 9000, new ItemStack(ModItems.ANT_QUEEN_CROWN.get(), 1));
+        super("ant_colony", 9000, () -> new ItemStack(ModItems.ANT_QUEEN_CROWN.get(), 1));
     }
 
     @Override

@@ -18,7 +18,7 @@ import net.minecraft.world.item.Items;
 
 public final class LastLighthouseEvent extends EpicEvent {
     public LastLighthouseEvent() {
-        super("last_lighthouse", 7200, new ItemStack(ModItems.LIGHTHOUSE_LENS.get(), 1));
+        super("last_lighthouse", 7200, () -> new ItemStack(ModItems.LIGHTHOUSE_LENS.get(), 1));
     }
 
     @Override

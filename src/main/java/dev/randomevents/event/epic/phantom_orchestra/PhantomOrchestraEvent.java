@@ -18,7 +18,7 @@ public final class PhantomOrchestraEvent extends EpicEvent {
     private static final int ACT_TICKS = 400;
 
     public PhantomOrchestraEvent() {
-        super("phantom_orchestra", 7200, new ItemStack(ModItems.ORCHESTRA_BATON.get(), 1));
+        super("phantom_orchestra", 7200, () -> new ItemStack(ModItems.ORCHESTRA_BATON.get(), 1));
     }
 
     @Override

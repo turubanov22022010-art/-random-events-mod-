@@ -18,7 +18,7 @@ import net.minecraft.core.Holder;
 
 public final class MadAlchemistEvent extends EpicEvent {
     public MadAlchemistEvent() {
-        super("mad_alchemist", 7200, new ItemStack(ModItems.ALCHEMIST_VIAL.get(), 1));
+        super("mad_alchemist", 7200, () -> new ItemStack(ModItems.ALCHEMIST_VIAL.get(), 1));
     }
 
     @Override
