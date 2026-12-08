@@ -3,6 +3,7 @@ package dev.randomevents.core;
 import dev.randomevents.events.BuiltinEvents;
 import dev.randomevents.events.BatchOneEvents;
 import dev.randomevents.events.BatchTwoEvents;
+import dev.randomevents.events.BatchThreeEvents;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -30,6 +31,7 @@ public final class EventRegistry {
         BuiltinEvents.registerAll();
         BatchOneEvents.registerAll();
         BatchTwoEvents.registerAll();
+        BatchThreeEvents.registerAll();
         frozen = true;
     }
 
