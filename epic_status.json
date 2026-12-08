@@ -22,5 +22,11 @@
     "geo": "geo/entity/dungeon_sentinel.geo.json",
     "animation": "animations/entity/dungeon_sentinel.animation.json",
     "texture": "textures/entity/dungeon_sentinel.png"
+  },
+  "time_loop": {
+    "reward": "chrono_shard",
+    "geo": "geo/entity/chronophage.geo.json",
+    "animation": "animations/entity/chronophage.animation.json",
+    "texture": "textures/entity/chronophage.png"
   }
 }

@@ -315,6 +315,33 @@ def draw_dungeon_assets() -> None:
     (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/dungeon_seal.png",format="PNG",optimize=False)
 
 
+def draw_chrono_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    mob = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(mob)
+    d.rectangle((15,5,48,20), fill=(66,45,91,255), outline=(18,12,29,255), width=2)
+    d.rectangle((19,9,44,17), fill=(116,80,156,255))
+    d.rectangle((22,11,27,15), fill=(245,190,255,255)); d.rectangle((37,11,42,15), fill=(245,190,255,255))
+    d.rectangle((12,21,51,46), fill=(47,34,72,255), outline=(18,12,29,255), width=2)
+    d.rectangle((18,26,45,41), fill=(91,63,130,255), outline=(190,130,235,255), width=2)
+    d.rectangle((24,30,39,37), fill=(225,170,255,255))
+    d.rectangle((5,23,13,43), fill=(61,43,91,255), outline=(18,12,29,255))
+    d.rectangle((50,23,58,43), fill=(61,43,91,255), outline=(18,12,29,255))
+    d.rectangle((17,46,29,60), fill=(38,28,58,255), outline=(18,12,29,255))
+    d.rectangle((35,46,47,60), fill=(38,28,58,255), outline=(18,12,29,255))
+    for x,y in ((15,22),(46,22),(19,44),(44,44),(12,8),(49,8)): d.rectangle((x,y,x+2,y+2), fill=(245,190,255,255))
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/chronophage.png",format="PNG",optimize=False)
+    item = Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.polygon([(16,2),(27,9),(25,23),(16,30),(7,23),(5,9)],fill=(90,55,125,255),outline=(225,175,255,255))
+    d.ellipse((9,9,22,22),fill=(170,110,220,255),outline=(245,205,255,255),width=2)
+    d.ellipse((13,13,18,18),fill=(255,240,255,255))
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/chrono_shard.png",format="PNG",optimize=False)
+    block = Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+    d.rectangle((3,3,28,28),fill=(36,25,56,255),outline=(175,115,220,255),width=2)
+    d.rectangle((7,7,24,24),fill=(85,54,120,255),outline=(225,175,255,255),width=2)
+    d.ellipse((11,11,20,20),fill=(210,150,255,255),outline=(255,230,255,255),width=2)
+    (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/time_anchor.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -327,7 +354,8 @@ def main() -> None:
     draw_mirror_assets()
     draw_gravity_assets()
     draw_dungeon_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden and Dungeon Sentinel assets.")
+    draw_chrono_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel and Chronophage assets.")
 
 
 if __name__ == "__main__":

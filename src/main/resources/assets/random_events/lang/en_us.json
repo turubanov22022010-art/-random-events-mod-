@@ -580,7 +580,7 @@
   "event.random_events.living_dungeon.guardian": "Dungeon Sentinel · wave %s",
   "event.random_events.living_dungeon.wave": "Dungeon wave %s/%s",
   "event.random_events.time_loop": "Time Loop",
-  "event.random_events.time_loop.progress": "Loops: %s/3 · activity: %s",
+  "event.random_events.time_loop.progress": "Rewinds survived: %s/%s",
   "event.random_events.sky_whale": "Sky Whale",
   "event.random_events.sky_whale.progress": "Time in the upper currents: %s/30 sec.",
   "event.random_events.shadow_market": "Shadow Market",
@@ -695,5 +695,12 @@
   "event.random_events.living_dungeon.seals": "Dungeon seals broken: %s/%s",
   "event.random_events.living_dungeon.stage.1": "Break the three ancient dungeon seals",
   "event.random_events.living_dungeon.stage.2": "Survive the awakened sentinel's assault",
-  "event.random_events.living_dungeon.stage.3": "Final chamber — defeat the last sentinel"
+  "event.random_events.living_dungeon.stage.3": "Final chamber — defeat the last sentinel",
+  "item.random_events.chrono_shard": "Chrono Shard",
+  "block.random_events.time_anchor": "Time Anchor",
+  "event.random_events.time_loop.chronophage": "The Chronophage",
+  "event.random_events.time_loop.anchors": "Time anchors shattered: %s/%s",
+  "event.random_events.time_loop.stage.1": "Shatter the three time anchors",
+  "event.random_events.time_loop.stage.2": "Survive the repeating temporal rewinds",
+  "event.random_events.time_loop.stage.3": "Break the loop — destroy the Chronophage"
 }

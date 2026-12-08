@@ -580,7 +580,7 @@
   "event.random_events.living_dungeon.guardian": "Страж подземелья · волна %s",
   "event.random_events.living_dungeon.wave": "Волна подземелья %s/%s",
   "event.random_events.time_loop": "Временная петля",
-  "event.random_events.time_loop.progress": "Циклы: %s/3 · активность: %s",
+  "event.random_events.time_loop.progress": "Пережито перемоток: %s/%s",
   "event.random_events.sky_whale": "Небесный кит",
   "event.random_events.sky_whale.progress": "Время в верхних потоках: %s/30 сек.",
   "event.random_events.shadow_market": "Теневой рынок",
@@ -695,5 +695,12 @@
   "event.random_events.living_dungeon.seals": "Разрушено печатей подземелья: %s/%s",
   "event.random_events.living_dungeon.stage.1": "Разрушьте три древние печати подземелья",
   "event.random_events.living_dungeon.stage.2": "Переживите натиск пробудившегося стража",
-  "event.random_events.living_dungeon.stage.3": "Последний зал — победите финального стража"
+  "event.random_events.living_dungeon.stage.3": "Последний зал — победите финального стража",
+  "item.random_events.chrono_shard": "Осколок времени",
+  "block.random_events.time_anchor": "Якорь времени",
+  "event.random_events.time_loop.chronophage": "Пожиратель времени",
+  "event.random_events.time_loop.anchors": "Разрушено якорей времени: %s/%s",
+  "event.random_events.time_loop.stage.1": "Разрушьте три якоря времени",
+  "event.random_events.time_loop.stage.2": "Переживите повторяющиеся временные перемотки",
+  "event.random_events.time_loop.stage.3": "Разорвите петлю — уничтожьте Пожирателя времени"
 }
