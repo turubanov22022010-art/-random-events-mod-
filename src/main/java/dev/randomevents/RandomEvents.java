@@ -7,6 +7,7 @@ import dev.randomevents.event.epic.gravity_wells.GravityWellsEvent;
 import dev.randomevents.event.epic.living_dungeon.LivingDungeonEvent;
 import dev.randomevents.event.epic.time_loop.TimeLoopEvent;
 import dev.randomevents.event.epic.sky_whale.SkyWhaleEvent;
+import dev.randomevents.event.epic.shadow_market.ShadowMarketEvent;
 import dev.randomevents.network.NetworkHandler;
 import dev.randomevents.registry.*;
 import net.neoforged.bus.api.IEventBus;
@@ -18,5 +19,5 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 @Mod(RandomEvents.MOD_ID) public final class RandomEvents{
  public static final String MOD_ID="random_events";public static final Logger LOGGER=LoggerFactory.getLogger(MOD_ID);
- public RandomEvents(IEventBus b){ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON,EventConfig.SPEC);b.addListener(NetworkHandler::register);ModEntities.register(b);ModBlocks.register(b);ModItems.register(b);ModSounds.register(b);EventRegistry.registerAll();NeoForge.EVENT_BUS.register(EventManager.class);NeoForge.EVENT_BUS.addListener(EventCommands::register);NeoForge.EVENT_BUS.addListener(ClockworkTitanEvent::onSpringHeartBroken);NeoForge.EVENT_BUS.addListener(GravityWellsEvent::onAnchorBroken);NeoForge.EVENT_BUS.addListener(LivingDungeonEvent::onSealBroken);NeoForge.EVENT_BUS.addListener(TimeLoopEvent::onAnchorBroken);NeoForge.EVENT_BUS.addListener(SkyWhaleEvent::onPylonBroken);LOGGER.info("Random Events initialized");}
+ public RandomEvents(IEventBus b){ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON,EventConfig.SPEC);b.addListener(NetworkHandler::register);ModEntities.register(b);ModBlocks.register(b);ModItems.register(b);ModSounds.register(b);EventRegistry.registerAll();NeoForge.EVENT_BUS.register(EventManager.class);NeoForge.EVENT_BUS.addListener(EventCommands::register);NeoForge.EVENT_BUS.addListener(ClockworkTitanEvent::onSpringHeartBroken);NeoForge.EVENT_BUS.addListener(GravityWellsEvent::onAnchorBroken);NeoForge.EVENT_BUS.addListener(LivingDungeonEvent::onSealBroken);NeoForge.EVENT_BUS.addListener(TimeLoopEvent::onAnchorBroken);NeoForge.EVENT_BUS.addListener(SkyWhaleEvent::onPylonBroken);NeoForge.EVENT_BUS.addListener(ShadowMarketEvent::onSigilBroken);LOGGER.info("Random Events initialized");}
 }

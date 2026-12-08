@@ -5,6 +5,7 @@ import dev.randomevents.item.GravityCoreItem;
 import dev.randomevents.item.DungeonKeyItem;
 import dev.randomevents.item.ChronoShardItem;
 import dev.randomevents.item.WhaleSongItem;
+import dev.randomevents.item.ShadowSealItem;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.*;
@@ -16,11 +17,13 @@ public final class ModItems{
  public static final DeferredItem<Item> DUNGEON_KEY=ITEMS.register("dungeon_key",()->new DungeonKeyItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<Item> CHRONO_SHARD=ITEMS.register("chrono_shard",()->new ChronoShardItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<Item> WHALE_SONG=ITEMS.register("whale_song",()->new WhaleSongItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<Item> SHADOW_SEAL=ITEMS.register("shadow_seal",()->new ShadowSealItem(new Item.Properties().stacksTo(16)));
  public static final DeferredItem<BlockItem> SPRING_HEART=ITEMS.register("spring_heart",()->new BlockItem(ModBlocks.SPRING_HEART.get(),new Item.Properties()));
  public static final DeferredItem<BlockItem> GRAVITY_ANCHOR=ITEMS.register("gravity_anchor",()->new BlockItem(ModBlocks.GRAVITY_ANCHOR.get(),new Item.Properties()));
  public static final DeferredItem<BlockItem> DUNGEON_SEAL=ITEMS.register("dungeon_seal",()->new BlockItem(ModBlocks.DUNGEON_SEAL.get(),new Item.Properties()));
  public static final DeferredItem<BlockItem> TIME_ANCHOR=ITEMS.register("time_anchor",()->new BlockItem(ModBlocks.TIME_ANCHOR.get(),new Item.Properties()));
  public static final DeferredItem<BlockItem> WIND_PYLON=ITEMS.register("wind_pylon",()->new BlockItem(ModBlocks.WIND_PYLON.get(),new Item.Properties()));
+ public static final DeferredItem<BlockItem> MARKET_SIGIL=ITEMS.register("market_sigil",()->new BlockItem(ModBlocks.MARKET_SIGIL.get(),new Item.Properties()));
  private ModItems(){}
  public static void register(IEventBus b){ITEMS.register(b);}
 }

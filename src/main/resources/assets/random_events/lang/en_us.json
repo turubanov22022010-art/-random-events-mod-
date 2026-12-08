@@ -584,7 +584,7 @@
   "event.random_events.sky_whale": "Sky Whale",
   "event.random_events.sky_whale.progress": "Time in the upper currents: %s/30 sec.",
   "event.random_events.shadow_market": "Shadow Market",
-  "event.random_events.shadow_market.progress": "Gold paid to the trader: %s/12",
+  "event.random_events.shadow_market.progress": "The broker has received %s/%s gold ingots",
   "event.random_events.glitch_plague": "Glitch Plague",
   "event.random_events.glitch_plague.progress": "Phases survived: %s/3",
   "event.random_events.dream_realm": "Dream Realm",
@@ -710,5 +710,14 @@
   "event.random_events.sky_whale.pylons": "Wind pylons disabled: %s/%s",
   "event.random_events.sky_whale.stage.1": "Disable the three wind pylons",
   "event.random_events.sky_whale.stage.2": "The Sky Whale descends — withstand its shockwaves",
-  "event.random_events.sky_whale.stage.3": "The storm breaks — defeat the Sky Whale"
+  "event.random_events.sky_whale.stage.3": "The storm breaks — defeat the Sky Whale",
+  "item.random_events.shadow_seal": "Shadow Seal",
+  "block.random_events.market_sigil": "Market Sigil",
+  "entity.random_events.shadow_broker": "Shadow Broker",
+  "event.random_events.shadow_market.broker": "The Shadow Broker",
+  "event.random_events.shadow_market.sigils": "Market sigils broken: %s/%s",
+  "event.random_events.shadow_market.paid": "Gold paid: %s/12",
+  "event.random_events.shadow_market.stage.1": "Break the three market sigils to open the stall",
+  "event.random_events.shadow_market.stage.2": "The broker is ready — pay twelve gold ingots",
+  "event.random_events.shadow_market.stage.3": "Complete the shadow contract"
 }

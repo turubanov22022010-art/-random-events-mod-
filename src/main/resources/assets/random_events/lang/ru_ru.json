@@ -584,7 +584,7 @@
   "event.random_events.sky_whale": "Небесный кит",
   "event.random_events.sky_whale.progress": "Время в верхних потоках: %s/30 сек.",
   "event.random_events.shadow_market": "Теневой рынок",
-  "event.random_events.shadow_market.progress": "Золото отдано торговцу: %s/12",
+  "event.random_events.shadow_market.progress": "Торговец получил %s/%s золотых слитков",
   "event.random_events.glitch_plague": "Глитч-чумa",
   "event.random_events.glitch_plague.progress": "Пережито фаз: %s/3",
   "event.random_events.dream_realm": "Царство снов",
@@ -710,5 +710,14 @@
   "event.random_events.sky_whale.pylons": "Отключено ветряных пилонов: %s/%s",
   "event.random_events.sky_whale.stage.1": "Отключите три ветряных пилона",
   "event.random_events.sky_whale.stage.2": "Небесный кит спускается — выдержите его ударные волны",
-  "event.random_events.sky_whale.stage.3": "Буря утихает — победите Небесного кита"
+  "event.random_events.sky_whale.stage.3": "Буря утихает — победите Небесного кита",
+  "item.random_events.shadow_seal": "Печать тени",
+  "block.random_events.market_sigil": "Рыночная печать",
+  "entity.random_events.shadow_broker": "Теневой торговец",
+  "event.random_events.shadow_market.broker": "Теневой торговец",
+  "event.random_events.shadow_market.sigils": "Разрушено рыночных печатей: %s/%s",
+  "event.random_events.shadow_market.paid": "Золота передано: %s/12",
+  "event.random_events.shadow_market.stage.1": "Разрушьте три рыночные печати, чтобы открыть лавку",
+  "event.random_events.shadow_market.stage.2": "Торговец готов — передайте двенадцать золотых слитков",
+  "event.random_events.shadow_market.stage.3": "Завершите теневой контракт"
 }

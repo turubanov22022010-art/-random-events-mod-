@@ -34,5 +34,11 @@
     "geo": "geo/entity/sky_whale.geo.json",
     "animation": "animations/entity/sky_whale.animation.json",
     "texture": "textures/entity/sky_whale.png"
+  },
+  "shadow_market": {
+    "reward": "shadow_seal",
+    "geo": "geo/entity/shadow_broker.geo.json",
+    "animation": "animations/entity/shadow_broker.animation.json",
+    "texture": "textures/entity/shadow_broker.png"
   }
 }
