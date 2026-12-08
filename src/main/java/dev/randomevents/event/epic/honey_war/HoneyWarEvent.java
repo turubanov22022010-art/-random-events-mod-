@@ -37,7 +37,7 @@ public final class HoneyWarEvent extends EpicEvent {
             BlockRollback.snapshot(player.serverLevel(), state, nest);
             player.serverLevel().setBlock(campfire, Blocks.CAMPFIRE.defaultBlockState(), Block.UPDATE_ALL);
             player.serverLevel().setBlock(nest,
-                    Blocks.BEE_NEST.defaultBlockState().setValue(BlockStateProperties.HONEY_LEVEL, 5),
+                    Blocks.BEE_NEST.defaultBlockState().setValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL, 5),
                     Block.UPDATE_ALL);
             state.data().putInt("nest_" + i + "_x", nest.getX());
             state.data().putInt("nest_" + i + "_y", nest.getY());
