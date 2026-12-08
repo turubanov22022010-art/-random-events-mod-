@@ -17,9 +17,8 @@
 ## Installation
 
 1. Install Minecraft 1.21.1 and a compatible NeoForge 21.1.x build.
-2. Install GeckoLib for NeoForge 1.21.1.
-3. Place the Random Events JAR in your `mods` folder.
-4. Launch the NeoForge profile.
+2. Place the Random Events JAR in your `mods` folder.
+3. Launch the NeoForge profile.
 
 The mod is designed primarily for single-player. Back up important worlds before testing development builds.
 
@@ -57,6 +56,10 @@ Requirements: Java 21.
 ```
 
 The built JAR is placed in `build/libs/`.
+
+## License
+
+This project is distributed under the MIT License. See `LICENSE` for the full text.
 
 ## Quality status
 

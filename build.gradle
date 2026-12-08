@@ -16,10 +16,6 @@ java {
     withSourcesJar()
 }
 
-repositories {
-    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-}
-
 neoForge {
     version = neo_version
     runs {
@@ -34,10 +30,6 @@ neoForge {
             sourceSet sourceSets.main
         }
     }
-}
-
-dependencies {
-    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}"
 }
 
 tasks.withType(JavaCompile).configureEach {

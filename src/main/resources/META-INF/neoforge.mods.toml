@@ -24,10 +24,3 @@ type="required"
 versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
-
-[[dependencies.random_events]]
-modId="geckolib"
-type="required"
-versionRange="[4.7.0,5.0)"
-ordering="AFTER"
-side="BOTH"
