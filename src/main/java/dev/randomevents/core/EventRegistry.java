@@ -6,6 +6,7 @@ import dev.randomevents.events.BatchTwoEvents;
 import dev.randomevents.events.BatchThreeEvents;
 import dev.randomevents.events.BatchFourEvents;
 import dev.randomevents.events.BatchFiveEvents;
+import dev.randomevents.events.BatchSixEvents;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -36,6 +37,7 @@ public final class EventRegistry {
         BatchThreeEvents.registerAll();
         BatchFourEvents.registerAll();
         BatchFiveEvents.registerAll();
+        BatchSixEvents.registerAll();
         frozen = true;
     }
 
