@@ -57,7 +57,7 @@ public final class SandwormEvent extends EpicEvent {
             worm.setNoAi(false);
             worm.setInvisible(false);
             worm.setTarget(player);
-            player.serverLevel().sendParticles(ParticleTypes.BLOCK,
+            player.serverLevel().sendParticles(ParticleTypes.POOF,
                     worm.getX(), worm.getY() + .2, worm.getZ(), 45, .8, .3, .8, .12);
             if (worm.distanceToSqr(player) < 16.0D) player.hurt(player.damageSources().mobAttack(worm), 8.0F);
         }
