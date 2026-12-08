@@ -1,0 +1,130 @@
+package dev.randomevents.core;
+
+import dev.randomevents.RandomEvents;
+import dev.randomevents.config.EventConfig;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
+public final class EventManager {
+    private EventManager() {}
+
+    public static RandomEventsSavedData data(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(RandomEventsSavedData.FACTORY, "random_events");
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        MinecraftServer server = event.getServer();
+        if (server == null || !EventConfig.ENABLED.get()) return;
+        ServerPlayer player = server.getPlayerList().getPlayers().stream()
+                .filter(ServerPlayer::isAlive).findFirst().orElse(null);
+        if (player == null) return;
+        RandomEventsSavedData saved = data(server.overworld());
+        if (!saved.running() || saved.paused()) return;
+
+        if (!saved.activeId().isEmpty()) {
+            RandomEvent active = EventRegistry.get(saved.activeId());
+            if (active == null) {
+                saved.clearActive();
+                return;
+            }
+            EventState state = EventState.load(saved.activeState());
+            try {
+                active.onTick(player, state);
+                state.advance();
+                if (state.finished()) {
+                    active.onEnd(player, state);
+                    active.onCleanup(player, state);
+                    saved.clearActive();
+                    resetTimer(saved);
+                } else {
+                    saved.setActive(active.id(), state.save());
+                }
+            } catch (Throwable error) {
+                RandomEvents.LOGGER.error("Event {} failed; cleaning up", active.id(), error);
+                safeCleanup(active, player, state);
+                saved.clearActive();
+                resetTimer(saved);
+            }
+            return;
+        }
+
+        saved.tickTimer();
+        if (saved.remaining() <= 0) triggerRandom(player, saved);
+    }
+
+    public static boolean triggerRandom(ServerPlayer player, RandomEventsSavedData saved) {
+        List<RandomEvent> candidates = new ArrayList<>();
+        for (RandomEvent event : EventRegistry.all()) {
+            if (saved.history().contains(event.id())) continue;
+            try {
+                if (event.canRun(player)) candidates.add(event);
+            } catch (Throwable error) {
+                RandomEvents.LOGGER.error("canRun failed for {}", event.id(), error);
+            }
+        }
+        if (candidates.isEmpty()) {
+            saved.setRemaining(saved.interval());
+            player.displayClientMessage(Component.translatable("message.random_events.no_events"), false);
+            return false;
+        }
+        RandomEvent selected = candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
+        return trigger(player, saved, selected.id());
+    }
+
+    public static boolean trigger(ServerPlayer player, RandomEventsSavedData saved, String id) {
+        RandomEvent event = EventRegistry.get(id);
+        if (event == null || !saved.activeId().isEmpty()) return false;
+        EventState state = new EventState(id, event.durationTicks());
+        try {
+            if (!event.canRun(player)) return false;
+            event.onStart(player, state);
+            saved.setActive(id, state.save());
+            saved.addHistory(id);
+            player.displayClientMessage(Component.translatable("message.random_events.started",
+                    Component.translatable(event.translationKey())), false);
+            player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.MASTER, 0.8F, 1.0F);
+            resetTimer(saved);
+            return true;
+        } catch (Throwable error) {
+            RandomEvents.LOGGER.error("Unable to start event {}", id, error);
+            safeCleanup(event, player, state);
+            resetTimer(saved);
+            return false;
+        }
+    }
+
+    private static void safeCleanup(RandomEvent event, ServerPlayer player, EventState state) {
+        try { event.onCleanup(player, state); }
+        catch (Throwable error) { RandomEvents.LOGGER.error("Cleanup failed for {}", event.id(), error); }
+    }
+
+    public static void endActive(ServerPlayer player, RandomEventsSavedData saved) {
+        if (saved.activeId().isEmpty()) return;
+        RandomEvent event = EventRegistry.get(saved.activeId());
+        if (event != null) {
+            EventState state = EventState.load(saved.activeState());
+            try { event.onEnd(player, state); }
+            catch (Throwable error) { RandomEvents.LOGGER.error("End failed for {}", event.id(), error); }
+            finally { safeCleanup(event, player, state); }
+        }
+        saved.clearActive();
+    }
+
+    public static void resetTimer(RandomEventsSavedData saved) {
+        long ticks = saved.randomInterval()
+                ? ThreadLocalRandom.current().nextLong(saved.minTicks(), saved.maxTicks() + 1)
+                : saved.interval();
+        saved.setRemaining(ticks);
+    }
+}
