@@ -654,7 +654,7 @@
   "event.random_events.forbidden_library": "Запретная библиотека",
   "event.random_events.forbidden_library.progress": "Прочитано запретных страниц: %s/3",
   "event.random_events.mech_pilot": "Пилот меха",
-  "event.random_events.mech_pilot.progress": "Время полёта: %s/30 сек.",
+  "event.random_events.mech_pilot.progress": "Успешных посадок: %s/8",
   "event.random_events.wishing_well": "Исполняющий желания колодец",
   "event.random_events.wishing_well.progress": "Подношений сделано: %s/3",
   "event.random_events.shapeshifter_hunt": "Охота на оборотня",
