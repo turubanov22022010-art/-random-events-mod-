@@ -3,6 +3,7 @@ package dev.randomevents.core;
 import dev.randomevents.events.BuiltinEvents;
 import dev.randomevents.event.epic.EpicBatchOne;
 import dev.randomevents.event.epic.EpicBatchTwo;
+import dev.randomevents.event.epic.EpicBatchThree;
 import dev.randomevents.events.BatchOneEvents;
 import dev.randomevents.events.BatchTwoEvents;
 import dev.randomevents.events.BatchThreeEvents;
@@ -56,6 +57,7 @@ public final class EventRegistry {
         BatchThirteenEvents.registerAll();
         EpicBatchOne.registerAll();
         EpicBatchTwo.registerAll();
+        EpicBatchThree.registerAll();
         frozen = true;
     }
 
