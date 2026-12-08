@@ -620,5 +620,16 @@
   "event.random_events.ghost_train.progress": "Пройдено расстояние: %s/1200 блоков",
   "event.random_events.bone_garden": "Костяной сад",
   "event.random_events.neon_city": "Неоновый город",
-  "event.random_events.neon_city.progress": "Время под ночным небом: %s/90 сек."
+  "event.random_events.neon_city.progress": "Время под ночным небом: %s/90 сек.",
+  "event.random_events.cursed_compass": "Проклятый компас",
+  "event.random_events.cursed_compass.progress": "Пройдено ориентиров: %s/4",
+  "event.random_events.puppet_master": "Кукловод",
+  "event.random_events.puppet_master.puppet": "Марионетка",
+  "event.random_events.puppet_master.progress": "Марионеток освобождено: %s/3",
+  "event.random_events.item_devourer": "Пожиратель предметов",
+  "event.random_events.item_devourer.progress": "Время с пустыми руками: %s/45 сек.",
+  "event.random_events.elemental_shrines": "Стихийные святилища",
+  "event.random_events.elemental_shrines.progress": "Святилищ пройдено: %s/3",
+  "event.random_events.sandworm": "Песчаный червь",
+  "event.random_events.sandworm.name": "Песчаный червь"
 }
