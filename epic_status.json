@@ -1,0 +1,8 @@
+{
+  "clockwork_titan": {
+    "reward": "gear_heart",
+    "geo": "geo/entity/clockwork_titan.geo.json",
+    "animation": "animations/entity/clockwork_titan.animation.json",
+    "texture": "textures/entity/clockwork_titan.png"
+  }
+}

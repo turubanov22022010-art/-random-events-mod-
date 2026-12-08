@@ -128,8 +128,66 @@ tasks.register('verifyEventCatalog') {
     }
 }
 
+
+tasks.register('verifyEpicAssets') {
+    inputs.file('epic_status.json')
+    inputs.files(fileTree('src/main/resources/assets/random_events'))
+
+    doLast {
+        def statusFile = file('epic_status.json')
+        if (!statusFile.isFile()) {
+            throw new GradleException('Missing epic_status.json')
+        }
+
+        def status = new groovy.json.JsonSlurper().parse(statusFile)
+        if (!(status instanceof Map) || status.isEmpty()) {
+            throw new GradleException('epic_status.json must contain at least one completed epic event.')
+        }
+
+        def locales = [:]
+        ['ru_ru', 'en_us'].each { locale ->
+            def langFile = file("src/main/resources/assets/random_events/lang/${locale}.json")
+            if (!langFile.isFile()) throw new GradleException("Missing language file: ${langFile}")
+            locales[locale] = new groovy.json.JsonSlurper().parse(langFile)
+        }
+
+        def missing = []
+        status.each { eventId, metadata ->
+            if (!(metadata instanceof Map) || !metadata.reward) {
+                missing << "${eventId}: missing reward item id in epic_status.json"
+            } else {
+                def rewardId = metadata.reward.toString()
+                [
+                    "src/main/resources/assets/random_events/geo/entity/${eventId}.geo.json",
+                    "src/main/resources/assets/random_events/animations/entity/${eventId}.animation.json",
+                    "src/main/resources/assets/random_events/textures/entity/${eventId}.png",
+                    "src/main/resources/assets/random_events/models/item/${rewardId}.json",
+                    "src/main/resources/assets/random_events/textures/item/${rewardId}.png"
+                ].each { path ->
+                    if (!file(path).isFile() || file(path).length() == 0) missing << "${eventId}: ${path}"
+                }
+
+                ['ru_ru', 'en_us'].each { locale ->
+                    def translations = locales[locale]
+                    ["event.random_events.${eventId}", "item.random_events.${rewardId}"].each { key ->
+                        if (!translations.containsKey(key) || !translations[key]?.toString()?.trim()) {
+                            missing << "${eventId}: missing ${locale} translation ${key}"
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!missing.isEmpty()) {
+            throw new GradleException("Epic asset verification failed:\\n - " + missing.join("\\n - "))
+        }
+        logger.lifecycle("Verified complete custom assets for ${status.size()} epic event(s): ${status.keySet().sort().join(', ')}")
+    }
+}
+
 tasks.named('check') {
     dependsOn tasks.named('verifyEventCatalog')
+    dependsOn tasks.named('verifyEpicAssets')
 }
 
 tasks.named('jar', Jar).configure {
