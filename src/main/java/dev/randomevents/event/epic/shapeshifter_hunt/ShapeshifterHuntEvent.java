@@ -57,8 +57,7 @@ public final class ShapeshifterHuntEvent extends EpicEvent {
         if (state.elapsedTicks() % 20 == 0) {
             player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                     "event.random_events.shapeshifter_hunt.progress",
-                    forms, REQUIRED_FORMS,
-                    EventSupport.aliveTracked(player, state, "mob")), true);
+                    forms, REQUIRED_FORMS), true);
         }
     }
 
