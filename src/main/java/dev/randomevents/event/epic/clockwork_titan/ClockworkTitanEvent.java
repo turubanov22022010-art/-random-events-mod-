@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.level.BlockEvent;
 public final class ClockworkTitanEvent extends EpicEvent{
  private static final int HEARTS=4;
- public ClockworkTitanEvent(){super("clockwork_titan",7200,new ItemStack(ModItems.GEAR_HEART.get()));}
+ public ClockworkTitanEvent(){super("clockwork_titan",7200,()->new ItemStack(ModItems.GEAR_HEART.get()));}
  protected void onEpicStart(ServerPlayer p,EventState s){
   Mob m=EventSupport.spawnMob(p,s,ModEntities.CLOCKWORK_TITAN.get(),p.getX()+8,p.getZ()+8);
   if(!(m instanceof ClockworkTitan titan)){s.data().putBoolean("spawn_failed",true);return;}
