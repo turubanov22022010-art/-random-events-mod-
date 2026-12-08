@@ -640,5 +640,15 @@
   "event.random_events.dice_god": "Бог костей",
   "event.random_events.dice_god.progress": "Бросков судьбы: %s/5",
   "event.random_events.phantom_orchestra": "Призрачный оркестр",
-  "event.random_events.phantom_orchestra.progress": "Тишина сохранена: %s/60 сек."
+  "event.random_events.phantom_orchestra.progress": "Тишина сохранена: %s/60 сек.",
+  "event.random_events.ice_titan_thaw": "Оттепель ледяного титана",
+  "event.random_events.ice_titan_thaw.progress": "Накоплено тепла: %s/45 сек.",
+  "event.random_events.soul_lanterns": "Фонари душ",
+  "event.random_events.soul_lanterns.progress": "Зажжено духовных огней: %s/5",
+  "event.random_events.portal_chase": "Погоня через порталы",
+  "event.random_events.portal_chase.progress": "Пройдено расстояние: %s/1500 блоков",
+  "event.random_events.honey_war": "Медовая война",
+  "event.random_events.honey_war.progress": "Запас мёда: %s/8",
+  "event.random_events.silent_apocalypse": "Безмолвный апокалипсис",
+  "event.random_events.silent_apocalypse.progress": "Пережито: %s/90 сек."
 }
