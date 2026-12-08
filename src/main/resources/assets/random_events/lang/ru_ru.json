@@ -702,5 +702,13 @@
   "event.random_events.time_loop.anchors": "Разрушено якорей времени: %s/%s",
   "event.random_events.time_loop.stage.1": "Разрушьте три якоря времени",
   "event.random_events.time_loop.stage.2": "Переживите повторяющиеся временные перемотки",
-  "event.random_events.time_loop.stage.3": "Разорвите петлю — уничтожьте Пожирателя времени"
+  "event.random_events.time_loop.stage.3": "Разорвите петлю — уничтожьте Пожирателя времени",
+  "item.random_events.whale_song": "Песнь кита",
+  "block.random_events.wind_pylon": "Ветряной пилон",
+  "entity.random_events.sky_whale": "Небесный кит",
+  "event.random_events.sky_whale.boss": "Небесный кит",
+  "event.random_events.sky_whale.pylons": "Отключено ветряных пилонов: %s/%s",
+  "event.random_events.sky_whale.stage.1": "Отключите три ветряных пилона",
+  "event.random_events.sky_whale.stage.2": "Небесный кит спускается — выдержите его ударные волны",
+  "event.random_events.sky_whale.stage.3": "Буря утихает — победите Небесного кита"
 }

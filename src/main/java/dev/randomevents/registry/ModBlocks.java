@@ -11,6 +11,7 @@ public final class ModBlocks{
  public static final DeferredBlock<Block> GRAVITY_ANCHOR=BLOCKS.register("gravity_anchor",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F).lightLevel(state->7).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> DUNGEON_SEAL=BLOCKS.register("dungeon_seal",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(3.5F).lightLevel(state->5).noOcclusion().noCollission()));
  public static final DeferredBlock<Block> TIME_ANCHOR=BLOCKS.register("time_anchor",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(3.0F).lightLevel(state->9).noOcclusion().noCollission()));
+ public static final DeferredBlock<Block> WIND_PYLON=BLOCKS.register("wind_pylon",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(3.0F).lightLevel(state->8).noOcclusion().noCollission()));
  private ModBlocks(){}
  public static void register(IEventBus b){BLOCKS.register(b);}
 }

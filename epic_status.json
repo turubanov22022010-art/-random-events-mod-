@@ -28,5 +28,11 @@
     "geo": "geo/entity/chronophage.geo.json",
     "animation": "animations/entity/chronophage.animation.json",
     "texture": "textures/entity/chronophage.png"
+  },
+  "sky_whale": {
+    "reward": "whale_song",
+    "geo": "geo/entity/sky_whale.geo.json",
+    "animation": "animations/entity/sky_whale.animation.json",
+    "texture": "textures/entity/sky_whale.png"
   }
 }

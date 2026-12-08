@@ -342,6 +342,30 @@ def draw_chrono_assets() -> None:
     (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/time_anchor.png",format="PNG",optimize=False)
 
 
+def draw_sky_whale_assets() -> None:
+    textures = ROOT / "src/main/resources/assets/random_events/textures"
+    mob = Image.new("RGBA",(64,64),(0,0,0,0)); d=ImageDraw.Draw(mob)
+    d.ellipse((4,16,58,47),fill=(45,105,145,255),outline=(12,35,55,255),width=2)
+    d.ellipse((14,19,50,43),fill=(80,160,190,255),outline=(155,220,225,255),width=1)
+    d.polygon([(7,28),(0,18),(3,33),(0,46),(12,39)],fill=(45,105,145,255),outline=(12,35,55,255))
+    d.polygon([(24,43),(16,58),(34,48)],fill=(65,135,170,255),outline=(12,35,55,255))
+    d.polygon([(45,40),(54,53),(39,47)],fill=(65,135,170,255),outline=(12,35,55,255))
+    d.ellipse((45,22,50,27),fill=(245,235,185,255),outline=(15,35,45,255)); d.ellipse((47,23,49,26),fill=(15,25,35,255))
+    d.arc((18,20,42,44),180,340,fill=(180,230,230,255),width=2)
+    for x,y in ((20,16),(29,13),(38,15),(49,18)): d.ellipse((x,y,x+3,y+3),fill=(150,225,245,200))
+    (textures/"entity").mkdir(parents=True,exist_ok=True); mob.save(textures/"entity/sky_whale.png",format="PNG",optimize=False)
+    item=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(item)
+    d.ellipse((3,9,28,23),fill=(50,125,170,255),outline=(180,230,240,255),width=2)
+    d.polygon([(5,16),(1,9),(2,20),(7,19)],fill=(50,125,170,255)); d.ellipse((21,12,24,15),fill=(255,235,170,255))
+    d.arc((8,10,20,22),190,340,fill=(220,250,255,255),width=2)
+    (textures/"item").mkdir(parents=True,exist_ok=True); item.save(textures/"item/whale_song.png",format="PNG",optimize=False)
+    block=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(block)
+    d.rectangle((3,4,28,27),fill=(55,110,145,255),outline=(15,40,60,255),width=2)
+    d.rectangle((7,8,24,23),fill=(95,175,195,255),outline=(190,235,240,255),width=2)
+    d.polygon([(16,9),(22,15),(16,21),(10,15)],fill=(220,245,245,255))
+    (textures/"block").mkdir(parents=True,exist_ok=True); block.save(textures/"block/wind_pylon.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -355,7 +379,8 @@ def main() -> None:
     draw_gravity_assets()
     draw_dungeon_assets()
     draw_chrono_assets()
-    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel and Chronophage assets.")
+    draw_sky_whale_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures plus Clockwork Titan, Mirror Self, Gravity Warden, Dungeon Sentinel, Chronophage and Sky Whale assets.")
 
 
 if __name__ == "__main__":

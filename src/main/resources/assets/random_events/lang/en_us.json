@@ -702,5 +702,13 @@
   "event.random_events.time_loop.anchors": "Time anchors shattered: %s/%s",
   "event.random_events.time_loop.stage.1": "Shatter the three time anchors",
   "event.random_events.time_loop.stage.2": "Survive the repeating temporal rewinds",
-  "event.random_events.time_loop.stage.3": "Break the loop — destroy the Chronophage"
+  "event.random_events.time_loop.stage.3": "Break the loop — destroy the Chronophage",
+  "item.random_events.whale_song": "Whale Song",
+  "block.random_events.wind_pylon": "Wind Pylon",
+  "entity.random_events.sky_whale": "Sky Whale",
+  "event.random_events.sky_whale.boss": "The Sky Whale",
+  "event.random_events.sky_whale.pylons": "Wind pylons disabled: %s/%s",
+  "event.random_events.sky_whale.stage.1": "Disable the three wind pylons",
+  "event.random_events.sky_whale.stage.2": "The Sky Whale descends — withstand its shockwaves",
+  "event.random_events.sky_whale.stage.3": "The storm breaks — defeat the Sky Whale"
 }
