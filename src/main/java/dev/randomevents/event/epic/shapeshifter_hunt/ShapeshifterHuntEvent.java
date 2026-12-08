@@ -17,7 +17,7 @@ public final class ShapeshifterHuntEvent extends EpicEvent {
     private static final int REQUIRED_FORMS = 5;
 
     public ShapeshifterHuntEvent() {
-        super("shapeshifter_hunt", 7200, new ItemStack(ModItems.SHAPESHIFTER_ESSENCE.get(), 1));
+        super("shapeshifter_hunt", 7200, () -> new ItemStack(ModItems.SHAPESHIFTER_ESSENCE.get(), 1));
     }
 
     @Override

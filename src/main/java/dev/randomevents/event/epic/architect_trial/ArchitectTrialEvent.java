@@ -20,7 +20,7 @@ public final class ArchitectTrialEvent extends EpicEvent {
     private static final double BUILD_RADIUS_SQUARED = 400.0D;
 
     public ArchitectTrialEvent() {
-        super("architect_trial", 9000, new ItemStack(ModItems.ARCHITECT_SEAL.get(), 1));
+        super("architect_trial", 9000, () -> new ItemStack(ModItems.ARCHITECT_SEAL.get(), 1));
     }
 
     @Override

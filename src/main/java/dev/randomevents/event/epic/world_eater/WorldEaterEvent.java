@@ -22,7 +22,7 @@ public final class WorldEaterEvent extends EpicEvent {
     private static final int FRAGMENTS = 3;
 
     public WorldEaterEvent() {
-        super("world_eater", 9000, new ItemStack(ModItems.WORLD_EATER_CORE.get(), 1));
+        super("world_eater", 9000, () -> new ItemStack(ModItems.WORLD_EATER_CORE.get(), 1));
     }
 
     @Override

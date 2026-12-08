@@ -21,7 +21,7 @@ public final class NightmareRealmEvent extends EpicEvent {
     private static final int WAVES = 3;
 
     public NightmareRealmEvent() {
-        super("nightmare_realm", 9000, new ItemStack(ModItems.NIGHTMARE_ESSENCE.get(), 1));
+        super("nightmare_realm", 9000, () -> new ItemStack(ModItems.NIGHTMARE_ESSENCE.get(), 1));
     }
 
     @Override

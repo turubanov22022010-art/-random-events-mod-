@@ -17,7 +17,7 @@ public final class MechPilotEvent extends EpicEvent {
     private static final double REQUIRED_HEIGHT = 3.0D;
 
     public MechPilotEvent() {
-        super("mech_pilot", 7200, new ItemStack(ModItems.MECH_CORE.get(), 1));
+        super("mech_pilot", 7200, () -> new ItemStack(ModItems.MECH_CORE.get(), 1));
     }
 
     @Override

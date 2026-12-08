@@ -20,7 +20,7 @@ public final class EntMarchEvent extends EpicEvent {
     private static final int GROVES = 3;
 
     public EntMarchEvent() {
-        super("ent_march", 9000, new ItemStack(ModItems.ENT_SEED.get(), 1));
+        super("ent_march", 9000, () -> new ItemStack(ModItems.ENT_SEED.get(), 1));
     }
 
     @Override

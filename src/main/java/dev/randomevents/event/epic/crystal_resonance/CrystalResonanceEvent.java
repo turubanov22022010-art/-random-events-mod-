@@ -19,7 +19,7 @@ public final class CrystalResonanceEvent extends EpicEvent {
     private static final int REQUIRED_SHARDS = 3;
 
     public CrystalResonanceEvent() {
-        super("crystal_resonance", 7200, new ItemStack(ModItems.CRYSTAL_HEART.get(), 1));
+        super("crystal_resonance", 7200, () -> new ItemStack(ModItems.CRYSTAL_HEART.get(), 1));
     }
 
     @Override

@@ -17,7 +17,7 @@ public final class WishingWellEvent extends EpicEvent {
     private static final int GOLD_PER_OFFERING = 4;
 
     public WishingWellEvent() {
-        super("wishing_well", 7200, new ItemStack(ModItems.WISH_COIN.get(), 1));
+        super("wishing_well", 7200, () -> new ItemStack(ModItems.WISH_COIN.get(), 1));
     }
 
     @Override

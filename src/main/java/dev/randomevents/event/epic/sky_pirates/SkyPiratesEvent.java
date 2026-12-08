@@ -17,7 +17,7 @@ public final class SkyPiratesEvent extends EpicEvent {
     private static final int REQUIRED_AIR_TICKS = 900;
 
     public SkyPiratesEvent() {
-        super("sky_pirates", 7200, new ItemStack(ModItems.SKY_PIRATE_COMPASS.get(), 1));
+        super("sky_pirates", 7200, () -> new ItemStack(ModItems.SKY_PIRATE_COMPASS.get(), 1));
     }
 
     @Override
