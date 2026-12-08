@@ -652,7 +652,7 @@
   "event.random_events.silent_apocalypse": "Безмолвный апокалипсис",
   "event.random_events.silent_apocalypse.progress": "Умиротворено святилищ: %s/3 — неподвижность: %s/5 сек. — осталось врагов: %s",
   "event.random_events.forbidden_library": "Запретная библиотека",
-  "event.random_events.forbidden_library.progress": "Прочитано запретных страниц: %s/3",
+  "event.random_events.forbidden_library.progress": "Книг собрано: %s/3",
   "event.random_events.mech_pilot": "Пилот меха",
   "event.random_events.mech_pilot.progress": "Успешных посадок: %s/8",
   "event.random_events.wishing_well": "Исполняющий желания колодец",
@@ -916,5 +916,8 @@
   "event.random_events.silent_apocalypse.boss": "Наблюдатель",
   "event.random_events.silent_apocalypse.stage.1": "Первая тишина",
   "event.random_events.silent_apocalypse.stage.2": "Тихий крах",
-  "event.random_events.silent_apocalypse.stage.3": "Последний дозор"
+  "event.random_events.silent_apocalypse.stage.3": "Последний дозор",
+  "event.random_events.forbidden_library.instruction": "Найдите и соберите три разбросанные книги.",
+  "event.random_events.wishing_well.instruction": "Трижды пожертвуйте колодцу по четыре золотых слитка.",
+  "event.random_events.shapeshifter_hunt.form": "Форма самозванца №%s"
 }
