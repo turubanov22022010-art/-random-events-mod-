@@ -102,7 +102,7 @@ public final class EventCommands {
                         String id=StringArgumentType.getString(c,"id");
                         if(EventRegistry.get(id)==null){c.getSource().sendFailure(Component.translatable("command.random_events.unknown_event"));return 0;}
                         var player=c.getSource().getPlayerOrException();var data=EventManager.data(player.serverLevel());
-                        if(id.equals(data.activeId()))EventManager.endActive(player,data);
+                        if(id.equals(data.activeId()))EventManager.cancelActive(player,data);
                         data.setEventEnabled(id,false);
                         c.getSource().sendSuccess(() -> Component.translatable("command.random_events.disabled",id),false);return 1;
                     })))
