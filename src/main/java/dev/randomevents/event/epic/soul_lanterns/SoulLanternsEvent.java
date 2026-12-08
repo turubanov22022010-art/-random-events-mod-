@@ -75,7 +75,7 @@ public final class SoulLanternsEvent extends EpicEvent {
         player.serverLevel().sendParticles(ParticleTypes.SOUL,
                 lantern.getX() + 0.5D, lantern.getY() + 1.0D, lantern.getZ() + 0.5D,
                 35 + index * 8, 1.0D, 1.0D, 1.0D, 0.045D);
-        player.playNotifySound(SoundEvents.SOUL_ESCAPE, net.minecraft.sounds.SoundSource.AMBIENT,
+        player.playNotifySound(SoundEvents.SOUL_ESCAPE.value(),  net.minecraft.sounds.SoundSource.AMBIENT,
                 0.9F, 0.65F + index * 0.12F);
         player.displayClientMessage(Component.translatable(
                 "event.random_events.soul_lanterns.wave", index + 1, LANTERNS), false);
