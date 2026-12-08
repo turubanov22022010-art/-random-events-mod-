@@ -652,7 +652,7 @@
   "event.random_events.silent_apocalypse": "Silent Apocalypse",
   "event.random_events.silent_apocalypse.progress": "Shrines silenced: %s/3 — stillness: %s/5 sec — enemies remaining: %s",
   "event.random_events.forbidden_library": "Forbidden Library",
-  "event.random_events.forbidden_library.progress": "Forbidden pages read: %s/3",
+  "event.random_events.forbidden_library.progress": "Pages recovered: %s/3",
   "event.random_events.mech_pilot": "Mech Pilot",
   "event.random_events.mech_pilot.progress": "Successful landings: %s/8",
   "event.random_events.wishing_well": "Wishing Well",
@@ -916,5 +916,8 @@
   "event.random_events.silent_apocalypse.boss": "The Watcher",
   "event.random_events.silent_apocalypse.stage.1": "The First Silence",
   "event.random_events.silent_apocalypse.stage.2": "The Quiet Collapse",
-  "event.random_events.silent_apocalypse.stage.3": "The Last Watch"
+  "event.random_events.silent_apocalypse.stage.3": "The Last Watch",
+  "event.random_events.forbidden_library.instruction": "Recover the three scattered written books.",
+  "event.random_events.wishing_well.instruction": "Offer the well four gold ingots, three times.",
+  "event.random_events.shapeshifter_hunt.form": "Impostor Form %s"
 }
