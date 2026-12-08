@@ -44,6 +44,10 @@ All commands use the `/rev` root.
 
 Intervals accept seconds (`s`), minutes (`m`) and hours (`h`). The allowed range is 1 second to 10 hours. Settings-management commands require permission level 2.
 
+## Configuration
+
+NeoForge common config: `config/random_events-common.toml`. Options: `enabled` (scheduler toggle), `hudEnabled` (FPS/coordinates HUD) and `intervalTicks` (default interval in ticks).
+
 ## Building from source
 
 Requirements: Java 21.
@@ -57,7 +61,3 @@ The built JAR is placed in `build/libs/`.
 ## Quality status
 
 CI verifies compilation and JAR packaging. This does not replace in-game testing. Before a public release, test all event mechanics, world save/load, dimension changes and event behavior during real survival gameplay.
-
-## License
-
-See LICENSE.
