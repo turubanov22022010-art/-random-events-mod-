@@ -1,38 +1,35 @@
 # Random Events
 
-Minecraft 1.21.1 · NeoForge · Java 21 · GeckoLib
+**Random Events** — крупный мод случайных событий для Minecraft 1.21.1 на NeoForge. Он рассчитан прежде всего на одиночное выживание и добавляет 150 событий, которые меняют условия игры: от коротких эффектов и изменений мира до боевых испытаний, исследовательских задач и необычных ситуаций.
 
-Single-player random-event mod. The integrated server is authoritative; client HUD and visual effects receive synchronized state.
+## Особенности
+- 150 запланированных игровых событий, разделённых на базовый набор и тематические серии.
+- Случайный запуск событий с настраиваемым интервалом.
+- Возможность вручную запускать события и управлять планировщиком командами.
+- Поддержка русского и английского языков.
+- Временные сущности и эффекты должны очищаться после завершения события.
+- Сборка через Gradle и GitHub Actions.
 
-## Requirements
+## Требования
 - Minecraft 1.21.1
 - NeoForge 21.1.x
 - Java 21
 - GeckoLib for NeoForge 1.21.1
 
-## Build
-Run: gradle wrapper --gradle-version 8.10.2
-Then: ./gradlew build
-The distributable JAR is created in build/libs/.
+## Сборка
+Запусти `./gradlew build`. Готовый JAR появится в `build/libs/`.
 
-## Commands
-- /rev start — start the scheduler
-- /rev stop — stop the scheduler and clean up the active event
-- /rev pause — pause or resume the scheduler
-- /rev skip — end the current event and trigger another
-- /rev interval 30s|5m|1h — set a fixed interval
-- /rev interval random <min> <max> — choose a random interval
-- /rev trigger <id> — trigger an event
-- /rev list — list registered events
-- /rev enable <id> / /rev disable <id> — toggle an event
-- /rev weight <id> <number> — change selection weight
-- /rev status — show scheduler status
+## Команды
+- `/rev start` — запустить планировщик.
+- `/rev stop` — остановить планировщик и завершить активное событие.
+- `/rev pause` — переключить паузу.
+- `/rev skip` — завершить активное событие и попытаться запустить следующее.
+- `/rev trigger <id>` — вручную запустить событие по ID.
+- `/rev list` — вывести зарегистрированные ID.
+- `/rev status` — показать состояние планировщика.
 
-## Event verification checklist
-For every event: manual trigger; natural selection; start/tick/end; cleanup on death and dimension change; save/reload; disabled state; zero weight; inspect server log.
+## Статус проекта
+Количество событий и их регистрация проверяются отдельно от успешности компиляции. Успешная CI-сборка подтверждает компиляцию и упаковку JAR, но не заменяет тестирование в запущенном Minecraft. Некоторые расширенные функции управления событиями и HUD могут находиться в разработке.
 
-## Known limitations
-- Event content is implemented in numbered batches; completeness requires all 100 IDs to be registered.
-- Single-player is the target mode; one active player is scheduled.
-- Some world-altering events can have irreversible consequences by design.
-- GeckoLib is a required runtime dependency for animated custom content.
+## Лицензия
+См. файл LICENSE.

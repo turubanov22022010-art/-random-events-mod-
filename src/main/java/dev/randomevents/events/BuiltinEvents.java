@@ -5,6 +5,11 @@ import dev.randomevents.core.EventState;
 import dev.randomevents.core.RandomEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -91,11 +96,14 @@ public final class BuiltinEvents {
                     }
                 }
                 case MOON_GRAVITY -> {
+                    captureEffect(player, state, MobEffects.SLOW_FALLING, "slow_falling");
+                    captureEffect(player, state, MobEffects.JUMP, "jump");
                     apply(player, MobEffects.SLOW_FALLING, durationTicks() + 40, 0);
                     apply(player, MobEffects.JUMP, durationTicks() + 40, 2);
                 }
                 default -> {
                     if (definition.effect() != null) {
+                        captureEffect(player, state, definition.effect().get(), "primary");
                         apply(player, definition.effect().get(), durationTicks() + 40, definition.amplifier());
                     }
                 }
@@ -105,17 +113,28 @@ public final class BuiltinEvents {
 
         @Override
         public void onEnd(ServerPlayer player, EventState state) {
-            restoreWorld(player.serverLevel(), state);
+            // Restoration is centralized in onCleanup to avoid applying it twice.
         }
 
         @Override
         public void onCleanup(ServerPlayer player, EventState state) {
-            if (definition.effect() != null) player.removeEffect(definition.effect().get());
             if (definition.mechanic() == Mechanic.MOON_GRAVITY) {
-                player.removeEffect(MobEffects.JUMP);
-                player.removeEffect(MobEffects.SLOW_FALLING);
+                restoreEffect(player, state, MobEffects.JUMP, "jump");
+                restoreEffect(player, state, MobEffects.SLOW_FALLING, "slow_falling");
+            } else if (definition.effect() != null) {
+                restoreEffect(player, state, definition.effect().get(), "primary");
             }
-            restoreWorld(player.serverLevel(), state);
+            restoreWorld(originalLevel(player, state), state);
+        }
+
+        private ServerLevel originalLevel(ServerPlayer player, EventState state) {
+            String dimension = state.data().getString("originalDimension");
+            ResourceLocation location = ResourceLocation.tryParse(dimension);
+            if (location != null) {
+                ServerLevel original = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, location));
+                if (original != null) return original;
+            }
+            return player.serverLevel();
         }
 
         private void restoreWorld(ServerLevel level, EventState state) {
@@ -136,8 +155,33 @@ public final class BuiltinEvents {
             }
         }
 
+        private static void captureEffect(ServerPlayer player, EventState state,
+                                           Holder<MobEffect> effect, String key) {
+            MobEffectInstance current = player.getEffect(effect);
+            state.data().putBoolean(key + "Present", current != null);
+            if (current == null) return;
+            state.data().putInt(key + "Duration", current.getDuration());
+            state.data().putInt(key + "Amplifier", current.getAmplifier());
+            state.data().putBoolean(key + "Ambient", current.isAmbient());
+            state.data().putBoolean(key + "Visible", current.isVisible());
+            state.data().putBoolean(key + "ShowIcon", current.showIcon());
+        }
+
+        private static void restoreEffect(ServerPlayer player, EventState state,
+                                          Holder<MobEffect> effect, String key) {
+            player.removeEffect(effect);
+            if (!state.data().getBoolean(key + "Present")) return;
+            int remaining = state.data().getInt(key + "Duration") - state.elapsedTicks();
+            if (remaining <= 0) return;
+            player.addEffect(new MobEffectInstance(effect, remaining,
+                    state.data().getInt(key + "Amplifier"),
+                    state.data().getBoolean(key + "Ambient"),
+                    state.data().getBoolean(key + "Visible"),
+                    state.data().getBoolean(key + "ShowIcon")));
+        }
+
         private static void apply(ServerPlayer player,
-                                  net.minecraft.core.Holder<MobEffect> effect,
+                                  Holder<MobEffect> effect,
                                   int duration, int amplifier) {
             player.addEffect(new MobEffectInstance(effect, duration, amplifier,
                     false, true, true));

@@ -7,8 +7,9 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 description='''
-A single-player Minecraft mod featuring unpredictable random events.
+Random Events adds 150 unpredictable events to single-player Minecraft: survival challenges, world changes, combat encounters, exploration tasks and unusual effects. Configure the event pace, manage the scheduler and experience a world that never stays the same.
 '''
+logoFile="assets/random_events/icon.png"
 
 [[dependencies.random_events]]
 modId="neoforge"

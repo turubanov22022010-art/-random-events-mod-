@@ -113,6 +113,7 @@ public final class EventManager {
         RandomEvent event = EventRegistry.get(id);
         if (event == null || !saved.activeId().isEmpty()) return false;
         EventState state = new EventState(id, event.durationTicks());
+        state.data().putString("originalDimension", player.serverLevel().dimension().location().toString());
         try {
             if (!event.canRun(player)) return false;
             event.onStart(player, state);
