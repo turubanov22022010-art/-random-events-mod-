@@ -7,7 +7,8 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 description='''
-A single-player Minecraft 1.21.1 mod featuring 150 unpredictable events, survival and exploration challenges, a lightweight FPS/coordinates HUD, event scheduling controls and per-event selection weights.
+A single-player Minecraft 1.21.1 mod featuring 200 random events,
+survival challenges, exploration mechanics and configurable event systems.
 '''
 logoFile="assets/random_events/icon.png"
 
@@ -29,5 +30,5 @@ side="BOTH"
 modId="geckolib"
 type="required"
 versionRange="[4.7.6,)"
-ordering="NONE"
+ordering="AFTER"
 side="BOTH"
