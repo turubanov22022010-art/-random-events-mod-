@@ -45,8 +45,8 @@ jobs:
           setsid ./gradlew --no-daemon runServer > server-smoke.log 2>&1 &
           server_pid=$!
           for attempt in $(seq 1 120); do
-            if grep -q 'Done (' server-smoke.log; then
-              echo "NeoForge server loaded Random Events and reached the ready state."
+            if grep -q 'Done (' server-smoke.log && grep -q 'Random Events initialized' server-smoke.log; then
+              echo "Random Events initialized and NeoForge server reached the ready state."
               kill -- "-$server_pid" 2>/dev/null || true
               wait "$server_pid" 2>/dev/null || true
               exit 0
