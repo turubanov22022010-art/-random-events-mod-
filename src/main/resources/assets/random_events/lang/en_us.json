@@ -531,9 +531,6 @@
   "event.random_events.drowned_attack": "Drowned Attack",
   "event.random_events.drowned_attack.success": "The drowned have been defeated.",
   "event.random_events.drowned_attack.failed": "The drowned remain.",
-  "event.random_events.creeper_panic": "Creeper Panic",
-  "event.random_events.creeper_panic.success": "The creepers were stopped.",
-  "event.random_events.creeper_panic.failed": "The creepers survived.",
   "event.random_events.skeleton_volley": "Skeleton Volley",
   "event.random_events.skeleton_volley.success": "The skeletons have been defeated.",
   "event.random_events.skeleton_volley.failed": "The skeletons remain.",
@@ -562,5 +559,8 @@
   "event.random_events.night_watcher": "Night Watcher",
   "event.random_events.night_watcher.progress": "Time during night: %s/%s seconds",
   "event.random_events.night_watcher.success": "You endured the night.",
-  "event.random_events.night_watcher.failed": "The night challenge ended."
+  "event.random_events.night_watcher.failed": "The night challenge ended.",
+  "event.random_events.vindicator_surge": "Vindicator Surge",
+  "event.random_events.vindicator_surge.success": "The vindicators have been defeated.",
+  "event.random_events.vindicator_surge.failed": "The vindicators remain."
 }

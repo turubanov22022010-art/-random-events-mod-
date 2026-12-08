@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 description='''
-A single-player Minecraft mod built around unpredictable events, survival challenges, combat encounters, exploration tasks and temporary world changes. The event scheduler can be managed with in-game commands.
+A single-player Minecraft 1.21.1 mod featuring 150 unpredictable events: hostile encounters, survival challenges, exploration objectives, movement trials and temporary world effects. Configure the event scheduler, disable individual events and adjust selection weights through in-game commands.
 '''
 logoFile="assets/random_events/icon.png"
 

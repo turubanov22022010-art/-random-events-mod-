@@ -531,9 +531,6 @@
   "event.random_events.drowned_attack": "Атака утопленников",
   "event.random_events.drowned_attack.success": "Утопленники побеждены!",
   "event.random_events.drowned_attack.failed": "Утопленники остались.",
-  "event.random_events.creeper_panic": "Криперская паника",
-  "event.random_events.creeper_panic.success": "Криперы остановлены!",
-  "event.random_events.creeper_panic.failed": "Криперы остались.",
   "event.random_events.skeleton_volley": "Залп скелетов",
   "event.random_events.skeleton_volley.success": "Скелеты побеждены!",
   "event.random_events.skeleton_volley.failed": "Скелеты остались.",
@@ -562,5 +559,8 @@
   "event.random_events.night_watcher": "Ночной дозор",
   "event.random_events.night_watcher.progress": "Время ночью: %s/%s секунд",
   "event.random_events.night_watcher.success": "Ты пережил ночь!",
-  "event.random_events.night_watcher.failed": "Ночное испытание завершилось."
+  "event.random_events.night_watcher.failed": "Ночное испытание завершилось.",
+  "event.random_events.vindicator_surge": "Натиск поборников",
+  "event.random_events.vindicator_surge.success": "Поборники побеждены!",
+  "event.random_events.vindicator_surge.failed": "Поборники остались."
 }

@@ -18,7 +18,7 @@ public final class BatchThirteenEvents {
 
     public static void registerAll() {
         EventRegistry.register(new DrownedAttack());
-        EventRegistry.register(new CreeperPanic());
+        EventRegistry.register(new VindicatorSurge());
         EventRegistry.register(new SkeletonVolley());
         EventRegistry.register(new PillagerPatrol());
         EventRegistry.register(new EndermanStandoff());
@@ -69,11 +69,11 @@ public final class BatchThirteenEvents {
         @Override public boolean shouldFinish(ServerPlayer p, EventState s) { return EventSupport.aliveTracked(p,s,"mob") == 0; }
         @Override public void onEnd(ServerPlayer p, EventState s) { complete(p,s,new ItemStack(Items.TRIDENT,1)); }
     }
-    private static final class CreeperPanic extends Challenge {
-        CreeperPanic() { super("creeper_panic", 100); }
-        @Override public void onStart(ServerPlayer p, EventState s) { super.onStart(p,s); spawnRing(p,s,EntityType.CREEPER,3,14); }
+    private static final class VindicatorSurge extends Challenge {
+        VindicatorSurge() { super("vindicator_surge", 110); }
+        @Override public void onStart(ServerPlayer p, EventState s) { super.onStart(p,s); spawnRing(p,s,EntityType.VINDICATOR,4,14); }
         @Override public boolean shouldFinish(ServerPlayer p, EventState s) { return EventSupport.aliveTracked(p,s,"mob") == 0; }
-        @Override public void onEnd(ServerPlayer p, EventState s) { complete(p,s,new ItemStack(Items.GUNPOWDER,12)); }
+        @Override public void onEnd(ServerPlayer p, EventState s) { complete(p,s,new ItemStack(Items.EMERALD,8)); }
     }
     private static final class SkeletonVolley extends Challenge {
         SkeletonVolley() { super("skeleton_volley", 115); }

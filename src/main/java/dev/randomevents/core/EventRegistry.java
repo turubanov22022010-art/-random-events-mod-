@@ -14,7 +14,6 @@ import dev.randomevents.events.BatchTenEvents;
 import dev.randomevents.events.BatchElevenEvents;
 import dev.randomevents.events.BatchTwelveEvents;
 import dev.randomevents.events.BatchThirteenEvents;
-import dev.randomevents.events.BatchThirteenEvents;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -52,7 +51,6 @@ public final class EventRegistry {
         BatchTenEvents.registerAll();
         BatchElevenEvents.registerAll();
         BatchTwelveEvents.registerAll();
-        BatchThirteenEvents.registerAll();
         BatchThirteenEvents.registerAll();
         frozen = true;
     }
