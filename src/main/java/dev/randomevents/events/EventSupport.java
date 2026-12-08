@@ -52,8 +52,23 @@ public final class EventSupport {
         return new BlockPos(blockX, y, blockZ);
     }
 
-    public static Mob spawnMob(ServerPlayer player, EventState state,
-                                      EntityType<? extends Mob> type, double x, double z) {
+    public static <T extends Mob> T spawnMob(ServerPlayer player, EventState state,
+                                      EntityType<T> type, double x, double z) {
+        ServerLevel level = player.serverLevel();
+        T mob = type.create(level);
+        if (mob == null) return null;
+        BlockPos pos = safeSurface(level, x, z);
+        mob.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
+                level.random.nextFloat() * 360.0F, 0.0F);
+        mob.setPersistenceRequired();
+        level.addFreshEntity(mob);
+        track(state, mob, "mob");
+        return mob;
+    }
+
+    /** Spawns one of several different mob types selected at runtime. */
+    public static Mob spawnMobAny(ServerPlayer player, EventState state,
+                                  EntityType<? extends Mob> type, double x, double z) {
         ServerLevel level = player.serverLevel();
         Mob mob = type.create(level);
         if (mob == null) return null;
