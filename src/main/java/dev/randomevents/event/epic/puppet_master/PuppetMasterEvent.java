@@ -5,6 +5,7 @@ import dev.randomevents.event.epic.EpicEvent;
 import dev.randomevents.event.epic.guardian.EpicGuardianEntity;
 import dev.randomevents.events.EventSupport;
 import dev.randomevents.registry.ModEntities;
+import dev.randomevents.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -14,7 +15,7 @@ import net.minecraft.world.item.Items;
 
 public final class PuppetMasterEvent extends EpicEvent {
     public PuppetMasterEvent() {
-        super("puppet_master", 9000, new ItemStack(Items.END_PORTAL_FRAME, 1));
+        super("puppet_master", 9000, () -> new ItemStack(ModItems.PAPER_CROWN.get(), 1));
     }
 
     @Override
