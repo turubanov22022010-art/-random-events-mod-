@@ -135,7 +135,7 @@ public final class BatchSevenEvents {
         @Override public void onStart(ServerPlayer p,EventState s){super.onStart(p,s);s.data().putBoolean("wasGround",p.onGround());s.data().putInt("jumps",0);}
         @Override public void onTick(ServerPlayer p,EventState s){
             boolean grounded=p.onGround();
-            if(s.data().getBoolean("wasGround")&&!grounded)s.data().putInt("jumps",s.data().getInt("jumps")+1);
+            if(s.data().getBoolean("wasGround")&&!grounded&&p.getDeltaMovement().y>0.1D)s.data().putInt("jumps",s.data().getInt("jumps")+1);
             s.data().putBoolean("wasGround",grounded);
             if(s.elapsedTicks()%10==0)p.displayClientMessage(Component.translatable("event.random_events.jump_count.progress",Math.min(8,s.data().getInt("jumps")),8),true);
         }
