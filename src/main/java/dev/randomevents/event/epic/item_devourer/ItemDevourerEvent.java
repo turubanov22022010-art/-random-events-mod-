@@ -52,7 +52,7 @@ public final class ItemDevourerEvent extends EpicEvent {
                     boss.getY() + .5D, boss.getZ(), new ItemStack(Items.GOLD_INGOT, 2));
             offering.setPickUpDelay(0);
             player.serverLevel().addFreshEntity(offering);
-            EventSupport.track(state, offering, "offering");
+            EventSupport.track(state, offering, "item");
         }
 
         for (ItemEntity item : player.serverLevel().getEntitiesOfClass(ItemEntity.class, boss.getBoundingBox().inflate(4.0D))) {
