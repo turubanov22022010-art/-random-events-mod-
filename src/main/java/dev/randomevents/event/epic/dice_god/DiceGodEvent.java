@@ -1,0 +1,8 @@
+package dev.randomevents.event.epic.dice_god;
+import dev.randomevents.core.EventState;import dev.randomevents.event.epic.EpicEvent;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.effect.MobEffectInstance;import net.minecraft.world.effect.MobEffects;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.Items;
+public final class DiceGodEvent extends EpicEvent{
+ public DiceGodEvent(){super("dice_god",7200,new ItemStack(Items.DIAMOND,16));}
+ @Override protected void onEpicStart(ServerPlayer p,EventState s){s.data().putInt("rolls",0);}
+ @Override protected void onEpicTick(ServerPlayer p,EventState s){if(s.elapsedTicks()>0&&s.elapsedTicks()%240==0){int roll=p.serverLevel().random.nextInt(6);s.data().putInt("rolls",s.data().getInt("rolls")+1);if(roll==0)p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,160,1));else if(roll==1)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,160,1));else if(roll==2)p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,160,0));else if(roll==3)p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,160,0));else if(roll==4)p.addEffect(new MobEffectInstance(MobEffects.JUMP,160,1));else p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,160,0));}if(s.elapsedTicks()%20==0)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("event.random_events.dice_god.progress",s.data().getInt("rolls"),5),true);}
+ @Override protected boolean objectiveCompleted(ServerPlayer p,EventState s){return s.data().getInt("rolls")>=5&&p.isAlive();}
+}
