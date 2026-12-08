@@ -23,7 +23,7 @@ public final class LivingDungeonEvent extends EpicEvent {
         int count = 2 + wave;
         for (int i = 0; i < count; i++) {
             double angle = Math.PI * 2.0 * i / count;
-            Mob guardian = EventSupport.spawnMob(player, state,
+            Mob guardian = EventSupport.spawnMobAny(player, state,
                     wave == 2 ? EntityType.STRAY : EntityType.ZOMBIE,
                     player.getX() + Math.cos(angle) * (8 + wave * 2),
                     player.getZ() + Math.sin(angle) * (8 + wave * 2));
