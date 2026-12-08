@@ -5,12 +5,21 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import dev.randomevents.core.EventManager;
 import dev.randomevents.core.EventRegistry;
 import dev.randomevents.core.RandomEvent;
+import dev.randomevents.config.EventConfig;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public final class EventCommands {
     private EventCommands() {}
+
+    private static boolean allowed(CommandSourceStack source) {
+        if (source.hasPermission(2)) return true;
+        if (EventConfig.COMMANDS_NEED_CHEATS.get()) return false;
+        var player = source.getPlayer();
+        return player != null && source.getServer().isSingleplayerOwner(player.getGameProfile());
+    }
 
     private static long parseInterval(String input) {
         String value = input.trim().toLowerCase(java.util.Locale.ROOT);
@@ -34,7 +43,7 @@ public final class EventCommands {
 
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rev")
-            .then(Commands.literal("start").requires(s -> s.hasPermission(2)).executes(c -> {
+            .then(Commands.literal("start").requires(EventCommands::allowed).executes(c -> {
                 var player = c.getSource().getPlayerOrException();
                 var data = EventManager.data(player.serverLevel());
                 data.setRunning(true);
@@ -42,7 +51,7 @@ public final class EventCommands {
                 c.getSource().sendSuccess(() -> Component.translatable("command.random_events.started"), false);
                 return 1;
             }))
-            .then(Commands.literal("stop").requires(s -> s.hasPermission(2)).executes(c -> {
+            .then(Commands.literal("stop").requires(EventCommands::allowed).executes(c -> {
                 var player = c.getSource().getPlayerOrException();
                 var data = EventManager.data(player.serverLevel());
                 EventManager.cancelActive(player, data);
@@ -50,21 +59,21 @@ public final class EventCommands {
                 c.getSource().sendSuccess(() -> Component.translatable("command.random_events.stopped"), false);
                 return 1;
             }))
-            .then(Commands.literal("pause").requires(s -> s.hasPermission(2)).executes(c -> {
+            .then(Commands.literal("pause").requires(EventCommands::allowed).executes(c -> {
                 var player = c.getSource().getPlayerOrException();
                 var data = EventManager.data(player.serverLevel());
                 data.setPaused(!data.paused());
                 c.getSource().sendSuccess(() -> Component.translatable("command.random_events.paused"), false);
                 return 1;
             }))
-            .then(Commands.literal("skip").requires(s -> s.hasPermission(2)).executes(c -> {
+            .then(Commands.literal("skip").requires(EventCommands::allowed).executes(c -> {
                 var player = c.getSource().getPlayerOrException();
                 var data = EventManager.data(player.serverLevel());
                 EventManager.endActive(player, data);
                 data.setRemaining(0);
                 return EventManager.triggerRandom(player, data) ? 1 : 0;
             }))
-            .then(Commands.literal("interval").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("interval").requires(EventCommands::allowed)
                 .then(Commands.argument("duration", StringArgumentType.word()).executes(c -> {
                     try {
                         long ticks = parseInterval(StringArgumentType.getString(c, "duration"));
@@ -86,7 +95,7 @@ public final class EventCommands {
                             return 1;
                         } catch (IllegalArgumentException ex) { c.getSource().sendFailure(Component.literal(ex.getMessage())); return 0; }
                     })))))
-            .then(Commands.literal("enable").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("enable").requires(EventCommands::allowed)
                 .then(Commands.argument("id", StringArgumentType.word())
                     .suggests((ctx,builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(EventRegistry.all().stream().map(RandomEvent::id),builder))
                     .executes(c -> {
@@ -95,7 +104,7 @@ public final class EventCommands {
                         EventManager.data(c.getSource().getPlayerOrException().serverLevel()).setEventEnabled(id,true);
                         c.getSource().sendSuccess(() -> Component.translatable("command.random_events.enabled",id),false);return 1;
                     })))
-            .then(Commands.literal("disable").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("disable").requires(EventCommands::allowed)
                 .then(Commands.argument("id", StringArgumentType.word())
                     .suggests((ctx,builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(EventRegistry.all().stream().map(RandomEvent::id),builder))
                     .executes(c -> {
@@ -106,7 +115,7 @@ public final class EventCommands {
                         data.setEventEnabled(id,false);
                         c.getSource().sendSuccess(() -> Component.translatable("command.random_events.disabled",id),false);return 1;
                     })))
-            .then(Commands.literal("weight").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("weight").requires(EventCommands::allowed)
                 .then(Commands.argument("id", StringArgumentType.word())
                     .suggests((ctx,builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(EventRegistry.all().stream().map(RandomEvent::id),builder))
                     .then(Commands.argument("weight", IntegerArgumentType.integer(0,1000000)).executes(c -> {
@@ -119,7 +128,7 @@ public final class EventCommands {
             .then(Commands.literal("trigger").then(Commands.argument("id", StringArgumentType.word())
                 .suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                     EventRegistry.all().stream().map(RandomEvent::id), builder))
-                .requires(s -> s.hasPermission(2)).executes(c -> {
+                .requires(EventCommands::allowed).executes(c -> {
                     var player = c.getSource().getPlayerOrException();
                     return EventManager.trigger(player, EventManager.data(player.serverLevel()),
                         StringArgumentType.getString(c, "id")) ? 1 : 0;

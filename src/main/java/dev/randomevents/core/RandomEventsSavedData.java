@@ -21,6 +21,7 @@ public final class RandomEventsSavedData extends SavedData {
     private boolean running = true;
     private boolean paused;
     private long remainingTicks = 6000;
+    private long timerTotal = 6000;
     private long intervalTicks = 6000;
     private long minTicks = 3000;
     private long maxTicks = 9000;
@@ -41,6 +42,7 @@ public final class RandomEventsSavedData extends SavedData {
         data.running = tag.getBoolean("Running");
         data.paused = tag.getBoolean("Paused");
         data.remainingTicks = Math.max(0, tag.getLong("Remaining"));
+        data.timerTotal = tag.contains("Total") ? Math.max(1, tag.getLong("Total")) : Math.max(1, data.remainingTicks);
         data.intervalTicks = Math.max(20, tag.getLong("Interval"));
         data.minTicks = Math.max(20, tag.getLong("Min"));
         data.maxTicks = Math.max(data.minTicks, tag.getLong("Max"));
@@ -62,6 +64,7 @@ public final class RandomEventsSavedData extends SavedData {
         tag.putBoolean("Running", running);
         tag.putBoolean("Paused", paused);
         tag.putLong("Remaining", remainingTicks);
+        tag.putLong("Total", timerTotal);
         tag.putLong("Interval", intervalTicks);
         tag.putLong("Min", minTicks);
         tag.putLong("Max", maxTicks);
@@ -84,6 +87,7 @@ public final class RandomEventsSavedData extends SavedData {
         if (defaultsInitialized) return;
         intervalTicks = Math.max(20L, interval);
         remainingTicks = intervalTicks;
+        timerTotal = intervalTicks;
         defaultsInitialized = true;
         setDirty();
     }
@@ -93,6 +97,8 @@ public final class RandomEventsSavedData extends SavedData {
     public boolean paused() { return paused; }
     public void setPaused(boolean value) { paused = value; setDirty(); }
     public long remaining() { return remainingTicks; }
+    public long timerTotal() { return Math.max(1L, timerTotal); }
+    public void startTimer(long ticks) { remainingTicks = Math.max(0L, ticks); timerTotal = Math.max(1L, ticks); setDirty(); }
     public void setRemaining(long value) { remainingTicks = Math.max(0, value); setDirty(); }
     public void tickTimer() {
         if (remainingTicks > 0) {

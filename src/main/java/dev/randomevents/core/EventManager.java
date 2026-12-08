@@ -2,6 +2,10 @@ package dev.randomevents.core;
 
 import dev.randomevents.RandomEvents;
 import dev.randomevents.config.EventConfig;
+import dev.randomevents.network.TimerSyncPayload;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraft.world.level.Level;
+import java.util.Set;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +23,30 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class EventManager {
     private EventManager() {}
+
+    private static final Set<String> OVERWORLD_ONLY = Set.of("nightfall", "sunrise", "thunderstorm", "clear_skies");
+    private static int syncTicker;
+
+    private static boolean dimensionAllows(ServerPlayer player, String id) {
+        return !OVERWORLD_ONLY.contains(id) || player.serverLevel().dimension() == Level.OVERWORLD;
+    }
+
+    private static void syncTimer(ServerPlayer player, RandomEventsSavedData saved) {
+        if (++syncTicker < 5) return;
+        syncTicker = 0;
+        TimerSyncPayload payload;
+        if (!EventConfig.ENABLED.get() || !saved.running()) {
+            payload = new TimerSyncPayload(TimerSyncPayload.HIDDEN, false, 0L, 1L, "", 0, 1);
+        } else if (!saved.activeId().isEmpty()) {
+            EventState state = EventState.load(saved.activeState());
+            payload = new TimerSyncPayload(TimerSyncPayload.ACTIVE, saved.paused(), 0L, 1L,
+                    saved.activeId(), state.elapsedTicks(), state.durationTicks());
+        } else {
+            payload = new TimerSyncPayload(saved.paused() ? TimerSyncPayload.PAUSED : TimerSyncPayload.COUNTDOWN,
+                    saved.paused(), saved.remaining(), saved.timerTotal(), "", 0, 1);
+        }
+        PacketDistributor.sendToPlayer(player, payload);
+    }
 
     public static RandomEventsSavedData data(ServerLevel level) {
         RandomEventsSavedData saved = level.getServer().overworld().getDataStorage()
@@ -57,6 +85,7 @@ public final class EventManager {
         if (player == null) return;
 
         RandomEventsSavedData saved = data(server.overworld());
+        syncTimer(player, saved);
         if (!EventConfig.ENABLED.get()) {
             if (!saved.activeId().isEmpty()) cancelActive(player, saved);
             return;
@@ -101,7 +130,8 @@ public final class EventManager {
         List<RandomEvent> candidates = new ArrayList<>();
         long totalWeight = 0L;
         for (RandomEvent candidate : EventRegistry.all()) {
-            if (saved.history().contains(candidate.id()) || !saved.eventEnabled(candidate.id())) continue;
+            if (saved.history().contains(candidate.id()) || !saved.eventEnabled(candidate.id())
+                    || !dimensionAllows(player, candidate.id())) continue;
             int weight = saved.eventWeight(candidate.id());
             if (weight <= 0) continue;
             try {
@@ -111,7 +141,7 @@ public final class EventManager {
             }
         }
         if (candidates.isEmpty() || totalWeight <= 0L) {
-            saved.setRemaining(saved.interval());
+            saved.startTimer(saved.interval());
             player.displayClientMessage(Component.translatable("message.random_events.no_events"), false);
             return false;
         }
@@ -125,7 +155,8 @@ public final class EventManager {
 
     public static boolean trigger(ServerPlayer player, RandomEventsSavedData saved, String id) {
         RandomEvent event = EventRegistry.get(id);
-        if (event == null || !saved.eventEnabled(id) || !saved.activeId().isEmpty()) return false;
+        if (event == null || !saved.eventEnabled(id) || !saved.activeId().isEmpty()
+                || !dimensionAllows(player, id)) return false;
         EventState state = new EventState(id, event.durationTicks());
         state.data().putString("originalDimension", player.serverLevel().dimension().location().toString());
         try {
@@ -184,6 +215,6 @@ public final class EventManager {
         long ticks = saved.randomInterval()
                 ? ThreadLocalRandom.current().nextLong(saved.minTicks(), saved.maxTicks() + 1)
                 : saved.interval();
-        saved.setRemaining(ticks);
+        saved.startTimer(ticks);
     }
 }

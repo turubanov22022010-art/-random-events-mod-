@@ -2,6 +2,11 @@ package dev.randomevents.events;
 
 import dev.randomevents.core.EventState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -145,5 +150,46 @@ public final class EventSupport {
         List<ServerLevel> result = new ArrayList<>();
         player.server.getAllLevels().forEach(result::add);
         return result;
+    }
+
+
+    /** Finds a safe spawn near the requested column, including caves and non-Overworld dimensions. */
+    public static BlockPos safeSpawn(ServerPlayer player, double x, double z) {
+        ServerLevel level = player.serverLevel();
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+        BlockPos found = findStandable(level, bx, bz, player.getBlockY());
+        if (found != null) return found;
+        DimensionType type = level.dimensionType();
+        if (type.hasSkyLight() && !type.hasCeiling()) {
+            BlockPos surface = safeSurface(level, x, z);
+            if (Math.abs(surface.getY() - player.getBlockY()) <= 40) return surface;
+        }
+        int[][] offsets = {{2,0},{-2,0},{0,2},{0,-2},{0,0}};
+        for (int[] offset : offsets) {
+            found = findStandable(level, player.getBlockX()+offset[0], player.getBlockZ()+offset[1], player.getBlockY());
+            if (found != null) return found;
+        }
+        return player.blockPosition();
+    }
+
+    private static BlockPos findStandable(ServerLevel level, int bx, int bz, int refY) {
+        if (!level.hasChunkAt(new BlockPos(bx, refY, bz))) return null;
+        int minY = level.getMinBuildHeight()+1, maxY = level.getMaxBuildHeight()-3;
+        for (int d=0; d<=12; d++) for (int sign=1; sign>=-1; sign-=2) {
+            if (d==0 && sign==-1) continue;
+            int y=refY+d*sign; if (y<minY || y>maxY) continue;
+            BlockPos feet=new BlockPos(bx,y,bz);
+            if (standable(level,feet)) return feet;
+        }
+        return null;
+    }
+
+    private static boolean standable(ServerLevel level, BlockPos feet) {
+        BlockPos below=feet.below(), head=feet.above();
+        BlockState ground=level.getBlockState(below), body=level.getBlockState(feet);
+        return ground.isFaceSturdy(level,below,Direction.UP) && !ground.is(Blocks.MAGMA_BLOCK)
+                && !ground.is(Blocks.CACTUS) && body.getCollisionShape(level,feet).isEmpty()
+                && !body.is(BlockTags.FIRE) && level.getBlockState(head).getCollisionShape(level,head).isEmpty()
+                && level.getFluidState(feet).isEmpty() && level.getFluidState(head).isEmpty();
     }
 }
