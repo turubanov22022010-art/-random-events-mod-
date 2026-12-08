@@ -670,5 +670,11 @@
   "event.random_events.world_eater": "Пожиратель миров",
   "event.random_events.world_eater.progress": "Преодолено расстояние: %s/2400 блоков",
   "event.random_events.architect_trial": "Испытание архитектора",
-  "event.random_events.architect_trial.progress": "Строительных материалов: %s/48"
+  "event.random_events.architect_trial.progress": "Строительных материалов: %s/48",
+  "item.random_events.gear_heart": "Сердце шестерён",
+  "block.random_events.spring_heart": "Пружинное сердце",
+  "event.random_events.clockwork_titan.stage.1": "Заводка: разбейте все четыре пружинных сердца",
+  "event.random_events.clockwork_titan.stage.2": "Механический натиск: вторая фаза",
+  "event.random_events.clockwork_titan.stage.3": "Критическая перегрузка: финальная фаза",
+  "event.random_events.clockwork_titan.hearts": "Разбито пружинных сердец: %s/%s"
 }

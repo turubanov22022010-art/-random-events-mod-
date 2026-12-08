@@ -1,20 +1,15 @@
 package dev.randomevents.registry;
-
 import dev.randomevents.RandomEvents;
+import dev.randomevents.event.epic.clockwork_titan.ClockworkTitan;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.*;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
-
-public final class ModEntities {
-
-    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(Registries.ENTITY_TYPE, RandomEvents.MOD_ID);
-
-    private ModEntities() {
-    }
-
-    public static void register(IEventBus modBus) {
-        ENTITY_TYPES.register(modBus);
-    }
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.*;
+public final class ModEntities{
+ public static final DeferredRegister<EntityType<?>> ENTITY_TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,RandomEvents.MOD_ID);
+ public static final DeferredHolder<EntityType<?>,EntityType<ClockworkTitan>> CLOCKWORK_TITAN=ENTITY_TYPES.register("clockwork_titan",()->EntityType.Builder.of(ClockworkTitan::new,MobCategory.MONSTER).sized(2.2F,3.8F).clientTrackingRange(10).updateInterval(2).build("clockwork_titan"));
+ private ModEntities(){}
+ public static void register(IEventBus b){ENTITY_TYPES.register(b);b.addListener(ModEntities::attributes);}
+ private static void attributes(EntityAttributeCreationEvent e){e.put(CLOCKWORK_TITAN.get(),ClockworkTitan.createAttributes().build());}
 }

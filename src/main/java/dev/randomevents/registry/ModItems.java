@@ -1,18 +1,13 @@
 package dev.randomevents.registry;
-
 import dev.randomevents.RandomEvents;
+import dev.randomevents.item.GearHeartItem;
+import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
-
-public final class ModItems {
-
-    public static final DeferredRegister.Items ITEMS =
-            DeferredRegister.createItems(RandomEvents.MOD_ID);
-
-    private ModItems() {
-    }
-
-    public static void register(IEventBus modBus) {
-        ITEMS.register(modBus);
-    }
+import net.neoforged.neoforge.registries.*;
+public final class ModItems{
+ public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(RandomEvents.MOD_ID);
+ public static final DeferredItem<Item> GEAR_HEART=ITEMS.register("gear_heart",()->new GearHeartItem(new Item.Properties().stacksTo(16)));
+ public static final DeferredItem<BlockItem> SPRING_HEART=ITEMS.register("spring_heart",()->new BlockItem(ModBlocks.SPRING_HEART.get(),new Item.Properties()));
+ private ModItems(){}
+ public static void register(IEventBus b){ITEMS.register(b);}
 }

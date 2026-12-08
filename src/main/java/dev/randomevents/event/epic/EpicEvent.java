@@ -220,6 +220,8 @@ public abstract class EpicEvent implements RandomEvent {
         }
     }
 
+    protected void setBossProgress(float progress) { bossBar.setProgress(Math.max(0.0F, Math.min(1.0F, progress))); }
+
     protected Component stageTitle(int stage) {
         int safeStage = Math.max(0, Math.min(STAGE_COUNT - 1, stage));
 

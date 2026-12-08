@@ -210,6 +210,31 @@ def draw_sigil(event_id: str, destination: Path) -> None:
     image.save(destination, format="PNG", optimize=False)
 
 
+def draw_clockwork_assets() -> None:
+    assets = ROOT / "src/main/resources/assets/random_events/textures"
+    titan = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(titan)
+    d.rectangle((12,8,51,59), fill=(42,48,57,255), outline=(12,15,20,255), width=2)
+    d.rectangle((18,3,45,17), fill=(105,112,119,255), outline=(20,24,29,255), width=2)
+    d.rectangle((21,6,42,13), fill=(155,164,166,255)); d.rectangle((23,9,28,12), fill=(255,174,45,255)); d.rectangle((35,9,40,12), fill=(255,174,45,255))
+    d.rectangle((17,19,46,43), fill=(83,91,99,255), outline=(19,24,30,255), width=2)
+    d.rectangle((21,22,42,39), fill=(120,91,49,255), outline=(28,26,23,255), width=2)
+    d.rectangle((25,25,38,36), fill=(52,59,64,255), outline=(181,126,42,255), width=2); d.rectangle((29,28,34,33), fill=(255,190,54,255))
+    d.rectangle((7,21,16,42), fill=(89,98,105,255), outline=(17,20,25,255), width=2); d.rectangle((47,21,56,42), fill=(89,98,105,255), outline=(17,20,25,255), width=2)
+    d.rectangle((9,44,23,59), fill=(76,83,91,255), outline=(17,20,25,255), width=2); d.rectangle((40,44,54,59), fill=(76,83,91,255), outline=(17,20,25,255), width=2)
+    for x,y in ((15,20),(46,20),(18,42),(45,42),(23,17),(40,17),(24,48),(39,48)): d.rectangle((x,y,x+2,y+2),fill=(215,155,53,255))
+    for x,y in ((22,18),(38,18),(22,38),(38,38)): d.rectangle((x,y,x+3,y+3),fill=(255,120,35,255))
+    (assets/"entity").mkdir(parents=True,exist_ok=True); titan.save(assets/"entity/clockwork_titan.png",format="PNG",optimize=False)
+    gear=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(gear)
+    d.ellipse((4,4,27,27),fill=(101,73,34,255),outline=(230,171,67,255),width=3); d.ellipse((10,10,21,21),fill=(25,32,39,255),outline=(255,203,89,255),width=2)
+    d.polygon([(16,6),(19,12),(26,13),(21,17),(22,24),(16,20),(10,24),(11,17),(6,13),(13,12)],fill=(255,137,42,255)); d.ellipse((13,13,18,18),fill=(255,219,100,255))
+    (assets/"item").mkdir(parents=True,exist_ok=True); gear.save(assets/"item/gear_heart.png",format="PNG",optimize=False)
+    spring=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(spring)
+    d.rectangle((3,3,28,28),fill=(46,51,60,255),outline=(15,18,23,255),width=2); d.rectangle((6,6,25,25),fill=(100,76,45,255),outline=(213,157,63,255),width=2)
+    d.rectangle((10,10,21,21),fill=(255,136,35,255),outline=(255,207,96,255),width=2); d.rectangle((13,13,18,18),fill=(255,224,112,255))
+    for x,y in ((8,8),(22,8),(8,22),(22,22)): d.point((x,y),fill=(224,230,224,255))
+    (assets/"block").mkdir(parents=True,exist_ok=True); spring.save(assets/"block/spring_heart.png",format="PNG",optimize=False)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -218,7 +243,8 @@ def main() -> None:
         draw_sigil(event_id, output_file)
         print(f"Generated {output_file.relative_to(ROOT)}")
 
-    print(f"Generated {len(EVENT_IDS)} event textures in {OUTPUT}")
+    draw_clockwork_assets()
+    print(f"Generated {len(EVENT_IDS)} event textures and Clockwork Titan assets.")
 
 
 if __name__ == "__main__":

@@ -670,5 +670,11 @@
   "event.random_events.world_eater": "World Eater",
   "event.random_events.world_eater.progress": "Distance travelled: %s/2400 blocks",
   "event.random_events.architect_trial": "Architect Trial",
-  "event.random_events.architect_trial.progress": "Building materials: %s/48"
+  "event.random_events.architect_trial.progress": "Building materials: %s/48",
+  "item.random_events.gear_heart": "Gear Heart",
+  "block.random_events.spring_heart": "Spring Heart",
+  "event.random_events.clockwork_titan.stage.1": "Wind-up: break all four spring hearts",
+  "event.random_events.clockwork_titan.stage.2": "Clockwork assault: phase two",
+  "event.random_events.clockwork_titan.stage.3": "Critical overdrive: final phase",
+  "event.random_events.clockwork_titan.hearts": "Spring hearts broken: %s/%s"
 }

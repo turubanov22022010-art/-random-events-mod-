@@ -1,18 +1,13 @@
 package dev.randomevents.registry;
-
 import dev.randomevents.RandomEvents;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
-
-public final class ModBlocks {
-
-    public static final DeferredRegister.Blocks BLOCKS =
-            DeferredRegister.createBlocks(RandomEvents.MOD_ID);
-
-    private ModBlocks() {
-    }
-
-    public static void register(IEventBus modBus) {
-        BLOCKS.register(modBus);
-    }
+import net.neoforged.neoforge.registries.*;
+public final class ModBlocks{
+ public static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(RandomEvents.MOD_ID);
+ public static final DeferredBlock<Block> SPRING_HEART=BLOCKS.register("spring_heart",()->new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.5F).noOcclusion().noCollission()));
+ private ModBlocks(){}
+ public static void register(IEventBus b){BLOCKS.register(b);}
 }
