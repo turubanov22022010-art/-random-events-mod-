@@ -11,6 +11,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
+import java.util.function.Supplier;
 
 /**
  * Common lifecycle for large multi-stage events.
@@ -26,7 +27,7 @@ public abstract class EpicEvent implements RandomEvent {
 
     private final String id;
     private final int durationTicks;
-    private final ItemStack reward;
+    private final Supplier<ItemStack> reward;
     private final ServerBossEvent bossBar;
 
     protected EpicEvent(
@@ -45,13 +46,22 @@ public abstract class EpicEvent implements RandomEvent {
             );
         }
 
-        if (reward == null) {
-            throw new IllegalArgumentException("Epic event reward cannot be null.");
-        }
+        this(id, durationTicks, () -> reward == null ? ItemStack.EMPTY : reward.copy());
+    }
 
+    protected EpicEvent(String id, int durationTicks, Supplier<ItemStack> reward) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Epic event ID cannot be empty.");
+        }
+        if (durationTicks < MIN_DURATION_TICKS || durationTicks > MAX_DURATION_TICKS) {
+            throw new IllegalArgumentException("Epic event duration must be between 3 and 10 minutes.");
+        }
+        if (reward == null) {
+            throw new IllegalArgumentException("Epic event reward supplier cannot be null.");
+        }
         this.id = id;
         this.durationTicks = durationTicks;
-        this.reward = reward.copy();
+        this.reward = reward;
 
         this.bossBar = new ServerBossEvent(
                 Component.translatable("event.random_events." + id),
@@ -179,7 +189,7 @@ public abstract class EpicEvent implements RandomEvent {
     }
 
     private void giveReward(ServerPlayer player) {
-        ItemStack stack = reward.copy();
+        ItemStack stack = reward.get().copy();
 
         if (stack.isEmpty()) {
             return;
