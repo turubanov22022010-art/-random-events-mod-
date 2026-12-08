@@ -564,5 +564,10 @@
   "event.random_events.vindicator_surge.success": "The vindicators have been defeated.",
   "event.random_events.vindicator_surge.failed": "The vindicators remain.",
   "hud.random_events.fps": "FPS: %s",
-  "hud.random_events.coordinates": "XYZ: %s %s %s"
+  "hud.random_events.coordinates": "XYZ: %s %s %s",
+  "event.random_events.epic.stage.1": "Stage One",
+  "event.random_events.epic.stage.2": "Stage Two",
+  "event.random_events.epic.stage.3": "Final Stage",
+  "event.random_events.epic.success": "Challenge completed. Reward granted.",
+  "event.random_events.epic.failure": "Challenge failed. The consequences have caught up with you."
 }
